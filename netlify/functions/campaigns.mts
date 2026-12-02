@@ -5,6 +5,9 @@ import { getStore } from "@netlify/blobs";
 // saves for everyone who opens the page.
 // Netlify Blobs store "campaigns". One key per ad so two people working on different ads never overwrite each other:
 //   c/<campaign>/i/<ad id>  -> { status, note, edits, edited, removed, by, at, atFull, savedBy, savedAt }
+//                               plus, for pages with "Request an edit" (live ads): base (the ad version the wording belongs to),
+//                               req (the last request), eby and eat (who changed the wording and when), hist (the last few
+//                               versions of the wording, for Undo)
 //   c/<campaign>/bg         -> { bg, by, at }   (white | navy | black background for the sketch, photo and text ads)
 // GET  /api/campaigns?c=<campaign>                      -> { ok, state: { bg, items }, now }
 // POST /api/campaigns { c, op: "item", id, item }       -> saves one ad's review
@@ -50,7 +53,12 @@ function clean(raw: any) {
   if (Array.isArray(raw.edits)) it.edits = raw.edits.slice(0, 60).map((x: unknown) => (x == null ? null : cut(x, 4000)));
   if (raw.edited) it.edited = true;
   if (raw.removed) it.removed = true;
-  for (const k of ["by", "at", "atFull"]) if (raw[k]) it[k] = cut(raw[k], 80);
+  for (const k of ["by", "at", "atFull", "eby", "eat"]) if (raw[k]) it[k] = cut(raw[k], 80);
+  if (raw.base) it.base = cut(raw.base, 40);
+  if (raw.req) it.req = cut(raw.req, 600);
+  if (Array.isArray(raw.hist)) it.hist = raw.hist.slice(-3).map((h: any) => ({
+    edits: Array.isArray(h?.edits) ? h.edits.slice(0, 60).map((x: unknown) => (x == null ? null : cut(x, 4000))) : null,
+    req: cut(h?.req, 600), by: cut(h?.by, 80), at: cut(h?.at, 80) }));
   return it;
 }
 
