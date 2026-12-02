@@ -7,6 +7,8 @@
    - Sizes headlines to their box and keeps single words off their own line, with the generator's own code.
    - Request an edit: sends the ad's wording and the typed request to the edit API (Claude), applies the answer,
      re-fits the ad and saves it for everyone. Undo puts the previous wording back.
+   - The LinkedIn intro text and headlines can also be edited by hand: click the text, type, press Enter or click away.
+     Hand edits save and undo the same way as AI edits.
    - Download: renders a 1200 x 1200 PNG from the live ad. Download all: a ZIP of every ad that hasn't been removed,
      with a CSV of the current copy.
    Review state (approve, needs changes, note, remove, wording) is one record per ad in /api/campaigns. */
@@ -148,7 +150,7 @@ function bind(E,saved){segsOf(E).forEach(function(seg){
     var e = wording(st), n = st.blocks.length;
     unbind(st.ad);
     st.blocks.forEach(function (b, i) { var h = e[i] == null ? '' : sanitize(e[i]); b.innerHTML = h || st.base[i]; });
-    st.copy.forEach(function (el, i) { el.textContent = (e[n + i] != null && plain(e[n + i])) || st.copyBase[i]; });
+    st.copy.forEach(function (el, i) { if (el === document.activeElement) return; el.textContent = (e[n + i] != null && typed(e[n + i])) || st.copyBase[i]; });   /* LinkedIn fields are plain text, shown exactly as saved */
     [].forEach.call(st.ad.querySelectorAll('[data-fit]'), function (el) { el.style.fontSize = ''; });
     var tf = st.scaler.style.transform; st.scaler.style.transform = 'none';   /* measure at full size */
     try { fit(st.ad); } finally { st.scaler.style.transform = tf; }
@@ -254,6 +256,45 @@ function bind(E,saved){segsOf(E).forEach(function(seg){
     }).catch(function () { aimsg(a, "Undo didn't work. Reload the page and try again.", 'err'); });
   }
 
+  /* ---------------------------------------------------------------- edit the LinkedIn text by hand */
+  var LIMITS = { intro: 210, head: 70 };   /* the same lengths the AI is asked to keep */
+  function typed(v) { return String(v).replace(/\u00a0/g, ' ').replace(/\s*[\u2014\u2013]\s*/g, ', ').replace(/\s+/g, ' ').trim(); }
+  function commitCopy(a, i, t, before, el) {
+    mount(a).then(function (st) {
+      var w = wording(st), n = st.blocks.length;
+      if (norm(w[n + i]) === norm(t)) return;
+      var next = w.slice(), label = (i < 2 ? 'intro text ' : 'headline ') + (i % 2 ? 'B' : 'A');
+      next[n + i] = t;
+      return setWording(st, next, 'Typed a new ' + label).then(function () { aimsg(a, 'Saved your ' + label + '.', 'ok'); });
+    }).catch(function () { el.textContent = before; aimsg(a, "That change couldn't be saved. Reload the page and try again.", 'err'); });
+  }
+  function handEdit(a) {
+    [].forEach.call(a.querySelectorAll('[data-c]'), function (el, i) {
+      var isHead = /^head/.test(el.dataset.c), limit = isHead ? LIMITS.head : LIMITS.intro, cc = el.parentNode.querySelector('.cc'), before = '';
+      el.setAttribute('contenteditable', 'true'); el.setAttribute('spellcheck', 'true'); el.setAttribute('role', 'textbox'); el.setAttribute('tabindex', '0');
+      el.setAttribute('aria-label', (isHead ? 'Headline ' : 'Intro text ') + (i % 2 ? 'B' : 'A') + '. Click to edit.');
+      function count() { if (!cc) return; var n = typed(el.textContent).length; cc.textContent = n + ' of ' + limit + ' characters'; cc.classList.toggle('over', n > limit); }
+      el.addEventListener('focus', function () { before = el.textContent; if (cc) cc.hidden = false; count(); mount(a).catch(function () {}); });
+      el.addEventListener('input', count);
+      el.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') { e.preventDefault(); el.blur(); }
+        else if (e.key === 'Escape') { el.textContent = before; el.blur(); }
+      });
+      el.addEventListener('paste', function (e) {   /* plain text only */
+        e.preventDefault();
+        var t = ((e.clipboardData || window.clipboardData).getData('text') || '').replace(/\s+/g, ' '), sel = window.getSelection();
+        if (!sel.rangeCount) return;
+        var r = sel.getRangeAt(0); r.deleteContents(); r.insertNode(document.createTextNode(t)); r.collapse(false); count();
+      });
+      el.addEventListener('blur', function () {
+        if (cc) cc.hidden = true;
+        var t = typed(el.textContent);
+        el.textContent = t || before;   /* also drops any formatting the browser added */
+        if (t && t !== typed(before)) commitCopy(a, i, t, before, el);
+      });
+    });
+  }
+
   /* ---------------------------------------------------------------- PNG and ZIP */
   function pngUrl(a) {
     return mount(a).then(function (st) {
@@ -354,6 +395,7 @@ function bind(E,saved){segsOf(E).forEach(function(seg){
       var x = item(id); x.removed = true; x.by = name.value.trim(); x.at = today(); paint(a); save(id);
     };
     a.querySelector('.nt textarea').addEventListener('input', function () { var x = item(id); x.note = this.value; clearTimeout(t); t = setTimeout(function () { save(id); }, 700); });
+    if (CAN_LIVE) handEdit(a);
     a.querySelector('.go').onclick = function () { requestEdit(a); };
     a.querySelector('.ai textarea').addEventListener('keydown', function (e) { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) { e.preventDefault(); requestEdit(a); } });
     a.querySelector('.undo').onclick = function () { undo(a); };
