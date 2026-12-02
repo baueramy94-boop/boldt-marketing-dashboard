@@ -106,6 +106,13 @@ ol.chap p{margin:0;color:var(--mute);line-height:1.5}
 .steady{margin-top:64px;padding-top:30px;border-top:1px solid rgba(255,255,255,.25);display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
 .steady div{display:flex;gap:36px;flex-wrap:wrap}
 .steady b{font-size:24px;font-weight:400;font-style:italic}
+.sec.alt{background:var(--card)}
+.wd{border-top:1px solid rgba(3,61,81,.18)}
+.wd>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px;padding:22px 0;border-bottom:1px solid rgba(3,61,81,.18);align-items:center}
+.wd .wdh{padding:14px 0}
+.wd .wdh span{font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--slate)}
+.wd q{quotes:none;font-style:italic;font-size:25px;line-height:1.2;color:var(--navy)}
+.wd b{font-size:18px;line-height:1.4;font-weight:600;color:var(--ink)}
 .fgrid{display:grid;grid-template-columns:.85fr 1.15fr;gap:70px}
 .fgrid .ph{border-radius:22px;background-size:cover;background-position:center;height:360px}
 .faq details{border-top:1px solid var(--line);padding:22px 0}
@@ -128,6 +135,7 @@ footer .logo{height:24px;margin-bottom:10px}
 @media (max-width:900px){
  .hgrid,.sgrid,.fgrid,.cgrid{grid-template-columns:1fr} .paths,.how{grid-template-columns:1fr}
  .hero{padding:120px 0 60px} .hero h1{font-size:min(40px,9.2vw)} .pcard h3{font-size:28px} .h2{font-size:34px} .sp-photo{min-height:340px}
+ .wd>div{grid-template-columns:1fr;gap:6px;padding:18px 0} .wd .wdh{display:none} .wd q{font-size:22px}
  .pcard.pick{transform:none} .formcard{padding:24px} .formcard h2,.glance h2,.closer .formcard h2{font-size:26px} .wrap{padding:0 22px} .nav{padding:20px 22px} .band p{font-size:22px} .closer h2{font-size:36px}
 }
 </style></head><body>

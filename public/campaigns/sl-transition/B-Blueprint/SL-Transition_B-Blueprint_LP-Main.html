@@ -81,6 +81,13 @@ h1 .h,h1 .s,h2 .h,h2 .s{display:block;text-wrap:balance}
 .sec{padding:110px 0}
 .gray{background:#F4F5F6}
 .h2{font-size:64px;color:var(--navy);margin:16px 0 48px}
+.wd{display:grid;gap:8px}
+.wd>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.wd .wdh span{font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--slate);padding:0 24px}
+.wd .wdh span+span{color:var(--green)}
+.wd .q,.wd b{display:flex;align-items:center;min-height:76px;padding:14px 24px;font-size:19px;line-height:1.35}
+.wd .q{background:#fff;border-left:5px solid var(--lg);color:#24343a}
+.wd b{background:#fff;border-left:5px solid var(--green);color:var(--navy);font-size:23px;line-height:1.15;box-shadow:0 10px 26px rgba(3,61,81,.08)}
 .intro{font-size:20px;line-height:1.55;color:#3a484e;max-width:800px;margin:-26px 0 44px}
 .h2.w{color:#fff}
 .h2.w .s{color:#9FB7C2}
@@ -136,6 +143,7 @@ footer .logo{height:22px;margin-bottom:8px}
  .hg,.fq,.gg{grid-template-columns:1fr} .ptiles,.tl,.how4{grid-template-columns:1fr} .sr{grid-template-columns:1fr 1fr}
  .sr div{padding:28px 14px!important;border:0} .sr b{font-size:72px}
  .hero h1{font-size:min(44px,11.4vw)} .pt h3{font-size:34px} .h2{font-size:34px} .getb h2{font-size:40px} .wrap{padding:0 22px} .nav{padding:18px 22px}
+ .wd>div{grid-template-columns:1fr;gap:0} .wd .wdh{display:none} .wd .q,.wd b{min-height:0} .wd b{margin-bottom:6px}
  .hv{height:380px;margin-bottom:40px} .mock{width:180px;height:233px} .mock-in{transform:scale(.2206)}
  .tt,.how4>div{min-height:0} .tt h3{margin-top:20px;font-size:32px;white-space:normal} .how4 h3{margin-top:8px;font-size:22px} .ctas{flex-wrap:wrap}
  .navyb,.getb{border-left-width:8px}
@@ -177,6 +185,10 @@ footer .logo{height:22px;margin-bottom:8px}
 <section class="navyb"><div class="wrap">
   <div class="lab w">How Boldt works with owners</div><h2 class="hd h2 w"><span class="h">One partner. One plan.</span><span class="s">From the first conversation to closing.</span></h2>
   <div class="how4"><div class="rv"><div class="hd n">1</div><h3 class="hd">We start with a conversation</h3><p>Confidential, with no obligation. Understand your community's value, which transition paths exist and what each could look like.</p></div><div class="rv"><div class="hd n">2</div><h3 class="hd">We buy your community directly</h3><p>Skip the broad auction. Work with one well-capitalized buyer focused on long-term ownership.</p></div><div class="rv"><div class="hd n">3</div><h3 class="hd">We bring the operator</h3><p>Before closing, we identify an experienced operating partner aligned with the culture and needs of your community.</p></div><div class="rv"><div class="hd n">4</div><h3 class="hd">You keep a share, if you choose</h3><p>Retain a stake in the real estate through a tax-efficient rollover and share in future value.</p></div></div>
+</div></section>
+<section class="sec gray"><div class="wrap">
+  <div class="lab">What owners ask us most</div><h2 class="hd h2"><span class="h">What most owners worry about.</span><span class="s">What Boldt delivers.</span></h2>
+  <div class="wd"><div class="wdh"><span>What most owners worry about</span><span>What Boldt delivers</span></div><div class="rv"><span class="q">Who will operate the community?</span><b class="hd">Established operating partners identified</b></div><div class="rv"><span class="q">What happens to my employees and residents?</span><b class="hd">Reduced disruption to residents and staff</b></div><div class="rv"><span class="q">Can I defer taxes?</span><b class="hd">Opportunity to roll equity and defer taxes</b></div><div class="rv"><span class="q">Can I retain a stake in future growth?</span><b class="hd">Continued participation in future growth</b></div><div class="rv"><span class="q">Is there a path to a complete sale?</span><b class="hd">Flexible transition structures tailored to your goals</b></div></div>
 </div></section>
 <section class="sec"><div class="wrap fq">
   <div><div class="lab">Common questions</div><h2 class="hd h2"><span class="h">You don't have to</span><span class="s">be ready to sell.</span></h2>
