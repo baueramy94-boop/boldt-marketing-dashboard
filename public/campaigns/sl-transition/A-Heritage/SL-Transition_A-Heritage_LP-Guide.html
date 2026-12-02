@@ -15,7 +15,7 @@
 .kicker{font-family:'Archivo',sans-serif;font-weight:700;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--slate)}
 
 form.lead{display:grid;gap:14px}
-form.lead .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+form.lead .row2{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:14px}
 form.lead label{display:grid;gap:6px;font-size:13px;font-weight:600;letter-spacing:.01em}
 form.lead input,form.lead select{font:inherit;font-weight:400;font-size:16px;padding:12px 14px;border-radius:8px;border:1px solid #C9CCD1;background:#fff;color:#1d2a30;width:100%;box-sizing:border-box}
 form.lead input:focus,form.lead select:focus{outline:3px solid rgba(235,188,78,.55);outline-offset:1px;border-color:#033D51}
@@ -57,7 +57,7 @@ body{margin:0;font-family:'Archivo',sans-serif;color:var(--ink);background:#fff}
 .hero{position:relative;background-size:cover;background-position:center 35%;color:#fff;padding:150px 0 90px}
 .shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(2,43,58,.94) 0%,rgba(2,43,58,.78) 48%,rgba(2,43,58,.35) 100%)}
 .hgrid{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center}
-.hero h1{font-size:54px;line-height:1.06;margin:18px 0 22px;color:#fff}
+.hero h1{font-size:clamp(34px,4.3vw,54px);line-height:1.06;margin:18px 0 22px;color:#fff}
 .sub{font-size:19px;line-height:1.55;color:#DCE7EB;max-width:560px}
 .ticks{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:10px}
 .ticks li{padding-left:30px;position:relative;font-size:16px;color:#fff}
@@ -73,12 +73,13 @@ form.lead .ok a{color:var(--navy)}
 .sec{padding:100px 0}
 .h2{font-size:46px;line-height:1.08;color:var(--navy);margin:12px 0 40px}
 .h2.w{color:#fff}
+.intro{font-size:19px;line-height:1.6;color:var(--mute);max-width:800px;margin:-22px 0 40px}
 .paths{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .pcard{background:var(--card);border-radius:22px;padding:30px}
 .pcard.pick{background:var(--navy);color:#fff;transform:translateY(-12px);box-shadow:0 24px 50px rgba(3,61,81,.25)}
 .pcard .pn{font-size:42px;font-style:italic;color:var(--slate)}
 .pcard.pick .pn{color:var(--gold)}
-.pcard h3{font-size:30px;margin:0 0 6px;color:var(--navy)}
+.pcard h3{font-size:clamp(22px,2.7vw,30px);margin:0 0 6px;color:var(--navy)}
 .pcard.pick h3{color:#fff}
 .pcard>p{color:var(--mute);margin:0 0 18px;min-height:44px}
 .pcard.pick>p,.pcard.pick dd{color:#DCE6EA}
@@ -126,7 +127,7 @@ footer{background:#022B3A;color:#9FB4BD;padding:44px 0;font-size:12.5px;line-hei
 footer .logo{height:24px;margin-bottom:10px}
 @media (max-width:900px){
  .hgrid,.sgrid,.fgrid,.cgrid{grid-template-columns:1fr} .paths,.how{grid-template-columns:1fr}
- .hero{padding:120px 0 60px} .hero h1{font-size:40px} .h2{font-size:34px} .sp-photo{min-height:340px}
+ .hero{padding:120px 0 60px} .hero h1{font-size:min(40px,9.2vw)} .pcard h3{font-size:28px} .h2{font-size:34px} .sp-photo{min-height:340px}
  .pcard.pick{transform:none} .formcard{padding:24px} .formcard h2,.glance h2,.closer .formcard h2{font-size:26px} .wrap{padding:0 22px} .nav{padding:20px 22px} .band p{font-size:22px} .closer h2{font-size:36px}
 }
 </style></head><body>
