@@ -2368,7 +2368,7 @@ new MutationObserver(render).observe(document.documentElement,{attributes:true,a
 
 /* ---------- Red flags (Dec 3, 2026) ----------
    Problems to act on fast (an ad account on hold, ads that stopped delivering). /api/flags checks LinkedIn and Google delivery
-   every few hours and keeps flags added here by hand. Open flags show as a banner on every page; flags for the report month
+   every hour and keeps flags added here by hand. Open flags show as a banner on every page; flags for the report month
    show, with their explanation, in the executive summary ("Red flags"). The month's data file can carry text for a flag
    (D.flagNotes by flag id); anything changed on the dashboard wins over it. */
 let RF=null, RF_ERR="", RF_ED="", RF_ADD=false;
@@ -2397,7 +2397,7 @@ function rfItem(f,manage){if(RF_ED===f.id)return `<li class="rf-i">${rfForm(f)}<
 // Executive summary section: the report month's flags marked for the summary, then (for anyone managing them) everything else.
 function rfSection(){if(!RF)return "";const ym=CURM||reportYM(),all=rfAll(),mine=all.filter(f=>f.exec!==false&&rfInMonth(f,ym)),rest=all.filter(f=>!mine.includes(f));
   let h=`<div class="panel rf-panel" id="red-flags"><div class="lt-h"><h3>Red flags</h3><button type="button" class="btn-sm no-print" data-rf-add>+ Add red flag</button></div>
-    <p class="sub">Issues in ${RM()} that affected results, with what happened and what we're doing about it. The dashboard checks LinkedIn and Google ad delivery every few hours and adds a flag the same day ads stop.</p>`;
+    <p class="sub">Issues in ${RM()} that affected results, with what happened and what we're doing about it. The dashboard checks LinkedIn and Google ad delivery every hour and adds a flag the same day ads stop.</p>`;
   if(RF_ADD)h+=`<ul class="rf-l">${`<li class="rf-i">${rfForm({id:"",area:"Other",start:new Date().toISOString().slice(0,10)})}</li>`}</ul>`;
   h+=mine.length?`<ul class="rf-l">${mine.map(f=>rfItem(f,true)).join("")}</ul>`:`<p class="note">No red flags for ${RM()}.</p>`;
   if(rest.length)h+=`<details class="or-more no-print"><summary>Other red flags (${rest.length})</summary><ul class="rf-l">${rest.map(f=>rfItem(f,true)).join("")}</ul></details>`;

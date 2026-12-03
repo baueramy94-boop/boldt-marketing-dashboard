@@ -35,7 +35,7 @@ export default async (req: Request, context: Context) => {
   try {
     if (req.method === "GET") {
       let auto: any = await store.get("auto", { type: "json" }).catch(() => null);
-      if (!auto || Date.now() - auto.at > 3 * 3600 * 1000) { if (auto) context.waitUntil(runCheck(store).catch(() => {})); else auto = await runCheck(store).catch(() => null); }
+      if (!auto || Date.now() - auto.at > 3600 * 1000) { if (auto) context.waitUntil(runCheck(store).catch(() => {})); else auto = await runCheck(store).catch(() => null); }
       const [manual, over] = await Promise.all([store.get("manual", { type: "json" }).catch(() => null), store.get("over", { type: "json" }).catch(() => null)]);
       return json({ ok: true, flags: merged(auto, manual || [], over || {}), checkedAt: auto ? auto.at : null });
     }

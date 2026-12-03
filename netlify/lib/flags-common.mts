@@ -39,12 +39,21 @@ export async function runCheck(store: any) {
   const flags: any[] = []; const errors: string[] = [];
   for (const [p, area] of [["linkedin", "LinkedIn Ads"], ["google_ads", "Google Ads"]] as const) {
     try {
-      const imp = await daily(p, iso(from), iso(today)); if (!imp) { errors.push("no Windsor key"); continue; }
+      const imp = await daily(p, iso(from), iso(new Date(t0))); if (!imp) { errors.push("no Windsor key"); continue; }
       for (const r of stops(imp, from, today)) {
         const name = p === "linkedin" ? "LinkedIn" : "Google";
         flags.push({ id: `${p}-stop-${r.start}`, src: "auto", area, start: r.start, end: r.end, status: r.open ? "open" : "resolved",
           title: r.open ? `${name} ads stopped delivering on ${fmt(r.start)}` : `${name} ads didn't deliver ${r.n === 1 ? `on ${fmt(r.start)}` : `${fmt(r.start)} to ${fmt(r.end)} (${r.n} days)`}`,
           detail: r.open ? `No ${name} impressions since ${fmt(r.start)}. Check the ad account for a billing hold, a payment problem or a review.` : `No ${name} impressions for ${r.n} day${r.n === 1 ? "" : "s"}; delivery picked up again after ${fmt(r.end)}.` });
+      }
+      // Same day: after 1 PM Central, a platform that delivered yesterday (and on most of the week before) but shows nothing
+      // so far today is flagged right away. It clears on the next hourly run if impressions show up.
+      const td = iso(new Date(t0)), yd = iso(new Date(t0 - DAY));
+      if (now.getUTCHours() >= 19 && !(imp[td] > 0) && imp[yd] > 0 && !flags.some(f => f.area === area && f.status === "open")) {
+        const wk = Array.from({ length: 7 }, (_, k) => iso(new Date(t0 - (k + 1) * DAY))).filter(d => imp[d] > 0).length;
+        const name = p === "linkedin" ? "LinkedIn" : "Google";
+        if (wk >= 5) flags.push({ id: `${p}-stop-${td}`, src: "auto", area, start: td, end: "", status: "open", title: `No ${name} impressions so far today`,
+          detail: `${name} ads delivered yesterday but have no impressions today as of ${now.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", timeZone: "America/Chicago" })} Central. Check the ad account for a billing hold, a payment problem or a review. This clears on its own if delivery shows up in the next hourly check.` });
       }
     } catch (e: any) { errors.push(String(e?.message || e)); }
   }
