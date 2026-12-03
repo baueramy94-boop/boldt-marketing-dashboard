@@ -399,3 +399,7 @@ After the marketing report is saved, write the sales write-up for the month just
 - Open flags show as a banner at the top of every marketing page. The Executive summary's Red flags panel lists the report month's flags (marked for the summary) with what happened, impact and what we're doing; other flags sit under "Other red flags".
 - A month's data file can carry text for a flag in `flagNotes` (by flag id: title, area, detail, impact, action); anything changed on the dashboard wins over it. November 2026 has notes for the LinkedIn holds Oct 30 to Nov 1 and Nov 25 to Dec 2 (account hold over billing and a LinkedIn system error; delivery resumed Dec 3).
 - Monthly run: for each delivery flag in the month, write `flagNotes` with a plain explanation (and confirm the cause with Amy's notes); never call a flag a tracking or data problem.
+
+### Engaged company counts after removals (Dec 3, 2026)
+- `defMql.lists.newYtd` rows must use the month number ([domain, 11, channels]). The Dec 1 run wrote November as "2026-11", so once any company had been removed from the MQL counts the page recounted November as 0 new and 0 engaged. Fixed in the data (normalized to 11) and in `applyExcl`, which now reads either form.
+- `lists.activeOct` and `lists.engagedYtd` must hold every domain behind `activeOct` and `engagedYtd`. If a list is shorter than its count, the page now subtracts removed companies from the count instead of recounting the short list. November's activeOct list has 78 of the 145 domains; the monthly run should write the full list.

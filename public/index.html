@@ -1325,12 +1325,17 @@ function applyExcl(){
   const X=D.defMql; if(!X||!X.lists)return; const ex=new Set(Object.keys(EXCL)); const ym=+String(X.month||"2026-10").slice(5,7);
   X.excluded=Object.entries(EXCL).map(([d,v])=>({domain:d,...v}));
   if(!ex.size)return;
-  const L=X.lists, nw=L.newYtd.filter(x=>!ex.has(x[0]));
+  // Months in lists.newYtd may be a number (11) or "YYYY-MM" ("2026-11"); both mean the same month.
+  const mo=v=>typeof v==="number"?v:+String(v).slice(5,7);
+  const L=X.lists, nw=L.newYtd.map(x=>[x[0],mo(x[1]),x[2]]).filter(x=>!ex.has(x[0]));
   X.companies=(X.companies||[]).filter(c=>!ex.has(c.domain));
   X.ytdNew=nw.length; X.newOct=nw.filter(x=>x[1]===ym).length;
   X.monthlyNew=(X.monthlyNew||[]).map((_,i)=>nw.filter(x=>x[1]===i+1).length);
   if(X.newBySource){const B=X.newBySource.bySource;Object.keys(B).forEach(k=>{B[k]=B[k].map((_,i)=>nw.filter(x=>x[1]===i+1&&x[2].includes(k)).length);});X.newBySource.total=X.monthlyNew.slice();}
-  X.engagedYtd=L.engagedYtd.filter(d=>!ex.has(d)).length; X.activeOct=L.activeOct.filter(d=>!ex.has(d)).length;
+  // If a domain list is shorter than its count (a month whose list wasn't fully rebuilt), take the removed companies off the count
+  // instead of recounting the list, so a partial list never shrinks the number.
+  const less=(n,list)=>list.length>=n?list.filter(d=>!ex.has(d)).length:n-list.filter(d=>ex.has(d)).length;
+  X.engagedYtd=less(X.engagedYtd,L.engagedYtd); X.activeOct=less(X.activeOct,L.activeOct);
   const nb={};X.companies.forEach(c=>c.channels.forEach(k=>nb[k]=(nb[k]||0)+1));X.newByChannel=nb;
   if(X.hot)X.hot=X.hot.filter(h=>!ex.has(h.domain));
 }
