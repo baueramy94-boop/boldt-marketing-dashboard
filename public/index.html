@@ -437,6 +437,7 @@ body.editing .ed-mod{background:color-mix(in srgb,var(--yellow) 16%,transparent)
 .ed-st{color:var(--yellow);font-weight:600}
 .ed-bar button{font:inherit;font-weight:700;padding:6px 14px;border-radius:999px;border:0;background:var(--yellow);color:#1B1B1B;cursor:pointer}
 .rf-ban{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;background:color-mix(in srgb,var(--bad) 11%,var(--surface));border:1px solid color-mix(in srgb,var(--bad) 35%,var(--surface));border-left:5px solid var(--bad);border-radius:10px;padding:10px 14px;margin:0 0 16px;color:var(--ink);font-size:14px}
+.rf-sub{margin:14px 0 6px;font-size:14px}
 .rf-ban b{font-weight:800;color:var(--bad)}.rf-ban span{flex:1 1 300px}.rf-ban a{font-weight:700;color:var(--bad)}
 .rf-panel{border-left:5px solid var(--bad)}.rf-l{list-style:none;margin:6px 0 0;padding:0}.rf-i{border-top:1px solid var(--line);padding:12px 0}.rf-i:first-child{border-top:0}
 .rf-i p{margin:6px 0 0;font-size:14px;line-height:1.5}.rf-i.done{opacity:.85}.rf-h{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}.rf-h b{font-size:15px}
@@ -2393,14 +2394,17 @@ function rfItem(f,manage){if(RF_ED===f.id)return `<li class="rf-i">${rfForm(f)}<
   return `<li class="rf-i ${f.status==="open"?"open":"done"}"><div class="rf-h"><span class="chip ${f.status==="open"?"bad":"good"}">${f.status==="open"?"Open":"Resolved"}</span><span class="chip">${esc(f.area||"Other")}</span><b>${esc(f.title)}</b>${f.start?`<span class="note" style="margin:0">${rfDates(f)}</span>`:""}</div>
     ${f.detail?`<p>${esc(f.detail)}</p>`:""}${f.impact?`<p><b>Impact:</b> ${esc(f.impact)}</p>`:""}${f.action?`<p><b>What we're doing:</b> ${esc(f.action)}</p>`:""}
     ${manage?`<div class="rf-act no-print"><button type="button" class="btn-sm" data-rf-edit="${esc(f.id)}">Edit</button><button type="button" class="btn-sm" data-rf-status="${esc(f.id)}" data-v="${f.status==="open"?"resolved":"open"}">${f.status==="open"?"Mark resolved":"Reopen"}</button>
-      <label class="rf-ex"><input type="checkbox" data-rf-exec="${esc(f.id)}" ${f.exec!==false?"checked":""}> Show in the executive summary</label><button type="button" class="linkbtn" data-rf-hide="${esc(f.id)}">Remove</button>${f.src==="auto"?`<span class="note" style="margin:0">Found by the delivery check</span>`:f.by?`<span class="note" style="margin:0">Added by ${esc(f.by)}</span>`:""}</div>`:""}</li>`;}
+      <label class="rf-ex"><input type="checkbox" data-rf-exec="${esc(f.id)}" ${f.exec!==false?"checked":""}> Show in the executive summary</label><button type="button" class="linkbtn" data-rf-hide="${esc(f.id)}">Remove</button>${f.src==="auto"?`<span class="note" style="margin:0">Found by the ${f.kind==="messaging"?"ad wording":"delivery"} check</span>`:f.by?`<span class="note" style="margin:0">Added by ${esc(f.by)}</span>`:""}</div>`:""}</li>`;}
 // Executive summary section: the report month's flags marked for the summary, then (for anyone managing them) everything else.
 function rfSection(){if(!RF)return "";const ym=CURM||reportYM(),all=rfAll(),mine=all.filter(f=>f.exec!==false&&rfInMonth(f,ym)),rest=all.filter(f=>!mine.includes(f));
   let h=`<div class="panel rf-panel" id="red-flags"><div class="lt-h"><h3>Red flags</h3><button type="button" class="btn-sm no-print" data-rf-add>+ Add red flag</button></div>
-    <p class="sub">Issues in ${RM()} that affected results, with what happened and what we're doing about it. The dashboard checks LinkedIn and Google ad delivery every hour and adds a flag the same day ads stop.</p>`;
+    <p class="sub">Issues in ${RM()} that affected results, with what happened and what we're doing about it. The dashboard checks LinkedIn and Google ad delivery every hour and adds a flag the same day ads stop. Once a day it also reads the wording of every running ad and flags dated messaging, like a past year, or this year's outlook in November and December.</p>`;
   if(RF_ADD)h+=`<ul class="rf-l">${`<li class="rf-i">${rfForm({id:"",area:"Other",start:new Date().toISOString().slice(0,10)})}</li>`}</ul>`;
   h+=mine.length?`<ul class="rf-l">${mine.map(f=>rfItem(f,true)).join("")}</ul>`:`<p class="note">No red flags for ${RM()}.</p>`;
-  if(rest.length)h+=`<details class="or-more no-print"><summary>Other red flags (${rest.length})</summary><ul class="rf-l">${rest.map(f=>rfItem(f,true)).join("")}</ul></details>`;
+  // dated ad wording that's still running: shown open (it's a to-do), kept out of print and the leadership summary
+  const words=rest.filter(f=>f.kind==="messaging"&&f.status==="open"),rest2=rest.filter(f=>!words.includes(f));
+  if(words.length)h+=`<div class="no-print"><h4 class="rf-sub">Ad wording to update (${words.length})</h4><ul class="rf-l">${words.map(f=>rfItem(f,true)).join("")}</ul></div>`;
+  if(rest2.length)h+=`<details class="or-more no-print"><summary>Other red flags (${rest2.length})</summary><ul class="rf-l">${rest2.map(f=>rfItem(f,true)).join("")}</ul></details>`;
   if(RF_ERR)h+=`<p class="note" style="color:var(--bad)">${esc(RF_ERR)}</p>`;
   return h+`</div>`;}
 function rfPost(body,st){if(st)st.textContent="Saving…";return fetch("/api/flags",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(body)}).then(r=>r.json()).then(j=>{if(!j.ok)throw j;RF=j.flags||[];RF_ED="";RF_ADD=false;render2();})

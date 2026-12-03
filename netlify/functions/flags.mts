@@ -8,8 +8,12 @@ import { flagStore, runCheck } from "../lib/flags-common.mts";
  * Two sources, merged here:
  *  - Automatic: a delivery check on LinkedIn Ads and Google Ads (Windsor.ai, account totals by day, last 60 days). A run of
  *    days with no impressions, after the platform was delivering, is a flag ("<platform>-stop-<first day>"). It runs every
- *    3 hours (flags-check, scheduled) and whenever the page asks and the last check is over 3 hours old. Result in Netlify
+ *    hour (flags-check, scheduled) and whenever the page asks and the last check is over an hour old. Result in Netlify
  *    Blobs store "flags", key "auto".
+ *  - Automatic, once a day: dated wording in running ads (LinkedIn headline, intro text and landing page; Google RSA
+ *    headlines, descriptions and final URLs, healthcare only). A past year, this year in Nov/Dec, a passed date, quarter or
+ *    season is a flag ("msg-<platform>-<term>", kind "messaging", out of the executive summary by default). See
+ *    messagingCheck in lib/flags-common.mts.
  *  - Added by hand on the dashboard (key "manual").
  * Edits to any flag (title, explanation, impact, what we're doing, resolved, include in the executive summary, hidden) are
  * kept by id in key "over", so the check can run again without losing them.
