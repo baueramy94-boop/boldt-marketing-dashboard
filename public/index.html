@@ -1017,7 +1017,7 @@ document.addEventListener("change",e=>{if(e.target.id==="rnd-week"){RND_W=e.targ
 /* ---------- Campaign Builder (Nov 18, 2026): healthcare campaigns, built in order: LinkedIn ads, landing page, PDF ---------- */
 const CB_CAMPS=[{key:"wl-senior-living",name:"White Label Senior Living",line:"Healthcare",dir:"campaigns/white-label",ads:24,status:"Ready for review",
   about:"A new offer for health systems: a senior living community with the health system's name on it. Boldt develops and finances the real estate, and an experienced senior living operator runs the community."},
- {key:"sl-transition",name:"Senior Living Owners: Transition Planning",line:"Senior Living",dir:"campaigns/sl-transition",ads:36,status:"Ready for review",
+ {key:"sl-transition",name:"Senior Living Owners: Transition Planning",line:"Senior Living",dir:"campaigns/sl-transition",ads:18,ids:["A-01-third-option","A-02-plan-then-do","A-03-whos-planning","A-04-largest-asset","A-05-heirs","A-06-operator-first","A-07-how-we-help","A-08-one-buyer","A-09-start-here","A-10-starts-earlier","A-11-owner-questions","A-12-who-operates","A-13-employees-residents","A-14-defer-taxes","A-15-keep-a-stake","A-16-complete-sale","A-RT1","A-RT2"],status:"Ready for review",
   about:"",
   sheet:"SL-Transition_Copy-and-Launch-Sheet.xlsx",
   steps:[
@@ -1082,7 +1082,8 @@ document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest
 });
 function cbLoad(c){if(CB[c.key])return;CB[c.key]={loading:true};fetch(`/api/campaigns?c=${c.key}`,{cache:"no-store"}).then(r=>r.json()).then(j=>{CB[c.key]=j.ok?{items:(j.state||{}).items||{}}:{err:true};if(current()==="campaigns")render();}).catch(()=>{CB[c.key]={err:true};if(current()==="campaigns")render();});}
 function cbStats(c){const d=CB[c.key];if(!d||d.loading)return`<span class="note" style="margin:0">Loading review status…</span>`;if(d.err)return`<span class="note" style="margin:0">Review status isn't available right now.</span>`;
-  let ok=0,ch=0,rm=0;Object.values(d.items).forEach(it=>{if(it.removed)rm++;else if(it.status==="approved")ok++;else if(it.status==="changes")ch++;});const pend=Math.max(0,c.ads-ok-ch-rm);
+  /* c.ids = the ads in the campaign now; reviews saved for ads that were taken out are not counted */
+  let ok=0,ch=0,rm=0;(c.ids?c.ids.map(id=>d.items[id]).filter(Boolean):Object.values(d.items)).forEach(it=>{if(it.removed)rm++;else if(it.status==="approved")ok++;else if(it.status==="changes")ch++;});const pend=Math.max(0,c.ads-ok-ch-rm);
   return`<span class="chip good">${ok} approved</span><span class="chip">${ch} need changes</span><span class="chip">${pend} not reviewed</span>${rm?`<span class="chip">${rm} removed</span>`:""}`;}
 function cbSteps(c){if(!c.steps)return "";
   return `<ol class="cb-steps">${c.steps.map((st,i)=>`<li class="cb-step"><span class="n">Step ${i+1}</span><h4>${esc(st.h)}</h4>${st.p?`<p>${esc(st.p)}</p>`:""}${st.stats?`<div class="cb-stat">${cbStats(c)}</div>`:""}<div class="cb-act">${st.acts.map(([l,f,dl,nw],k)=>`<a class="cb-btn${k?" line":""}" href="${c.dir}/${f}"${dl?` download${dl===1?"":`="${esc(dl)}"`}`:""}${nw?` target="_blank" rel="noopener"`:""}>${esc(l)}</a>`).join("")}</div></li>`).join("")}</ol>
