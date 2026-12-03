@@ -385,3 +385,6 @@ After the marketing report is saved, write the sales write-up for the month just
 - A task's date follows its milestone (milestone date + offset). Changing a milestone date in the editor moves its tasks unless the task's own date was changed by hand (then `pinned`).
 - One-time move (Dec 3, 2026): the first time the page loads live data, the 15 Project Milestones rows (t101 to t116) move off the Marketing board into 8 projects (UF Health Wildwood, UF Health Jacksonville, Beaufort Memorial Hilton Head, VMFH West Seattle, VMFH Puyallup, HonorHealth, SIH, UNMC Bennington), keeping their ids, dates, statuses and notes, and each open milestone gets its marketing plan. Ids are fixed (`pj-<name>`, `<milestone id>-<slot>`), so running it twice changes nothing. PIH videography and the PIH topping out article stay on the Marketing board.
 - The dashboard's Marketing projects lists (`trackerLists` in index.html) skip project and milestone rows; marketing tasks from this tracker still count.
+
+### Executive summary (Dec 3, 2026)
+- The "Delivered in <month>" list of completed tracker projects was removed from the executive summary at Amy's request. The monthly run can stop writing `projects` for it; `upcoming` and `exec.nextMonth` stay.

@@ -2270,7 +2270,7 @@ R.exec=()=>{
   h+=`<article class="panel ex-doc">`;
   if(E.headline||EDITING) h+=E_("exec.headline","p","ex-lede");
   live("exec.sections",E.sections).forEach(([sec,i])=>{const b=`exec.sections.${i}`;h+=`<section class="${gone(b).trim()}">${E_(b+".title","h3")}${sec.body!=null||EDITING&&!sec.bullets?E_(b+".body","p"):""}${sec.bullets?elist(b+".bullets"):""}${delBtn(b)}</section>`;});
-  if(T.done.length) h+=`<section><h3>Delivered in ${RM()}</h3>${list(T.done.slice(0,12).map(p=>esc(p.project)))}${T.done.length>12?`<p class="note">Plus ${T.done.length-12} more.</p>`:""}${CAL?`<p class="note"><a href="tracker.html">Open the project calendar</a> to see or edit every project.</p>`:""}</section>`;
+  // "Delivered in <month>" (tracker projects completed that month) removed from the executive summary Dec 3, 2026 at Amy's request.
   if(E.nextMonth||EDITING) h+=`<section><h3>Focus for ${NM()}</h3>${elist("exec.nextMonth")}</section>`;
   h+=`</article>`;
   h+=`<div class="ex-more">${SP.fl}${SP.ch}</div>`;
