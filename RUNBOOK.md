@@ -389,3 +389,13 @@ After the marketing report is saved, write the sales write-up for the month just
 ### Executive summary (Dec 3, 2026)
 - The "Delivered in <month>" list of completed tracker projects was removed from the executive summary at Amy's request. The monthly run can stop writing `projects` for it; `upcoming` and `exec.nextMonth` stay.
 - November 2026 MQLs: no HubSpot Lead records were created in November (they are made by hand in batches near month end), so `leads.mql[10]` was set to 31, the engagement-based New MQL count (`defMql.monthlyNew[10]`), at Amy's request (Dec 3, 2026). The daily budget task still writes the HubSpot Lead count to the budget Sheet's Feed row 17, so the Sheet shows 0 for November.
+
+### Recommendations: blogs and articles combined (Dec 3, 2026)
+- R&D article topics and Blog or Article content ideas share one "Blog / article" label and sit together in each timeframe; an article topic that repeats a blog idea (60% of its words) is dropped. Item ids didn't change, so complete and delete states carry over.
+
+### Red flags (Dec 3, 2026)
+- `/api/flags` (netlify/functions/flags.mts, shared check in netlify/lib/flags-common.mts, Blobs store `flags`). A delivery check pulls LinkedIn and Google account totals by day from Windsor (WINDSOR_API_KEY) for the last 60 days; any run of days with no impressions after the platform delivered on 3 of the 7 days before becomes a flag `<platform>-stop-<first day>` (open while it's still happening). Yesterday only counts after 9 AM Central. It runs every 3 hours (flags-check.mts, scheduled) and when the page loads if the last check is over 3 hours old.
+- Flags can also be added by hand (Executive summary, Red flags, + Add red flag). Edits, resolve, remove and "Show in the executive summary" save for everyone (key `over`, by flag id).
+- Open flags show as a banner at the top of every marketing page. The Executive summary's Red flags panel lists the report month's flags (marked for the summary) with what happened, impact and what we're doing; other flags sit under "Other red flags".
+- A month's data file can carry text for a flag in `flagNotes` (by flag id: title, area, detail, impact, action); anything changed on the dashboard wins over it. November 2026 has notes for the LinkedIn holds Oct 30 to Nov 1 and Nov 25 to Dec 2 (account hold over billing and a LinkedIn system error; delivery resumed Dec 3).
+- Monthly run: for each delivery flag in the month, write `flagNotes` with a plain explanation (and confirm the cause with Amy's notes); never call a flag a tracking or data problem.
