@@ -368,6 +368,12 @@ After the marketing report is saved, write the sales write-up for the month just
 - Phase (`GET /api/blog` list, `POST /api/blog { action: phase, id, phase }`, Blobs `blog-drafts` key `ph/<id>`): the newest of the phase set on the tab and the review page's Approve / Request changes (`rv/<id>`). With neither, a draft with comments is In review, otherwise Draft. Clicking "Share for review" on a Draft moves it to In review. Published is set by hand from the menu.
 
 
+### Project Milestones tracker, second pass (Dec 3, 2026)
+- All projects page: the comprehensive timeline uses labeled badges (A client approval, E event, PR press release, S social, W website, P photography, V video, CX customer survey, CS case study, article or awards, D design and signage) and larger milestone diamonds. Markers that would touch drop to the next line. Project names and summary cards open the project.
+- One project at a time (Open project timeline): KPI tiles and two views. Timeline shows every marketing task as its own row under its milestone, with a bar for the work window (from `start` to the deadline), the deadline badge and date, dashed lines at each milestone and a gold line for today; it opens scrolled to today. Calendar is a month grid of deadlines and milestones with previous and next month. Below: items with dates TBD and the full checklist. Export this project to calendar (.ics) exports one project.
+- Plan rows are now [slot, type, title, work starts, deadline] in days from the milestone. Plan tasks nobody has edited (not pinned, status Not started) are re-timed to the current plan when the page loads (`msSyncPlan`).
+- Milestone types added: Project award / announcement (replaces Project award), Design / rendering release, Financial close, Coming soon signage, One-year anniversary. Completion also gained Industry award submissions (60 to 90 days after).
+
 ### Project Milestones tracker (tracker.html, Dec 3, 2026)
 - Third tracker on the tracker page: Marketing, Rebrand, **Project Milestones**. It has its own page (no tabs or filters): KPI tiles, a visual timeline, Coming up (overdue marketing tasks plus the next 45 days) and a card per project. Export to calendar (.ics) downloads every open, dated milestone and marketing task as all-day events for Outlook or Google Calendar.
 - Storage: ordinary rows in the tracker Sheet (`Items` tab) with board `milestones` and workstream Project Milestones; the extra fields ride in the `extra` column, so the Apps Script didn't change.
