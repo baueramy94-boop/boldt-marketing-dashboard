@@ -388,3 +388,4 @@ After the marketing report is saved, write the sales write-up for the month just
 
 ### Executive summary (Dec 3, 2026)
 - The "Delivered in <month>" list of completed tracker projects was removed from the executive summary at Amy's request. The monthly run can stop writing `projects` for it; `upcoming` and `exec.nextMonth` stay.
+- November 2026 MQLs: no HubSpot Lead records were created in November (they are made by hand in batches near month end), so `leads.mql[10]` was set to 31, the engagement-based New MQL count (`defMql.monthlyNew[10]`), at Amy's request (Dec 3, 2026). The daily budget task still writes the HubSpot Lead count to the budget Sheet's Feed row 17, so the Sheet shows 0 for November.
