@@ -683,6 +683,7 @@ function budgetTotals(lines){const cm=CM();const a=lines.map(l=>sum(l.actual.sli
 /* ---------- pages ---------- */
 const R={};
 let CAMP_M=null;
+const FATC=()=>[css("--c-hc"),css("--c-ga"),css("--c-sl"),css("--mk-em"),css("--mk-web"),css("--c-budget")];   // one color per long-running ad
 function head(title,sub){return `<div class="page-head"><h2>${title}</h2><p>${sub}</p></div>${rfBanner()}`;}
 function kpi(l,v,d=""){return `<div class="panel kpi"><div class="l">${l}</div><div class="v num">${v}</div>${d?`<div class="d">${d}</div>`:""}</div>`;}
 function phKpi(l,d){return `<div class="panel kpi placeholder"><div class="l">${l}</div><div class="v num">–</div><div class="d">${d}</div></div>`;}
@@ -1994,10 +1995,10 @@ R.creative=()=>{
     ${v.map(z=>`<tr><td class="l">${esc(z.k)}${z.impr<10000||z.ads<2?' <span class="chip">Directional</span>':''}</td><td>${z.ads}</td><td>${N(z.impr)}</td><td><b>${P(z.ctr,2)}</b></td><td>${z.cpc?$(z.cpc,2):"–"}</td><td>${z.conv}</td></tr>`).join("")}</tbody></table></div></div>`;};
   h+=tbl("Theme","Message theme");
   h+=`<div class="grid g-2">${tbl("Headline form","Headline form")}${tbl("Length","Headline length")}${tbl("Names Boldt","Brand name in the headline")}${tbl('Speaks to "you"','Speaking to "you"')}${div==="HC"?`<div class="panel"><h3>Format</h3><div class="tbl-wrap"><table><thead><tr><th class="l">Format</th><th>Ads</th><th>CTR</th><th>CPC</th><th>Conv.</th><th>Cost / conv.</th></tr></thead><tbody>${all.Format.map(z=>`<tr><td class="l">${z.k}</td><td>${z.ads}</td><td>${P(z.ctr,2)}</td><td>${$(z.cpc,2)}</td><td>${z.conv}</td><td>${z.cpconv?$(z.cpconv):"–"}</td></tr>`).join("")}</tbody></table></div></div>`:tbl("Format","Format")}</div>`;
-  const fat=CA.fatigue.filter(f=>f.div===div);
+  const fat=CA.fatigue.filter(f=>f.div===div);   // months run through the report month (was fixed at 10 until Dec 3, 2026)
   if(fat.length) h+=`<div class="panel"><h3>Long-running ads over time</h3><p class="sub">Click-through rate by month for ads that ran 5 months or more. A falling line would mean creative fatigue.</p>
-    ${legend(fat.map((f,i)=>({name:f.title.slice(0,42),color:[css("--c-hc"),css("--c-ga"),css("--c-sl")][i%3]})))}
-    ${chart({labels:D.months.slice(0,10),lines:fat.map((f,i)=>({name:f.title,color:[css("--c-hc"),css("--c-ga"),css("--c-sl")][i%3],values:D.months.slice(0,10).map((_,m)=>{const s=f.series.find(x=>x.m===m+1);return s&&s.impr>=1500?s.ctr:null;}),endLabel:false})),fmt:v=>P(v,1),h:220})}
+    ${legend(fat.map((f,i)=>({name:f.title.slice(0,42),color:FATC()[i%FATC().length]})))}
+    ${chart({labels:D.months.slice(0,CM()),lines:fat.map((f,i)=>({name:f.title,color:FATC()[i%FATC().length],values:D.months.slice(0,CM()).map((_,m)=>{const s=f.series.find(x=>x.m===m+1);return s&&s.impr>=1500?s.ctr:null;}),endLabel:false})),fmt:v=>P(v,1),h:220})}
     ${showNote("fatigueNote")}</div>`;
   const BP=TXT("bestPractices");
   h+=`<div class="panel"><h3>Best practices to apply</h3><p class="sub">Drawn from this year's results. Saved as standing guidance for new ads.</p><ol class="bp">${live("text.bestPractices",BP).map(([b,i])=>`<li class="${gone("text.bestPractices."+i).trim()}"><b>${E(`text.bestPractices.${i}.0`)}.</b> ${E(`text.bestPractices.${i}.1`)}${delBtn("text.bestPractices."+i)}</li>`).join("")}</ol>${addBtn("text.bestPractices","pair")}</div>`;
