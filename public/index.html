@@ -2054,7 +2054,7 @@ function nextYM(){const m=CM()%12+1, y=CM()===12?2027:2026;return `${y}-${String
 function trackerLists(){
   const ym=reportYM(), nx=nextYM();
   if(TRK&&LATEST){
-    TRK=TRK.filter(i=>i.kind!=="meeting");
+    TRK=TRK.filter(i=>i.kind!=="meeting"&&i.kind!=="project"&&i.kind!=="milestone");   // project and milestone rows live on the Project Milestones tracker; their marketing tasks still count
     const done=TRK.filter(i=>i.status==="Complete"&&(ymOf(i.completedAt)===ym||(!i.completedAt&&ymOf(i.due)===ym)))
       .map(i=>({project:i.title,cat:i.ws,owner:(i.owners||[]).join(", "),status:"Complete"}));
     const active=TRK.filter(i=>["In progress","In review"].includes(i.status)&&ymOf(i.due)<=ym)

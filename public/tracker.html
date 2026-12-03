@@ -343,6 +343,62 @@ body[data-view="archive"] #kpis, body[data-view="archive"] section.filters, body
   .tl-wrap{max-height:none;overflow:visible}
 }
 [hidden]{display:none!important}
+/* Project milestones board (Dec 3, 2026) */
+#v-ms{display:none}
+body[data-tracker="milestones"] #v-ms{display:block}
+body[data-tracker="milestones"] .tabs,body[data-tracker="milestones"] #kpis,body[data-tracker="milestones"] section.filters,body[data-tracker="milestones"] #footnote,body[data-tracker="milestones"] .view{display:none!important}
+body[data-tracker="milestones"] header.top{padding-bottom:16px}
+.b2.sm{padding:5px 10px;font-size:12.5px}.b2.pri{background:var(--navy);border-color:var(--navy);color:#fff}
+.ms-top{display:flex;flex-wrap:wrap;gap:10px 20px;justify-content:space-between;align-items:center;margin-bottom:14px}.ms-top .help{max-width:640px;color:var(--gray);font-size:13px}
+.ms-act{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ms-k{grid-template-columns:repeat(6,minmax(0,1fr))}
+.ms-sec{margin:18px 0 26px}.ms-h{font-size:20px;font-stretch:75%;font-weight:900;color:var(--navy);text-transform:uppercase;letter-spacing:.03em;margin:0 0 10px}
+.help{font-size:12.5px;color:var(--muted)}
+.ms-form{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#F4F8FA;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0 10px}
+.ms-form input,.ms-form select{border:1px solid #CDD0D4;border-radius:8px;padding:7px 9px;background:#fff}.ms-form #msPName{flex:1 1 300px}.card-f{background:#fff}
+.ms-dia{display:inline-block;width:10px;height:10px;background:var(--navy);transform:rotate(45deg);border:2px solid var(--yellow);flex:none;margin-right:2px}
+.ms-dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c);flex:none;border:1px solid rgba(0,0,0,.08)}.ms-dot.od{border:2px solid var(--brick)}.ms-dot.dn{opacity:.5}
+.ms-tag{display:inline-flex;align-items:center;font-size:11.5px;font-weight:700;border-radius:20px;padding:1px 8px;background:color-mix(in srgb,var(--c,#033D51) 14%,#fff);color:color-mix(in srgb,var(--c,#033D51) 80%,#000);white-space:nowrap}
+.ms-lk{border:0;background:none;padding:0;font:inherit;color:inherit;cursor:pointer;text-align:left;display:inline-flex;gap:6px;align-items:center}.ms-lk:hover{text-decoration:underline;color:var(--navy)}
+/* visual timeline */
+.tl2{background:#fff;border:1px solid var(--line);border-radius:12px;overflow-x:auto}
+.tl-row{display:grid;grid-template-columns:230px minmax(780px,1fr);border-bottom:1px solid var(--line)}
+.tl-proj .tl-row.lane2{border-bottom:1px dashed var(--line)}.tl-proj .tl-row.lane2:last-child{border-bottom:1px solid var(--line)}.tl-proj:last-child .tl-row:last-child{border-bottom:0}
+.tl-lab{position:sticky;left:0;z-index:2;background:#FAFAFB;border-right:1px solid var(--line);padding:8px 10px;display:flex;align-items:center;gap:6px;font-weight:700;font-size:13px;min-width:0}
+.tl-lab.sub{font-weight:600;font-size:12px;color:var(--gray);padding:4px 10px 4px 30px;background:#fff}
+.tl-pn{color:var(--ink);text-decoration:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tl-pn:hover{text-decoration:underline}
+.tl-tog{border:0;background:none;cursor:pointer;color:var(--slate);font-size:12px;width:18px;padding:0}
+.tl-tbd{margin-left:auto;font-size:11px;font-weight:700;color:#7a5400;background:#FBF0D6;border-radius:20px;padding:0 7px;white-space:nowrap}
+.tl-track{position:relative;height:34px}.tl-track.ms{height:46px}.tl-row.lane2 .tl-track{height:26px}
+.tl-grid i{position:absolute;top:0;bottom:0;width:1px;background:#EEF0F2}.tl-grid i.yr{background:#C9CDD2}.tl-grid b{position:absolute;top:0;bottom:0;width:2px;background:var(--gold);z-index:1}
+.tl-head .tl-lab{background:#fff;gap:4px}.tl-track.hd{height:40px}
+.tl-track.hd span{position:absolute;top:0;bottom:0;padding:8px 6px;font-stretch:75%;font-weight:800;font-size:13px;text-transform:uppercase;color:var(--navy);letter-spacing:.04em;border-left:1px solid #EEF0F2}
+.tl-track.hd span.cur{background:var(--navy);color:#fff;box-shadow:inset 0 -4px 0 var(--yellow)}.tl-track.hd em{display:block;font-style:normal;font-size:10.5px;font-weight:500;opacity:.75;letter-spacing:0}
+.tl-line{position:absolute;top:22px;height:3px;background:#BFD0D8;border-radius:2px}
+.tl-ms{position:absolute;top:8px;transform:translateX(-7px);border:0;background:none;padding:0;cursor:pointer;display:flex;flex-direction:column;align-items:flex-start;z-index:2}
+.tl-ms i{width:14px;height:14px;background:var(--navy);transform:rotate(45deg);border:2px solid var(--yellow);display:block;margin-top:7px}
+.tl-ms span{position:absolute;left:18px;top:6px;font-size:11px;font-weight:700;color:var(--navy);white-space:nowrap;background:rgba(255,255,255,.85);padding:0 3px;border-radius:3px}
+.tl-ms.low span{top:26px}.tl-track.ms{height:52px}.tl-none{position:absolute;left:10px;top:5px;font-size:12px;color:var(--muted)}
+.tl-ms.done i{background:#9A9CA1;border-color:#fff}.tl-ms.done span{color:var(--muted)}
+.tl-ms:hover i,.tl-ms:focus-visible i{box-shadow:0 0 0 3px rgba(235,188,78,.5)}
+.tl-mk{position:absolute;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--c);border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.15);cursor:pointer;padding:0;z-index:2}
+.tl-mk.od{box-shadow:0 0 0 2px var(--brick)}.tl-mk.done{opacity:.4}.tl-mk:hover,.tl-mk:focus-visible{transform:scale(1.4);z-index:3}
+/* coming up */
+table.ms-up{border-collapse:collapse;width:100%;font-size:13px}table.ms-up th{text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);padding:8px 10px;border-bottom:1px solid var(--line);background:#fff}
+table.ms-up td{padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:middle}table.ms-up tr.ms-r td{background:#F4F8FA}.ms-pn{font-weight:600;white-space:nowrap}
+/* project cards */
+.msc-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));gap:14px}
+.msc{background:#fff;border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:12px;padding:12px 14px;scroll-margin-top:16px}
+.msc header{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.msc h3{margin:0;font-size:18px;font-stretch:80%;font-weight:900;color:var(--navy)}
+.msc-a{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.msb{border-top:1px solid var(--line);padding:10px 0 4px;margin-top:8px}.msb.done{opacity:.7}
+.msb-h{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}.msb-t{font-weight:800;color:var(--navy)}
+.msb-n{font-size:12.5px;color:var(--gray);margin:4px 0 0}
+.mk-l{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:4px}
+.mk-r{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;font-size:13px;padding:3px 0}.mk-r input{margin:0;width:16px;height:16px;accent-color:var(--green)}
+.mk-r.done .ms-lk{text-decoration:line-through;color:var(--muted)}.mk-m{margin-left:auto;display:inline-flex;gap:6px;align-items:center;flex-wrap:wrap}
+@media (max-width:1100px){.ms-k{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:700px){.ms-k{grid-template-columns:repeat(2,minmax(0,1fr))}.msc-g{grid-template-columns:1fr}.tl-row{grid-template-columns:130px minmax(700px,1fr)}.tl-lab.sub{padding-left:12px}.mk-m{margin-left:24px}table.ms-up{min-width:640px}}
 .sync{font-size:12.5px;font-weight:600;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.14);color:#fff;white-space:nowrap;align-self:center}.sync.ok::before{content:"✓ "}.sync.busy{opacity:.8}.sync.err{background:#B5452F;color:#fff}
 .cap .cap-hide{display:none}.cap[open] .cap-prev{display:none}.cap[open] .cap-hide{display:inline}.cap{margin:4px 0 6px;font-size:12.5px}.cap summary{cursor:pointer;color:var(--muted);line-height:1.4}.cap p{margin:6px 0 0;line-height:1.45}
 </style>
@@ -351,9 +407,9 @@ body[data-view="archive"] #kpis, body[data-view="archive"] section.filters, body
 <header class="top">
   <div class="top-row">
     <div>
-      <h1 class="title"><span class="hl" id="boardName">Marketing</span> Project Tracker</h1>
+      <h1 class="title"><span class="hl" id="boardName">Marketing</span> <span id="boardSuffix">Project Tracker</span></h1>
       <div class="sub" id="subline">Boldt Real Estate · shared calendar, changes save for everyone</div>
-      <div class="boards" role="group" aria-label="Tracker"><button type="button" data-board="marketing" aria-pressed="true">Marketing</button><button type="button" data-board="rebrand" aria-pressed="false">Rebrand</button></div>
+      <div class="boards" role="group" aria-label="Tracker"><button type="button" data-board="marketing" aria-pressed="true">Marketing</button><button type="button" data-board="rebrand" aria-pressed="false">Rebrand</button><button type="button" data-board="milestones" aria-pressed="false">Project Milestones</button></div>
     </div>
     <div class="actions">
       <button class="btn primary" id="addBtn" type="button">+ Add item</button>
@@ -399,6 +455,7 @@ body[data-view="archive"] #kpis, body[data-view="archive"] section.filters, body
     <span class="count" id="count"></span>
   </section>
 
+  <section id="v-ms" aria-label="Project milestones"></section>
   <section class="view active" id="v-now"></section>
   <section class="view" id="v-timeline"></section>
   <section class="view" id="v-owners"></section>
@@ -441,7 +498,7 @@ body[data-view="archive"] #kpis, body[data-view="archive"] section.filters, body
       <div class="fld"><label for="ePri">Priority</label><select id="ePri"><option value="">None</option><option>High</option><option>Medium</option><option>Low</option></select></div>
       <div class="fld"><label for="eEvent">Event or milestone date</label><input id="eEvent" type="date"><div class="help">For events and project milestones. Shows on the card.</div></div>
     </div>
-    <div class="fld"><label for="eBoard">Tracker</label><select id="eBoard"><option value="marketing">Marketing</option><option value="rebrand">Rebrand</option></select></div>
+    <div class="fld"><label for="eBoard">Tracker</label><select id="eBoard"><option value="marketing">Marketing</option><option value="rebrand">Rebrand</option><option value="milestones">Project Milestones</option></select></div>
     <div class="fld"><label for="eOwners">Responsible</label><input id="eOwners" list="ownerList"><div class="help">Separate multiple owners with commas.</div></div>
     <div class="row2">
       <div class="fld"><label for="eDue">Due date</label><input id="eDue" type="date"></div>
@@ -519,7 +576,7 @@ function monthEnd(y,m){ return new Date(y, m+1, 0); }
 const DAY = 864e5;
 const WEEK_END = (() => { const d = new Date(TODAY); d.setDate(d.getDate() + (7 - d.getDay()) % 7); return d; })();   // through Sunday
 const DAYS_LEFT_IN_WEEK = Math.round((WEEK_END - TODAY) / DAY);
-const BOARDS = { marketing: "Marketing", rebrand: "Rebrand" };
+const BOARDS = { marketing: "Marketing", rebrand: "Rebrand", milestones: "Project Milestones" };
 let BOARD = "marketing"; try { BOARD = localStorage.getItem("boldt-tracker-board") || "marketing"; } catch(e) {}
 if (!BOARDS[BOARD]) BOARD = "marketing";
 const boardOf = it => it.board || (it.ws === "Rebrand" ? "rebrand" : "marketing");
@@ -595,7 +652,8 @@ async function pull(first){
   }
   state = { basedOn: SEED.savedAt, editedAt: null, items: j.items, archive: j.archive || [], archiveIgnore: j.archiveIgnore || [] };
   synced = snap(); lastSave = j.lastSave; online = true;
-  if (syncArchive()) pushChanges();
+  const moved = msMigrate();   // one time: Project Milestones items move to the Project Milestones tracker
+  if (syncArchive() || moved) pushChanges();
   renderAll();
   setSync("ok", "Up to date");
   try { localStorage.setItem(CACHE, JSON.stringify({ lastSave: j.lastSave, items: j.items, archive: j.archive || [], archiveIgnore: j.archiveIgnore || [] })); } catch(e) {}
@@ -605,7 +663,7 @@ async function boot(){
   try { await pull(true); }
   catch(e) { online = false; setSync("err", CACHED ? "Showing your last loaded copy. Sign in again or check the connection." : "Showing the built-in copy. Sign in again or check the connection."); }
   setInterval(() => {
-    const busy = saving || mSaveT && view === "meetings" || document.querySelector("#drawer.open, #aDrawer.open") || (view === "meetings" && document.activeElement && document.activeElement.closest && document.activeElement.closest("#v-meetings"));
+    const busy = saving || mSaveT && view === "meetings" || document.querySelector("#drawer.open, #aDrawer.open") || (view === "meetings" && document.activeElement && document.activeElement.closest && document.activeElement.closest("#v-meetings")) || (BOARD === "milestones" && (MSV.addP || MSV.addM || (document.activeElement && document.activeElement.closest && document.activeElement.closest("#v-ms"))));
     if (online && !busy) pull(false).catch(() => {});
   }, 60000);
 }
@@ -822,11 +880,12 @@ function fillSelects(){
 let view = "now";
 function renderAll(){
   fillSelects(); renderKPIs();
-  $("#boardName").textContent = BOARDS[BOARD]; document.title = BOARDS[BOARD] + " Project Tracker";
+  $("#boardName").textContent = BOARDS[BOARD]; $("#boardSuffix").textContent = BOARD === "milestones" ? "Tracker" : "Project Tracker"; document.title = BOARDS[BOARD] + ($("#boardSuffix").textContent ? " " + $("#boardSuffix").textContent : "");
+  document.body.dataset.tracker = BOARD; $("#addBtn").textContent = BOARD === "milestones" ? "+ Add project" : "+ Add item";
   document.querySelectorAll("[data-board]").forEach(b => b.setAttribute("aria-pressed", b.dataset.board === BOARD));
   const n = state.items.filter(it => passes(it)).length;
   $("#count").textContent = `${n} of ${state.items.filter(i => !isMeeting(i) && boardOf(i) === BOARD).length} items`;
-  if (view === "now") renderNow(); else if (view === "timeline") renderTimeline(); else if (view === "owners") renderOwners(); else if (view === "archive") renderArchive(); else if (view === "meetings") renderMeetings(); else if (view === "ads") renderAds(); else renderTable();
+  if (BOARD === "milestones") renderMilestones(); else if (view === "now") renderNow(); else if (view === "timeline") renderTimeline(); else if (view === "owners") renderOwners(); else if (view === "archive") renderArchive(); else if (view === "meetings") renderMeetings(); else if (view === "ads") renderAds(); else renderTable();
   const ed = state.editedAt ? new Date(state.editedAt) : null;
   $("#banner").classList.toggle("show", localDirty);
   if (storageFull) $("#bannerText").textContent = "This browser ran out of room to hold your latest edits (cover images take space). Save a shareable copy now so nothing is lost.";
@@ -863,13 +922,15 @@ function saveDrawer(markDone){
   const it = editing;
   it.title = title; it.status = markDone ? "Complete" : $("#eStatus").value; it.ws = $("#eWs").value.trim() || "Operations";
   it.owners = $("#eOwners").value.split(",").map(s => s.trim()).filter(Boolean); if (!it.owners.length) it.owners = ["Unassigned"];
-  const newDue = $("#eDue").value || null;
+  const newDue = $("#eDue").value || null, prevDue = it.due || null, prevPrec = it.prec || null;
   if (newDue !== it.due) it.target = false;
   it.due = newDue; it.prec = newDue ? $("#ePrec").value : null; it.waiting = $("#eWait").value.trim(); it.notes = $("#eNotes").value.trim();
   it.subtasks = draftSubs;
   it.priority = $("#ePri").value || ""; if (!it.priority) delete it.priority;
   it.eventDate = $("#eEvent").value || ""; if (!it.eventDate) delete it.eventDate;
   it.board = $("#eBoard").value || BOARD;
+  if (isMs(it) && (prevDue !== it.due || prevPrec !== (it.prec || null))) msShift(it);   // its marketing tasks move with it
+  if (isMk(it) && prevDue !== it.due) it.pinned = true;                                 // a task date set by hand stays put
   if (!it.id) { it.id = "u" + Date.now().toString(36); state.items.push(it); }
   closeDrawer(); const added = persist();
   toast(added ? (markDone ? "Marked complete and added to the collateral archive" : "Saved and added to the collateral archive") : (markDone ? "Marked complete" : "Saved"));
@@ -1173,7 +1234,7 @@ $("#fStatus").addEventListener("change", e => { F.status = e.target.value; rende
 $("#fPri").addEventListener("change", e => { F.pri = e.target.value; renderAll(); });
 $("#fDone").addEventListener("change", e => { F.done = e.target.checked; renderAll(); });
 $("#clearF").addEventListener("click", () => { Object.assign(F, { q:"", owner:"", ws:"", status:"", pri:"", done:false, kpi:"" }); $("#q").value = ""; $("#fPri").value = ""; $("#fDone").checked = false; renderAll(); });
-$("#addBtn").addEventListener("click", () => openDrawer(null));
+$("#addBtn").addEventListener("click", () => { if (BOARD === "milestones") { MSV.addP = true; renderMilestones(); const n = $("#msPName"); if (n) { n.scrollIntoView({ block:"center" }); n.focus(); } } else openDrawer(null); });
 $("#saveCopyBtn").addEventListener("click", saveCopy);
 $("#bannerSave").addEventListener("click", saveCopy);
 $("#moreBtn").addEventListener("click", () => $("#morePop").classList.toggle("open"));
@@ -1244,7 +1305,10 @@ document.addEventListener("paste", e => {
 document.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.matches && e.target.matches(".acard")) { e.preventDefault(); openArchive(e.target.dataset.aid); } });
 $("#dSave").addEventListener("click", () => saveDrawer(false));
 $("#dDone").addEventListener("click", () => saveDrawer(true));
-$("#dDel").addEventListener("click", () => { if (confirm("Delete this item?")) { state.items = state.items.filter(i => i !== editing); closeDrawer(); persist(); toast("Deleted"); } });
+$("#dDel").addEventListener("click", () => {
+  if (editing && isProj(editing)) { const kids = state.items.filter(i => i.project === editing.id && i !== editing);
+    if (confirm(`Delete ${editing.title} and its ${kids.length} milestones and marketing tasks?`)) { const pid = editing.id; state.items = state.items.filter(i => i.id !== pid && i.project !== pid); closeDrawer(); persist(); toast("Project deleted"); } return; }
+  if (confirm("Delete this item?")) { state.items = state.items.filter(i => i !== editing); closeDrawer(); persist(); toast("Deleted"); } });
 $("#dForm").addEventListener("submit", e => { e.preventDefault(); saveDrawer(false); });
 $("#eSubs").addEventListener("click", e => { if (e.target.dataset && e.target.dataset.rmsub !== undefined) { e.preventDefault(); draftSubs.splice(+e.target.dataset.rmsub, 1); renderSubs(); return; } if (e.target.id === "addSub") { const v = $("#newSub").value.trim(); if (v) { draftSubs.push({ t:v, done:false }); renderSubs(); $("#newSub").focus(); } } });
 $("#eSubs").addEventListener("keydown", e => { if (e.target.id === "newSub" && e.key === "Enter") { e.preventDefault(); $("#addSub").click(); } });
@@ -1388,6 +1452,228 @@ document.addEventListener("input", e => { if (e.target.id === "adq") { ADF.q = e
 document.addEventListener("change", e => { if (e.target.id === "adst") { ADF.status = e.target.value; renderAds(); }
   if (e.target.id === "adfrom" || e.target.id === "adto") { ADF[e.target.id === "adfrom" ? "from" : "to"] = e.target.value; if (ADF.status === "active" && !adPeriod().full) ADF.status = "ran"; renderAds(); } });
 document.addEventListener("click", e => { if (e.target.id === "adall") { ADF.from = ""; ADF.to = ""; renderAds(); } });
+
+
+/* ---------- Project milestones board (Dec 3, 2026) ----------
+   A separate tracker for Boldt project milestones and the marketing work tied to each one. Everything is stored as rows in
+   the same Sheet (board "milestones"), so dated rows can feed a shared calendar:
+     project   { kind:"project", title, client, notes }                      one per Boldt project
+     milestone { kind:"milestone", project, mtype, due, prec, status }        groundbreaking, completion, grand opening...
+     mtask     { kind:"mtask", project, anchor (milestone id), slot, mk (type), offset (days from the milestone), pinned }
+   A task's date follows its milestone (milestone date + offset) until someone sets the task's date by hand (pinned).
+   The marketing plan for each milestone type is MS_PLAN; "Add marketing plan" adds any missing pieces. */
+const MS_TYPES = {
+  award:{ l:"Project award", s:"Award" }, groundbreaking:{ l:"Groundbreaking", s:"Groundbreaking" }, topping:{ l:"Topping out", s:"Topping out" },
+  midpoint:{ l:"Mid-construction", s:"Mid-construction" }, completion:{ l:"Substantial completion / CO", s:"Completion / CO" },
+  opening:{ l:"Grand opening / ribbon cutting", s:"Grand opening" }, firstpatient:{ l:"First patient", s:"First patient" }, other:{ l:"Other milestone", s:"Milestone" } };
+const MK_TYPES = {
+  approval:{ l:"Client approval", c:"#D19000" }, event:{ l:"Event coordination", c:"#296C51" }, press:{ l:"Press release", c:"#033D51" },
+  social:{ l:"Social media", c:"#70924C" }, web:{ l:"Website", c:"#57788F" }, photo:{ l:"Photography", c:"#B5452F" },
+  video:{ l:"Video", c:"#C77B5E" }, survey:{ l:"Customer experience survey", c:"#616266" }, content:{ l:"Case study / article", c:"#8FA8B8" } };
+const MK_OWNER = { event:"Leslie", photo:"Leslie", video:"Leslie" };
+// [slot, type, title, days from the milestone]
+const MS_PLAN = {
+  award: [["publicity","approval","Confirm publicity rules and approvals with the client",14],["profile","web","Add the project to the website (if the client approves)",30]],
+  groundbreaking: [["event","event","Groundbreaking event coordination",-56],["book","photo","Book photographer and videographer",-28],["approval","approval","Client approval: press release, social and website copy",-14],
+    ["press","press","Groundbreaking press release",0],["social","social","Groundbreaking social media post",0],["eventphoto","photo","Groundbreaking event photography",0],["web","web","Groundbreaking website news post",1],["video","video","Groundbreaking video recap",14]],
+  topping: [["approval","approval","Client approval: topping out post",-7],["photo","photo","Topping out photography",0],["social","social","Topping out social media post",0],["web","web","Topping out article on the website",3]],
+  midpoint: [["survey","survey","Customer experience survey (mid-project)",0],["photo","photo","Construction progress photography",0],["social","social","Construction progress social media post",7]],
+  completion: [["photoauth","approval","Send photo authorization form",-30],["photo","photo","Professional completion photography",14],["video","video","Project video",21],
+    ["web","web","Update the website project profile",30],["survey","survey","Customer experience survey (project end)",45],["case","content","Case study",60]],
+  opening: [["event","event","Grand opening event coordination",-56],["book","photo","Book photographer and videographer",-28],["approval","approval","Client approval: press release, social and website copy",-14],
+    ["press","press","Grand opening press release",0],["social","social","Grand opening social media post",0],["eventphoto","photo","Grand opening event photography",0],["web","web","Grand opening website news post",1],["video","video","Grand opening video",21]],
+  firstpatient: [["social","social","First patient social media post",0]],
+  other: [] };
+// The Project Milestones items that were on the Marketing board (Dec 3, 2026): [project id, kind, milestone type, plan slot]
+const MS_MIGRATE = {
+  projects: { "pj-uf-wildwood":"UF Health Wildwood", "pj-uf-jacksonville":"UF Health Jacksonville", "pj-bmh-hilton-head":"Beaufort Memorial Hilton Head", "pj-vmfh-west-seattle":"VMFH West Seattle",
+    "pj-vmfh-puyallup":"VMFH Puyallup", "pj-honorhealth":"HonorHealth", "pj-sih":"SIH", "pj-unmc-bennington":"UNMC Bennington" },
+  notes: { "pj-vmfh-puyallup":"CommonSpirit wants no coming soon signage, press release or groundbreaking until they announce. Grand opening only.", "pj-sih":"Construction starts Jan or Feb 2027. Supporting Amanda Mosler with the event." },
+  items: { t101:["pj-uf-wildwood","mtask","completion","photoauth"], t102:["pj-uf-wildwood","mtask","completion","photo"], t103:["pj-uf-wildwood","milestone","completion"], t104:["pj-uf-wildwood","milestone","opening"],
+    t105:["pj-uf-jacksonville","mtask","completion","photoauth"], t106:["pj-uf-jacksonville","milestone","completion"], t107:["pj-uf-jacksonville","mtask","completion","photo"],
+    t108:["pj-bmh-hilton-head","mtask","completion","photoauth"], t109:["pj-bmh-hilton-head","milestone","completion"], t110:["pj-bmh-hilton-head","milestone","firstpatient"],
+    t111:["pj-vmfh-west-seattle","milestone","completion"], t112:["pj-vmfh-puyallup","milestone","opening"], t113:["pj-honorhealth","milestone","opening"], t114:["pj-sih","milestone","groundbreaking"],
+    t116:["pj-unmc-bennington","mtask","opening","press"] } };
+const isProj = it => it.kind === "project", isMs = it => it.kind === "milestone", isMk = it => it.kind === "mtask";
+const msBase = () => ({ ws:"Project Milestones", board:"milestones", owners:["Amy"], notes:"", waiting:"", src:"Project milestones", subtasks:[] });
+const addDays = (iso, n) => { const d = parseD(iso); d.setDate(d.getDate() + n); return fmtISO(d); };
+const projName = pid => { const p = state.items.find(i => i.id === pid); return p ? p.title : ""; };
+const shortT = it => { const p = projName(it.project), t = p && it.title.startsWith(p + ": ") ? it.title.slice(p.length + 2) : it.title; return t.charAt(0).toUpperCase() + t.slice(1); };
+const msSlug = s => String(s).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40);
+function msGuessType(t){ t = t.toLowerCase();
+  return /groundbreak/.test(t) ? "groundbreaking" : /ribbon|grand opening/.test(t) ? "opening" : /occupancy|completion|\bco\b/.test(t) ? "completion" : /first patient/.test(t) ? "firstpatient" : /topping/.test(t) ? "topping" : "other"; }
+function msGuessTask(t){ t = t.toLowerCase();
+  return /authorization|approval/.test(t) ? ["approval","photoauth"] : /photo/.test(t) ? ["photo","photo"] : /video/.test(t) ? ["video","video"] : /press/.test(t) ? ["press","press"] : /social/.test(t) ? ["social","social"] : /survey/.test(t) ? ["survey","survey"] : null; }
+// Add the marketing plan pieces a milestone is missing. Pieces dated more than 14 days ago are skipped. Returns [added, skipped].
+function msPlan(ms){
+  const P = MS_PLAN[ms.mtype] || [], have = new Set(state.items.filter(i => isMk(i) && i.anchor === ms.id).map(i => i.slot));
+  const pn = projName(ms.project), cut = addDays(fmtISO(TODAY), -14); let added = 0, skipped = 0;
+  P.forEach(([slot, mk, title, off]) => {
+    if (have.has(slot)) return;
+    const due = ms.due ? addDays(ms.due, off) : null;
+    if (due && due < cut) { skipped++; return; }
+    state.items.push({ ...msBase(), id: ms.id + "-" + slot, title: (pn ? pn + ": " : "") + title, owners:[MK_OWNER[mk] || "Amy"], due, prec: due ? (ms.prec || "day") : null,
+      status:"Not started", kind:"mtask", project: ms.project, anchor: ms.id, slot, mk, offset: off });
+    added++;
+  });
+  return [added, skipped];
+}
+// A milestone's date changed: move its tasks that still follow it.
+function msShift(ms){
+  state.items.forEach(t => { if (!isMk(t) || t.anchor !== ms.id || t.pinned || t.status === "Complete" || t.offset == null) return;
+    t.due = ms.due ? addDays(ms.due, t.offset) : null; t.prec = t.due ? (ms.prec || "day") : null; });
+}
+// One time: move the Project Milestones items off the Marketing board into this tracker (same ids, so nothing is lost).
+function msMigrate(){
+  const todo = state.items.filter(i => i.ws === "Project Milestones" && !i.kind);
+  if (!todo.length) return false;
+  const ensureProj = (pid, name) => { let p = state.items.find(i => i.id === pid);
+    if (!p) { p = { ...msBase(), id: pid, title: name, owners:["Amy","Leslie"], due:null, prec:null, status:"In progress", kind:"project", client:"", notes: MS_MIGRATE.notes[pid] || "" }; state.items.push(p); }
+    return p; };
+  const msFor = (pid, mtype) => state.items.find(i => isMs(i) && i.project === pid && i.mtype === mtype);
+  const touched = [];
+  // milestones first, then tasks (tasks need their milestone)
+  const spec = it => MS_MIGRATE.items[it.id] || (() => { const name = it.title.includes(":") ? it.title.split(":")[0].trim() : it.title.split(/\s+/).slice(0, 3).join(" ");
+      const tk = msGuessTask(it.title.split(":").slice(1).join(":") || it.title); return ["pj-" + msSlug(name), tk ? "mtask" : "milestone", msGuessType(it.title), tk ? tk[1] : null, name, tk ? tk[0] : null]; })();
+  [...todo].sort((a, b) => (spec(a)[1] === "milestone" ? 0 : 1) - (spec(b)[1] === "milestone" ? 0 : 1)).forEach(it => {
+    const [pid, kind, mtype, slot, name, mkGuess] = spec(it);
+    const proj = ensureProj(pid, MS_MIGRATE.projects[pid] || name);
+    Object.assign(it, { board:"milestones", project: pid });
+    if (kind === "milestone") { Object.assign(it, { kind:"milestone", mtype }); touched.push(it); return; }
+    let ms = msFor(pid, mtype);
+    if (!ms) { ms = { ...msBase(), id: pid + "-" + mtype, title: proj.title + ": " + MS_TYPES[mtype].l, owners:["Project team"], due: it.due || null, prec: it.prec || (it.due ? "day" : null), status: it.status === "Complete" ? "Complete" : "Not started", kind:"milestone", project: pid, mtype }; state.items.push(ms); }
+    const pl = (MS_PLAN[mtype] || []).find(p => p[0] === slot);
+    Object.assign(it, { kind:"mtask", anchor: ms.id, slot: slot || "custom", mk: pl ? pl[1] : (mkGuess || "event"), offset: pl ? pl[3] : 0, pinned: true });
+  });
+  touched.forEach(ms => { if (ms.status !== "Complete") msPlan(ms); });
+  state.items.filter(p => isProj(p)).forEach(p => { const m = state.items.filter(i => isMs(i) && i.project === p.id); if (m.length && m.every(x => x.status === "Complete")) p.status = "Complete"; });
+  return true;
+}
+
+let MSV = { from: 0, open: {}, done: false, addP: false, addM: "" };   // from = months shifted from the default window
+function msDate(it){ if (!it.due) return null; const d = effDue(it); return it.prec === "month" ? new Date(d.getFullYear(), d.getMonth(), 15) : d; }   // "sometime that month" draws mid-month
+function msWhen(it){ if (!it.due) return "Date TBD"; const d = effDue(it); return it.prec === "month" ? MONTHS[d.getMonth()] + " " + d.getFullYear() : MONTHS[d.getMonth()] + " " + d.getDate() + ", " + d.getFullYear(); }
+function msDue(it){ return `<span class="due ${it.due ? dueClass(it) : ""}">${esc(msWhen(it))}</span>`; }
+function msKey(it){ const d = msDate(it); return d ? d.getTime() : 9e15; }
+function renderMilestones(){
+  const el = $("#v-ms"); if (!el) return;
+  const P = state.items.filter(isProj).filter(p => MSV.done || p.status !== "Complete");
+  const nextOf = p => { const m = state.items.filter(i => isMs(i) && i.project === p.id && i.status !== "Complete" && i.due); return m.length ? Math.min(...m.map(msKey)) : 9e15; };
+  P.sort((a, b) => nextOf(a) - nextOf(b) || a.title.localeCompare(b.title));
+  const MSs = state.items.filter(isMs), MKs = state.items.filter(isMk), open = it => it.status !== "Complete";
+  const inDays = (it, a, b) => { const n = daysOut(it); return it.due && n !== null && n >= a && n <= b; };
+  const over = MKs.filter(t => open(t) && t.due && daysOut(t) < 0 && !["Waiting on others","On hold"].includes(t.status));
+  const k = [[P.filter(p => p.status !== "Complete").length, "Active projects", ""], [MSs.filter(m => open(m) && inDays(m, 0, 90)).length, "Milestones next 90 days", "gold"],
+    [MKs.filter(t => open(t) && inDays(t, 0, 30)).length, "Marketing tasks next 30 days", "gold"], [over.length, "Marketing tasks overdue", "warn"],
+    [MKs.filter(t => open(t) && t.mk === "approval").length, "Client approvals open", ""], [MSs.filter(m => open(m) && !m.due).length, "Milestones with dates TBD", ""]];
+  // Coming up: overdue plus the next 45 days
+  const soon = [...MSs, ...MKs].filter(it => open(it) && it.due && P.some(p => p.id === it.project) && (daysOut(it) <= 45) && (isMs(it) || daysOut(it) >= 0 || over.includes(it))).sort((a, b) => msKey(a) - msKey(b));
+  const upRow = it => `<tr class="${isMs(it) ? "ms-r" : ""}"><td>${msDue(it)}</td><td class="ms-pn">${esc(projName(it.project))}</td>
+    <td><button type="button" class="ms-lk" data-id="${it.id}">${isMs(it) ? `<span class="ms-dia" aria-hidden="true"></span><b>${esc(shortT(it))}</b>` : `<span class="ms-dot" style="--c:${(MK_TYPES[it.mk]||{}).c||"#999"}" aria-hidden="true"></span>${esc(shortT(it))}`}</button></td>
+    <td>${isMs(it) ? `<span class="ms-tag">Milestone</span>` : `<span class="ms-tag" style="--c:${(MK_TYPES[it.mk]||{}).c}">${esc((MK_TYPES[it.mk]||{}).l || "Task")}</span>`}</td><td>${esc(it.owners.join(", "))}</td><td>${statusPill(it.status)}</td></tr>`;
+  // Timeline window: two months back, 13 months ahead, shifted by the arrows
+  const start = new Date(TODAY.getFullYear(), TODAY.getMonth() - 2 + MSV.from, 1), months = [];
+  for (let i = 0; i < 15; i++) months.push(new Date(start.getFullYear(), start.getMonth() + i, 1));
+  const end = new Date(start.getFullYear(), start.getMonth() + 15, 1), span = end - start;
+  const pos = d => ((d - start) / span * 100);
+  const inWin = d => d && d >= start && d < end;
+  const tip = it => `${msWhen(it)} · ${shortT(it)}${isMk(it) ? " · " + ((MK_TYPES[it.mk]||{}).l || "") : ""} · ${it.owners.join(", ")} · ${it.status}`;
+  // markers on the same day sit side by side; milestone labels that would run into the next one drop below the line
+  const mark = (it, i, arr) => { const d = msDate(it); if (!inWin(d)) return "";
+    const same = arr.slice(0, i).filter(x => { const e = msDate(x); return e && Math.abs(e - d) < 3 * DAY; }).length;
+    if (isMs(it)) { const nx = arr.slice(i + 1).map(msDate).find(e => e && e > d - 1), low = nx && pos(nx) - pos(d) < 9 ? " low" : "";
+      return `<button type="button" class="tl-ms ${it.status === "Complete" ? "done" : ""}${low}" style="left:calc(${pos(d)}% + ${same * 4}px)" data-id="${it.id}" title="${esc(tip(it))}"><i></i><span>${esc((MS_TYPES[it.mtype]||MS_TYPES.other).s)}</span></button>`; }
+    const c = (MK_TYPES[it.mk]||{}).c || "#999", od = open(it) && daysOut(it) < 0 && !["Waiting on others","On hold"].includes(it.status);
+    return `<button type="button" class="tl-mk ${it.status === "Complete" ? "done" : ""} ${od ? "od" : ""}" style="left:calc(${pos(d)}% + ${same * 9}px);--c:${c}" data-id="${it.id}" title="${esc(tip(it))}" aria-label="${esc(tip(it))}"></button>`; };
+  const marks = list => { const a = list.filter(x => msDate(x)).sort((x, y) => msDate(x) - msDate(y)); return a.map((x, i) => mark(x, i, a)).join(""); };
+  const todayX = pos(TODAY);
+  const grid = `<div class="tl-grid" aria-hidden="true">${months.map(m => `<i style="left:${pos(m)}%"${m.getMonth() === 0 ? ' class="yr"' : ""}></i>`).join("")}${TODAY >= start && TODAY < end ? `<b style="left:${todayX}%"></b>` : ""}</div>`;
+  const rowsHTML = P.map(p => {
+    const ms = MSs.filter(m => m.project === p.id).sort((a, b) => msKey(a) - msKey(b)), mk = MKs.filter(t => t.project === p.id);
+    const dated = ms.filter(m => inWin(msDate(m))), tbd = ms.filter(m => !m.due).length + mk.filter(t => !t.due && open(t)).length;
+    const line = dated.length > 1 ? `<span class="tl-line" style="left:${pos(msDate(dated[0]))}%;width:${pos(msDate(dated[dated.length-1])) - pos(msDate(dated[0]))}%"></span>` : "";
+    const isOpen = MSV.open[p.id];
+    const lanes = isOpen ? Object.keys(MK_TYPES).filter(t => mk.some(x => x.mk === t && x.due)).map(t =>
+      `<div class="tl-row lane2"><div class="tl-lab sub"><span class="ms-dot" style="--c:${MK_TYPES[t].c}"></span>${esc(MK_TYPES[t].l)}</div><div class="tl-track">${grid}${marks(mk.filter(x => x.mk === t))}</div></div>`).join("") || `<div class="tl-row lane2"><div class="tl-lab sub">Marketing</div><div class="tl-track"><span class="tl-none">No dated marketing tasks in this window</span></div></div>` : "";
+    return `<div class="tl-proj">
+      <div class="tl-row"><div class="tl-lab"><button type="button" class="tl-tog" data-mstog="${p.id}" aria-expanded="${!!isOpen}">${isOpen ? "▾" : "▸"}</button><a href="#ms-${p.id}" class="tl-pn">${esc(p.title)}</a>${tbd ? `<span class="tl-tbd" title="Milestones or marketing tasks without a date">${tbd} TBD</span>` : ""}</div>
+        <div class="tl-track ms">${grid}${line}${marks(ms)}</div></div>
+      ${isOpen ? lanes : `<div class="tl-row lane2"><div class="tl-lab sub">Marketing</div><div class="tl-track">${grid}${marks(mk)}</div></div>`}</div>`;
+  }).join("");
+  const head = `<div class="tl-row tl-head"><div class="tl-lab"><button type="button" class="b2 sm" data-msshift="-3" aria-label="Earlier months">◀</button><button type="button" class="b2 sm" data-msshift="0">Today</button><button type="button" class="b2 sm" data-msshift="3" aria-label="Later months">▶</button></div>
+    <div class="tl-track hd">${months.map(m => `<span class="${m.getFullYear() === TODAY.getFullYear() && m.getMonth() === TODAY.getMonth() ? "cur" : ""}" style="left:${pos(m)}%;width:${100/15}%">${MONTHS[m.getMonth()]}${m.getMonth() === 0 || m === months[0] ? `<em>${m.getFullYear()}</em>` : ""}</span>`).join("")}</div></div>`;
+  const legend = `<div class="legend"><span><span class="ms-dia" aria-hidden="true"></span>Project milestone</span>${Object.values(MK_TYPES).map(t => `<span><span class="ms-dot" style="--c:${t.c}"></span>${esc(t.l)}</span>`).join("")}<span><span class="ms-dot od" style="--c:#fff"></span>Overdue</span><span><span class="ms-dot dn" style="--c:#9A9CA1"></span>Done</span></div>`;
+  // Project cards
+  const tRow = t => `<li class="mk-r ${open(t) ? "" : "done"}"><input type="checkbox" data-mkdone="${t.id}" ${open(t) ? "" : "checked"} aria-label="Mark ${esc(shortT(t))} complete">
+      <span class="ms-dot" style="--c:${(MK_TYPES[t.mk]||{}).c||"#999"}" title="${esc((MK_TYPES[t.mk]||{}).l||"")}"></span><button type="button" class="ms-lk" data-id="${t.id}">${esc(shortT(t))}</button>
+      <span class="mk-m">${msDue(t)}<span class="owner">${esc(t.owners.join(", "))}</span>${t.status !== "Not started" && t.status !== "Complete" ? statusPill(t.status) : ""}</span></li>`;
+  const cards = P.map(p => {
+    const ms = MSs.filter(m => m.project === p.id).sort((a, b) => msKey(a) - msKey(b)), mk = MKs.filter(t => t.project === p.id);
+    const loose = mk.filter(t => !ms.some(m => m.id === t.anchor));
+    const msBlock = m => { const ts = mk.filter(t => t.anchor === m.id).sort((a, b) => msKey(a) - msKey(b)), nDone = ts.filter(t => !open(t)).length;
+      const missing = (MS_PLAN[m.mtype] || []).filter(x => !mk.some(t => t.anchor === m.id && t.slot === x[0])).length;
+      return `<div class="msb ${open(m) ? "" : "done"}"><div class="msb-h"><span class="ms-dia" aria-hidden="true"></span><button type="button" class="ms-lk msb-t" data-id="${m.id}">${esc((MS_TYPES[m.mtype]||MS_TYPES.other).l)}</button>${msDue(m)}${m.status !== "Not started" ? statusPill(m.status) : ""}${ts.length ? `<span class="help">${nDone} of ${ts.length} done</span>` : ""}
+        ${missing && open(m) ? `<button type="button" class="b2 sm" data-msplan="${m.id}">Add marketing plan (${missing})</button>` : ""}<button type="button" class="b2 sm" data-mkadd="${m.id}">+ Task</button></div>
+        ${m.waiting ? `<div class="wait">Waiting on: ${esc(m.waiting)}</div>` : ""}${m.notes ? `<div class="msb-n">${esc(m.notes)}</div>` : ""}
+        ${ts.length ? `<ul class="mk-l">${ts.map(tRow).join("")}</ul>` : `<div class="empty">No marketing tasks yet.</div>`}</div>`; };
+    const addM = MSV.addM === p.id ? `<div class="ms-form"><select id="msNewType" aria-label="Milestone">${Object.entries(MS_TYPES).map(([k, v]) => `<option value="${k}">${esc(v.l)}</option>`).join("")}</select>
+        <input type="date" id="msNewDate" aria-label="Date (leave blank if TBD)"><label class="toggle"><input type="checkbox" id="msNewMonth"> Sometime that month</label><label class="toggle"><input type="checkbox" id="msNewPlan" checked> Add the marketing plan</label>
+        <button type="button" class="b2 pri sm" data-msnew="${p.id}">Add milestone</button><button type="button" class="b2 sm" data-msaddm="">Cancel</button><span class="help">Leave the date blank if it isn't set yet.</span></div>` : "";
+    return `<article class="msc" id="ms-${p.id}"><header><div><h3><button type="button" class="ms-lk" data-id="${p.id}">${esc(p.title)}</button></h3>${p.client ? `<span class="help">${esc(p.client)}</span>` : ""}</div>
+        <div class="msc-a">${statusPill(p.status)}<button type="button" class="b2 sm" data-msaddm="${p.id}">+ Milestone</button></div></header>
+      ${p.notes ? `<p class="msb-n">${esc(p.notes)}</p>` : ""}${addM}
+      ${ms.length ? ms.filter(m => MSV.done || open(m) || ms.every(x => !open(x))).map(msBlock).join("") : `<div class="empty">No milestones yet. Add groundbreaking, completion or grand opening to build the marketing plan.</div>`}
+      ${loose.length ? `<div class="msb"><div class="msb-h"><b>Other marketing tasks</b></div><ul class="mk-l">${loose.map(tRow).join("")}</ul></div>` : ""}</article>`;
+  }).join("");
+  const addP = MSV.addP ? `<div class="ms-form card-f"><input id="msPName" placeholder="Project name, for example PIH Health Whittier MOB" aria-label="Project name"><input id="msPClient" placeholder="Client (optional)" aria-label="Client">
+      <button type="button" class="b2 pri sm" data-mspnew>Add project</button><button type="button" class="b2 sm" data-msaddp="0">Cancel</button></div>` : "";
+  el.innerHTML = `<div class="ms-top"><p class="help" style="margin:0">Project milestones and the marketing work tied to each one. Task dates follow their milestone: change a milestone date and its tasks move with it, unless a task's date was set by hand. Changes save for everyone.</p>
+      <div class="ms-act"><button type="button" class="b2 pri" data-msaddp="1">+ Add project</button><button type="button" class="b2" data-msics>Export to calendar (.ics)</button><label class="toggle"><input type="checkbox" id="msDone" ${MSV.done ? "checked" : ""}> Show completed</label></div></div>
+    ${addP}
+    <section class="kpis ms-k">${k.map(([n, l, c]) => `<div class="kpi ${c}" style="cursor:default"><div class="n">${n}</div><div class="l">${l}</div></div>`).join("")}</section>
+    <section class="ms-sec"><h2 class="ms-h">Visual timeline</h2>${legend}<div class="tl2">${head}${rowsHTML || '<div class="empty">No projects yet.</div>'}</div>
+      <p class="help">Click a project's arrow to split its marketing work into one row per type. Click any marker to edit it. Dates TBD aren't drawn; they're listed on the project below.</p></section>
+    <section class="ms-sec"><h2 class="ms-h">Coming up</h2><p class="help" style="margin:-4px 0 8px">Overdue marketing tasks and everything due in the next 45 days.</p>
+      ${soon.length ? `<div class="tl-wrap" style="max-height:none"><table class="ms-up"><thead><tr><th>Date</th><th>Project</th><th>Item</th><th>Type</th><th>Owner</th><th>Status</th></tr></thead><tbody>${soon.map(upRow).join("")}</tbody></table></div>` : '<div class="empty">Nothing due in the next 45 days.</div>'}</section>
+    <section class="ms-sec"><h2 class="ms-h">Projects</h2><div class="msc-g">${cards || '<div class="empty">No projects yet. Add one to start.</div>'}</div></section>`;
+}
+function msICS(){
+  const esc2 = s => String(s || "").replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\n/g, "\\n");
+  const d8 = d => fmtISO(d).replace(/-/g, ""), now = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d+/, "");
+  const ev = state.items.filter(i => (isMs(i) || isMk(i)) && i.due && i.status !== "Complete").map(i => { const d = effDue(i), e = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1);
+    const what = isMs(i) ? "Project milestone" : (MK_TYPES[i.mk] || {}).l || "Marketing task";
+    return ["BEGIN:VEVENT", `UID:${i.id}@boldt-project-milestones`, `DTSTAMP:${now}`, `DTSTART;VALUE=DATE:${d8(d)}`, `DTEND;VALUE=DATE:${d8(e)}`, `SUMMARY:${esc2((isMs(i) ? "◆ " : "") + i.title)}`,
+      `DESCRIPTION:${esc2(`${what}${i.prec === "month" ? " (sometime in " + MONTHS[d.getMonth()] + ")" : ""}. Owner: ${i.owners.join(", ")}. Status: ${i.status}.${i.notes ? " " + i.notes : ""}`)}`, `CATEGORIES:${esc2(what)}`, "TRANSP:TRANSPARENT", "END:VEVENT"].join("\r\n"); });
+  download(`Boldt_Project_Milestones_${stamp()}.ics`, ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Boldt Real Estate//Project Milestones//EN", "CALSCALE:GREGORIAN", "X-WR-CALNAME:Boldt Project Milestones", ...ev, "END:VCALENDAR"].join("\r\n"), "text/calendar");
+  toast(`Exported ${ev.length} dated milestones and tasks`);
+}
+document.addEventListener("click", e => {
+  const t = e.target.closest("[data-msshift],[data-mstog],[data-msplan],[data-mkadd],[data-msaddm],[data-msnew],[data-msaddp],[data-mspnew],[data-msics]"); if (!t) return;
+  const d = t.dataset;
+  if (d.msshift != null) { MSV.from = +d.msshift === 0 ? 0 : MSV.from + +d.msshift; renderMilestones(); }
+  else if (d.mstog) { MSV.open[d.mstog] = !MSV.open[d.mstog]; renderMilestones(); }
+  else if (d.msplan) { const m = state.items.find(i => i.id === d.msplan); if (!m) return; const [a, s] = msPlan(m); persist(); toast(`Added ${a} marketing task${a === 1 ? "" : "s"}${s ? `, skipped ${s} already past` : ""}`); }
+  else if (d.mkadd) { const m = state.items.find(i => i.id === d.mkadd); if (!m) return; const pn = projName(m.project);
+    const it = { ...msBase(), id: "u" + Date.now().toString(36), title: pn + ": New marketing task", due: m.due || null, prec: m.due ? (m.prec || "day") : null, status:"Not started", kind:"mtask", project: m.project, anchor: m.id, slot: "custom" + Date.now().toString(36), mk:"social", offset: 0 };
+    state.items.push(it); persist(); openDrawer(it.id); }
+  else if (d.msaddm != null) { MSV.addM = d.msaddm; renderMilestones(); const s = $("#msNewType"); if (s) s.focus(); }
+  else if (d.msnew) { const p = state.items.find(i => i.id === d.msnew); if (!p) return; const mtype = $("#msNewType").value, due = $("#msNewDate").value || null, prec = due ? ($("#msNewMonth").checked ? "month" : "day") : null;
+    let id = p.id + "-" + mtype; if (state.items.some(i => i.id === id)) id += "-" + Date.now().toString(36);
+    const m = { ...msBase(), id, title: p.title + ": " + MS_TYPES[mtype].l, owners:["Project team"], due, prec, status:"Not started", kind:"milestone", project: p.id, mtype };
+    state.items.push(m); let msg = "Milestone added"; if ($("#msNewPlan").checked) { const [a, s] = msPlan(m); msg += ` with ${a} marketing task${a === 1 ? "" : "s"}${s ? ` (skipped ${s} already past)` : ""}`; }
+    MSV.addM = ""; persist(); toast(msg); }
+  else if (d.msaddp != null) { MSV.addP = d.msaddp === "1"; renderMilestones(); const n = $("#msPName"); if (n) n.focus(); }
+  else if (d.mspnew != null) { const name = ($("#msPName").value || "").trim(); if (!name) { $("#msPName").focus(); return; }
+    let id = "pj-" + msSlug(name); if (state.items.some(i => i.id === id)) id += "-" + Date.now().toString(36);
+    state.items.push({ ...msBase(), id, title: name, owners:["Amy","Leslie"], due:null, prec:null, status:"In progress", kind:"project", client: ($("#msPClient").value || "").trim() });
+    MSV.addP = false; MSV.addM = id; persist(); toast("Project added. Add its milestones next."); }
+  else if (d.msics != null) msICS();
+});
+document.addEventListener("change", e => {
+  if (e.target.id === "msDone") { MSV.done = e.target.checked; renderMilestones(); }
+  const c = e.target.closest && e.target.closest("[data-mkdone]");
+  if (c) { const t = state.items.find(i => i.id === c.dataset.mkdone); if (!t) return; t.status = c.checked ? "Complete" : "Not started"; persist(); toast(c.checked ? "Marked complete" : "Reopened"); }
+});
 
 syncArchive();
 let startView = "now"; try { startView = localStorage.getItem(KEY+":view") || "now"; } catch(e) {}
