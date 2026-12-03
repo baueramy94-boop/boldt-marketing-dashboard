@@ -1,5 +1,5 @@
 import type { Config, Context } from "@netlify/functions";
-import { claude, MODELS } from "../lib/blog-common.mts";
+import { claudeConn, claudeErr, MODELS } from "../lib/blog-common.mts";
 
 /*
  * "Request an edit" on a campaign's ad review page (public/campaigns/<campaign>/ads.html).
@@ -10,7 +10,7 @@ import { claude, MODELS } from "../lib/blog-common.mts";
  * with the same number of image blocks in the same order. Nothing is saved here: the page applies the wording,
  * re-fits the ad and saves it through /api/campaigns, so Undo and the review state stay in one place.
  * Wording only. Photos, layout, colors, the logo and the button are not changed here.
- * Same Claude connection as Ask and Generate Blog (Netlify AI Gateway). The edge gate has already checked the site password.
+ * Same Claude connection as Ask and Generate Blog (claudeConn in ../lib/blog-common.mts). The edge gate has already checked the site password.
  */
 
 const json = (o: unknown, status = 200) =>
@@ -47,6 +47,7 @@ How to edit:
 
 The ad has two parts.
 1. image: the text blocks on the picture, in order, each with a role. Return the same number of blocks in the same order, never empty.
+   - Every block sits in a fixed spot in the design (a headline, a table row, a card). Never drop, merge, split or reorder blocks. When the reviewer wants the ad shorter, less wordy or less text heavy, tighten the wording inside the blocks they mean and leave the count alone.
    - Keep each block within about 15 percent of its current length unless the reviewer asks for shorter or longer. The picture has fixed space, so shorter is safer than longer. Card titles and column labels stay under about 22 characters.
    - Blocks may contain only these marks: <em>...</em> around the phrase set in italics, <br> for a line break, and <span class="nw">...</span> around words that must stay on one line. Keep the marks that are there when they still make sense. No other HTML and no Markdown.
 2. LinkedIn fields, plain text only. intro_a and intro_b are two test versions of the intro text: 210 characters or fewer each, and they should stay different from each other. head_a and head_b are two test versions of the headline: 7 or more words, speak to "you" or "your", do not include the word Boldt, 70 characters or fewer.
@@ -86,34 +87,39 @@ export default async (req: Request, context: Context) => {
   const cur = { intro_a: cut(ad.intro_a, 700), intro_b: cut(ad.intro_b, 700), head_a: cut(ad.head_a, 200), head_b: cut(ad.head_b, 200) };
   const user = decodeURIComponent(context.cookies.get("bmd_user") || "") || "someone";
 
-  const client = claude();
-  if (!client) return json({ ok: false, error: "AI editing isn't set up for the dashboard yet." }, 503);
+  const conn = claudeConn();
+  if (!conn) return json({ ok: false, error: "AI editing isn't set up for the dashboard yet." }, 503);
+  const client = conn.client;
   const content = `AD: ${cut(ad.label, 80)} (${cut(ad.direction, 40)} design, ${ad.kind === "retargeting" ? "retargeting ad that offers the five-year transition guide" : "awareness ad"})
 
 CURRENT WORDING (JSON):
 ${JSON.stringify({ image: image.map((x, i) => ({ block: i + 1, role: x.role, length: x.text.replace(/<[^>]*>/g, "").length, text: x.text })), ...cur })}
 
-CHANGE REQUEST (from ${user}): ${request}`;
+CHANGE REQUEST (from ${user}): ${request}
 
-  let out: any = null, lastErr: any = null, used = "";
+Return exactly ${image.length} image blocks, in the order above.`;
+
+  let out: any = null, lastErr: any = null, used = "", shape = false;
   for (const model of MODELS()) {
     try {
       const res: any = await client.messages.create({ model, max_tokens: 2500, system: SYSTEM(CAMPAIGN_RULES[c] || GENERAL_RULES), tools: [TOOL as any], tool_choice: { type: "tool", name: "save_ad" } as any, messages: [{ role: "user", content }] });
       const t = (res.content || []).find((x: any) => x.type === "tool_use");
       if (t && t.input && Array.isArray(t.input.image) && t.input.image.length === image.length) { out = t.input; used = model; break; }
-      lastErr = new Error(`wording not returned in the right shape (stop: ${res.stop_reason})`);
-    } catch (e) { lastErr = e; }
+      shape = true; lastErr = new Error(`wording came back with ${Array.isArray(t?.input?.image) ? t.input.image.length : "no"} image blocks, expected ${image.length} (stop: ${res.stop_reason})`);
+    } catch (e) { lastErr = e; shape = false; }
   }
   if (!out) {
-    console.log(`campaign-edit failed c=${c} id=${id}: ${lastErr?.message || lastErr}`);
-    return json({ ok: false, error: "That edit couldn't be applied. Try again in a minute." }, 502);
+    console.log(`campaign-edit failed c=${c} id=${id} via=${conn.via}: ${claudeErr(lastErr)}`);
+    return json({ ok: false, error: shape
+      ? "That request would add or remove a line of text, and each line has a fixed spot in the design. Try asking for shorter wording, or name the line to change."
+      : "That edit couldn't be applied. Try again in a minute." }, 502);
   }
   const next = {
     image: image.map((x, i) => marks(cut(out.image[i], MAX_BLOCK)) || x.text),
     intro_a: text(cut(out.intro_a, 700)) || cur.intro_a, intro_b: text(cut(out.intro_b, 700)) || cur.intro_b,
     head_a: text(cut(out.head_a, 200)) || cur.head_a, head_b: text(cut(out.head_b, 200)) || cur.head_b,
   };
-  console.log(`campaign-edit done c=${c} id=${id} model=${used} by=${user}`);
+  console.log(`campaign-edit done c=${c} id=${id} model=${used} via=${conn.via} by=${user}`);
   return json({ ok: true, ad: next, note: text(cut(out.note, 300)) });
 };
 

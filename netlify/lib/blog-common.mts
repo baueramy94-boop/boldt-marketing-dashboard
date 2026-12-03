@@ -5,17 +5,32 @@ import { getStore } from "@netlify/blobs";
 // the Claude connection, the writing rules and save_blog tool, the website text, and the checks every draft goes through.
 
 export const SITE = "https://www.boldthealthcarerealestate.com";
-export const MODELS = () => [Netlify.env.get("BLOG_MODEL"), Netlify.env.get("ASK_MODEL"), "claude-sonnet-5-5", "claude-sonnet-4-5"].filter(Boolean) as string[];
+export const MODELS = () => [Netlify.env.get("BLOG_MODEL"), Netlify.env.get("ASK_MODEL"), "claude-sonnet-5-5", "claude-sonnet-5"].filter((m, i, a) => m && a.indexOf(m) === i) as string[];
 
-export function claude(): Anthropic | null {
+/* The dashboard's one Claude connection (Ask, Generate Blog, Request an edit). In order:
+   1. A key set for Anthropic itself: ANTHROPIC_API_KEY with no ANTHROPIC_BASE_URL, or one at api.anthropic.com.
+   2. Netlify's AI Gateway through NETLIFY_AI_GATEWAY_URL + NETLIFY_AI_GATEWAY_KEY. Netlify always provides this pair and
+      nothing set on the project or team can redirect it. The key goes in both headers the gateway may read.
+   3. Whatever ANTHROPIC_BASE_URL says, only when the gateway isn't there.
+   An ANTHROPIC_BASE_URL that points somewhere else is not trusted ahead of the gateway: on Dec 3, 2026 one pointing at
+   openrouter.ai appeared in the site's environment and every Claude call came back as a 404 web page. */
+export const hostOf = (u: string) => { try { return new URL(u).hostname.toLowerCase(); } catch { return ""; } };
+export function claudeConn(): { client: Anthropic; via: string } | null {
   const e = process.env;
-  if (e.ANTHROPIC_API_KEY || e.ANTHROPIC_BASE_URL) return new Anthropic();
-  const own = Netlify.env.get("ANTHROPIC_API_KEY");
-  if (own) return new Anthropic({ apiKey: own });
-  const gw = e.NETLIFY_AI_GATEWAY_BASE_URL || e.NETLIFY_AI_GATEWAY_URL;
-  if (gw && e.NETLIFY_AI_GATEWAY_KEY) return new Anthropic({ apiKey: null, authToken: e.NETLIFY_AI_GATEWAY_KEY, baseURL: gw.replace(/\/$/, "") + "/anthropic" });
+  const base = e.ANTHROPIC_BASE_URL || "", h = hostOf(base);
+  const key = e.ANTHROPIC_API_KEY || Netlify.env.get("ANTHROPIC_API_KEY") || "";
+  const gw = (e.NETLIFY_AI_GATEWAY_URL || e.NETLIFY_AI_GATEWAY_BASE_URL || "").replace(/\/+$/, ""), gwKey = e.NETLIFY_AI_GATEWAY_KEY || "";
+  if (key && (!base || h === "api.anthropic.com")) return { client: new Anthropic({ apiKey: key, authToken: null, baseURL: "https://api.anthropic.com" }), via: "own key" };
+  if (gw && gwKey) return { client: new Anthropic({ apiKey: gwKey, authToken: gwKey, baseURL: gw + "/anthropic" }), via: "gateway" };
+  if (key || base) return { client: new Anthropic(e.ANTHROPIC_API_KEY ? {} : { apiKey: key }), via: `custom address (${h || "unreadable"})` };
   return null;
 }
+export const claude = (): Anthropic | null => claudeConn()?.client ?? null;
+/* A short, log-safe line for a failed Claude call: status and the first words, never a whole web page. */
+export const claudeErr = (e: any) => {
+  const m = String(e?.message || e).replace(/<(script|style)\b[\s\S]*?<\/\1\s*>/gi, " ").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim().slice(0, 220);
+  return e?.status && !m.startsWith(String(e.status)) ? `${e.status} ${m}` : m;
+};
 
 export const SYSTEM = `You write long-form thought leadership articles for Boldt Real Estate, the healthcare real estate development and investment arm of The Boldt Group. Boldt develops outpatient campuses, medical office buildings, ambulatory surgery centers and hospitals for health systems, and offers flexible development and financing options (health systems can own, lease or use other structures) with cost certainty and the lowest responsible cost.
 

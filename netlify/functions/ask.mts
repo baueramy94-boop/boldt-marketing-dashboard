@@ -1,6 +1,7 @@
 import Anthropic from "@anthropic-ai/sdk";
 import type { Config, Context } from "@netlify/functions";
 import { getStore } from "@netlify/blobs";
+import { claudeConn, hostOf } from "../lib/blog-common.mts";
 
 /*
  * "Ask about this report": answers leadership questions with Claude through Netlify AI Gateway
@@ -11,7 +12,7 @@ import { getStore } from "@netlify/blobs";
  */
 
 /* Model: ASK_MODEL env var if set, otherwise the first of these the gateway accepts. */
-const MODELS = () => [Netlify.env.get("ASK_MODEL"), "claude-sonnet-5-5", "claude-sonnet-4-5"].filter(Boolean) as string[];
+const MODELS = () => [Netlify.env.get("ASK_MODEL"), "claude-sonnet-5-5", "claude-sonnet-5"].filter((m, i, a) => m && a.indexOf(m) === i) as string[];
 let workingModel: string | null = null;
 const MAX_TURNS = 8;
 const TIME_BUDGET_MS = 24_000;          // after this, stop looking things up and answer with what we have (Netlify cuts requests off at 30 to 60 s)
@@ -146,17 +147,8 @@ const TOOLS: Anthropic.Tool[] = [
       required: ["platform", "date_from", "date_to", "breakdown"] } },
 ];
 
-/* Claude connection: Netlify AI Gateway's Anthropic variables, a key Amy set herself, or the gateway's generic variables as a backup. */
-function claudeConfig(): { client: Anthropic; via: string } | null {
-  const e = process.env;
-  if (e.ANTHROPIC_API_KEY || e.ANTHROPIC_BASE_URL) return { client: new Anthropic(), via: e.ANTHROPIC_BASE_URL ? "gateway" : "own key" };
-  const own = Netlify.env.get("ANTHROPIC_API_KEY");
-  if (own) return { client: new Anthropic({ apiKey: own }), via: "own key" };
-  const gw = e.NETLIFY_AI_GATEWAY_BASE_URL || e.NETLIFY_AI_GATEWAY_URL;
-  if (gw && e.NETLIFY_AI_GATEWAY_KEY)
-    return { client: new Anthropic({ apiKey: null, authToken: e.NETLIFY_AI_GATEWAY_KEY, baseURL: gw.replace(/\/$/, "") + "/anthropic" }), via: "gateway backup" };
-  return null;
-}
+/* Claude connection: the same rule as Generate Blog and Request an edit (claudeConn in ../lib/blog-common.mts). */
+const claudeConfig = claudeConn;
 
 /* Text edits made on the dashboard (Edit text) are saved per month; apply them so answers match what people see. */
 async function withEdits(month: string, d: any) {
@@ -238,7 +230,7 @@ export default async (req: Request, context: Context) => {
 
   if (req.method === "GET") {
     const c = claudeConfig();
-    console.log(`ask status: ready=${!!c} via=${c ? c.via : "none"} ANTHROPIC_BASE_URL=${!!process.env.ANTHROPIC_BASE_URL} ANTHROPIC_API_KEY=${!!process.env.ANTHROPIC_API_KEY} NETLIFY_AI_GATEWAY_BASE_URL=${!!process.env.NETLIFY_AI_GATEWAY_BASE_URL} NETLIFY_AI_GATEWAY_URL=${!!process.env.NETLIFY_AI_GATEWAY_URL} gatewayVars=${Object.keys(process.env).filter(k => /AI_GATEWAY|ANTHROPIC/.test(k)).join("|")} NETLIFY_AI_GATEWAY_KEY=${!!process.env.NETLIFY_AI_GATEWAY_KEY} WINDSOR=${!!Netlify.env.get("WINDSOR_API_KEY")}`);
+    console.log(`ask status: ready=${!!c} via=${c ? c.via : "none"} ANTHROPIC_BASE_URL=${process.env.ANTHROPIC_BASE_URL ? hostOf(process.env.ANTHROPIC_BASE_URL) || "set" : false} ANTHROPIC_API_KEY=${!!process.env.ANTHROPIC_API_KEY} NETLIFY_AI_GATEWAY_BASE_URL=${!!process.env.NETLIFY_AI_GATEWAY_BASE_URL} NETLIFY_AI_GATEWAY_URL=${!!process.env.NETLIFY_AI_GATEWAY_URL} gatewayVars=${Object.keys(process.env).filter(k => /AI_GATEWAY|ANTHROPIC/.test(k)).join("|")} NETLIFY_AI_GATEWAY_KEY=${!!process.env.NETLIFY_AI_GATEWAY_KEY} WINDSOR=${!!Netlify.env.get("WINDSOR_API_KEY")}`);
     return json({ ok: true, ready: !!c, live: !!Netlify.env.get("WINDSOR_API_KEY") });
   }
   if (req.method !== "POST") return json({ ok: false, error: "method not allowed" }, 405);
