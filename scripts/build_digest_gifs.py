@@ -1,6 +1,6 @@
 """Animated graphics for the leadership email digest (Dec 4, 2026).
 
-python3 scripts/build_digest_gifs.py 2026-11
+python3 scripts/build_digest_gifs.py 2026-11 [mql=29 engaged=143 ytd=289]
 
 Reads public/data/<ym>.json and writes public/email/<ym>/numbers.gif, goals.gif and sessions.gif (public: the password gate
 lets /email/ through so email apps can load them). Each GIF plays once and stops on the final numbers; its first frame is the
@@ -121,10 +121,14 @@ def sessions_gif(series, path, steps=34):
     durs[-1] = 60000
     return save(frames, durs, path)
 
-def main(ym):
+def main(ym, over):
+    """over: numbers as the live dashboard shows them after companies are removed from the New MQL list,
+    e.g. mql=29 engaged=143 ytd=289 (the data file doesn't know about removals)."""
     D = json.load(open(os.path.join(ROOT, "public", "data", f"{ym}.json")))
     cm = D["currentMonth"]; L = D["leads"]
-    mql = L["mql"][:cm]; ytd = sum(x or 0 for x in mql); goal = L["goals"]["conservative"] * cm
+    mql = L["mql"][:cm]
+    if "mql" in over: mql[-1] = over["mql"]
+    ytd = over.get("ytd", sum(x or 0 for x in mql)); goal = L["goals"]["conservative"] * cm
     sql = sum(x for x in L["sql"] if x is not None); sqlGoal = L["sqlGoal"]
     lines = [l for l in D["budget"]["lines"] if l.get("hcTab")]
     spent = sum(sum(l["actual"][:cm]) for l in lines); budget = sum(sum(l["budget"][:cm]) for l in lines)
@@ -132,7 +136,7 @@ def main(ym):
     sess = [(m, sum(a[i] or 0 for a in fw["sources"].values())) for i, m in enumerate(fw["months"])][-9:]
     month = MONTHS[cm - 1]
     out = os.path.join(ROOT, "public", "email", ym); os.makedirs(out, exist_ok=True)
-    engaged = (D.get("defMql") or {}).get("activeOct")
+    engaged = over.get("engaged", (D.get("defMql") or {}).get("activeOct"))
     cur = dict(sess).get(D["months"][cm - 1])
     nums = [(mql[-1], f"New MQLs\nin {month}", fmt)]
     if engaged is not None: nums.append((engaged, f"Healthcare companies\nengaged", fmt))
@@ -145,8 +149,10 @@ def main(ym):
             (spent / budget, "Budget used", f"{money_k(spent)} of {money_k(budget)} to date")], os.path.join(out, "goals.gif")),
     }
     if sess: sizes["sessions.gif"] = sessions_gif(sess, os.path.join(out, "sessions.gif"))
-    json.dump({"month": ym, "files": sorted(sizes)}, open(os.path.join(out, "index.json"), "w"))
+    # the numbers each GIF shows: the digest uses a GIF only while these still match the dashboard
+    shown = {"numbers.gif": {"mql": mql[-1], "engaged": engaged, "sessions": cur}, "goals.gif": {"ytd": ytd, "sql": sql, "spent": round(spent)}, "sessions.gif": {"last": cur}}
+    json.dump({"month": ym, "files": sorted(sizes), "shown": {k: v for k, v in shown.items() if k in sizes}}, open(os.path.join(out, "index.json"), "w"))
     for k, v in sizes.items(): print(f"{ym}/{k}: {v/1024:.0f} KB")
 
 if __name__ == "__main__":
-    main(sys.argv[1])
+    main(sys.argv[1], {k: int(v) for k, v in (a.split("=") for a in sys.argv[2:])})

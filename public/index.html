@@ -2434,7 +2434,12 @@ async function digestEml(html,subject){
 function dgSave(name,text,type){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);}
 async function digestOpen(){
   const ym=CURM||reportYM();
-  let gifs=[];try{const r=await fetch(`/email/${ym}/index.json`,{cache:"no-store"});if(r.ok)gifs=(await r.json()).files||[];}catch(_){}
+  let gifs=[],shown={};try{const r=await fetch(`/email/${ym}/index.json`,{cache:"no-store"});if(r.ok){const j=await r.json();gifs=j.files||[];shown=j.shown||{};}}catch(_){}
+  // a GIF is only used while the numbers drawn in it match the dashboard's (companies removed from the New MQL list change them)
+  const g0=digestData([]), cmI=CM()-1, num=t=>t?+String(t.v).replace(/[^\d.]/g,""):null, T=k=>g0.tiles.find(t=>t.l.startsWith(k));
+  const now={"numbers.gif":{mql:num(T("New MQLs")),engaged:num(T("Companies engaged")),sessions:num(T("Website sessions"))},
+    "goals.gif":{ytd:num(T("MQLs, year")),sql:num(T("SQLs, year")),spent:Math.round(budgetTotals(budgetLines().filter(l=>l.hcTab)).ytdA)},"sessions.gif":{last:num(T("Website sessions"))}};
+  gifs=gifs.filter(f=>!shown[f]||Object.entries(shown[f]).every(([k,v])=>v==null||now[f]&&now[f][k]===v));
   const g=digestData(gifs), html=digestHTML(g), subj=`Healthcare marketing digest: ${g.month} ${g.year}`, file=`Boldt_Healthcare_Marketing_Digest_${g.month}_${g.year}`;
   let m=document.getElementById("dgModal"); if(m) m.remove();
   m=document.createElement("div"); m.id="dgModal"; m.className="dg-modal"; m.setAttribute("role","dialog"); m.setAttribute("aria-label","Email digest");
