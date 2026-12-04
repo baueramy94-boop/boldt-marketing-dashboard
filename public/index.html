@@ -542,7 +542,7 @@ body.editing .ed-mod{background:color-mix(in srgb,var(--yellow) 16%,transparent)
 .dg-modal{position:fixed;inset:0;z-index:90;background:rgba(10,20,25,.55);display:flex;align-items:center;justify-content:center;padding:16px}
 .dg-box{background:var(--surface,#fff);border-radius:12px;width:min(760px,100%);height:min(92vh,1100px);display:flex;flex-direction:column;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.3)}
 .dg-bar{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--line)}.dg-bar>div:first-child{display:flex;flex-direction:column;gap:2px;max-width:340px}
-.dg-act{display:flex;gap:6px;flex-wrap:wrap}.dg-st{flex-basis:100%;color:var(--good,#296C51)}.dg-frame{flex:1;border:0;width:100%;background:#F4F5F6}
+.dg-act{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.dg-tog{display:inline-flex;gap:5px;align-items:center;font-size:13px;font-weight:600;margin-right:4px}.dg-st{flex-basis:100%;color:var(--good,#296C51)}.dg-frame{flex:1;border:0;width:100%;background:#F4F5F6}
 @media print{.dg-modal,.ex-btns{display:none!important}}
 </style>
 
@@ -2309,98 +2309,155 @@ R.exec=()=>{
 
 /* ---------- email digest (Dec 4, 2026) ----------
    A one-page email for leadership with the month's high-level numbers, built from the same figures and edited wording as the
-   executive summary. Email-safe HTML: tables, inline styles, Arial, bars drawn with table cells (no images but the logo, no
-   scripts), 600px wide. Copy it into Outlook, or download a draft (.eml) that Outlook opens ready to address and send. */
+   executive summary. Email-safe HTML: tables, inline styles, Arial, 600px. Moving parts are animated GIFs made each month by
+   scripts/build_digest_gifs.py (public/email/<ym>/); without them the email falls back to number tiles and a table chart.
+   Images live under /email/, the one path the password gate leaves open, so email apps can load them. Every number links to
+   its dashboard page, every ad to its landing page. The preview is editable before copying or downloading. */
 const DG_SITE="https://boldt-marketing-dashboard.netlify.app";
-function digestData(){
+const DG_FIX=s=>String(s==null?"":s).replace(/\s*[—–]\s*/g,": ").replace(/‑/g,"-");   // no em or en dashes in the email
+function digestData(gifs){
   // spend matches the executive summary's Budget section: healthcare tab lines (budget.hcSpend) and healthcare ad spend (hcAdSpend)
   const s=mqlStats(), bl=budgetTotals(budgetLines().filter(l=>l.hcTab)), cm=CM(), E=D.exec||{};
-  const li={c:paidSeries("linkedin","clicks"),i:paidSeries("linkedin","impr")};
+  const li={c:paidSeries("linkedin","clicks"),i:paidSeries("linkedin","impr"),s:paidSeries("linkedin","spend")};
   const adB=sum(budgetLines().filter(l=>/^(Google|LinkedIn)/.test(l.line)).map(l=>l.budget[cm-1]));
   const sqlY=sum(D.leads.sql.filter(x=>x!=null));
   const fw=D.factorsWeb, sess=fw?fw.months.map((m,i)=>({m,v:sum(Object.values(fw.sources).map(a=>a[i]||0))})):[];
   const keep=p=>live(p,gp(D,p)||[]).map(([x])=>String(x));
   const sec=t=>{const i=(E.sections||[]).findIndex(x=>new RegExp(t,"i").test(x.title||""));return i<0||DELS.has(`exec.sections.${i}`)?null:{title:TV(`exec.sections.${i}.title`),body:TV(`exec.sections.${i}.body`),bullets:keep(`exec.sections.${i}.bullets`)};};
   const ym=CURM||reportYM(), flags=(typeof rfAll==="function"?rfAll():[]).filter(f=>f.exec!==false&&f.kind!=="messaging"&&rfInMonth(f,ym));
-  const liCtr=li.i[cm-1]?li.c[cm-1]/li.i[cm-1]:null, liCtrP=li.i[cm-2]?li.c[cm-2]/li.i[cm-2]:null;
-  const ss=sess.find(x=>x.m===M()[cm-1]), sp=sess.find(x=>x.m===M()[cm-2]);
-  return {month:RM(), year:D.year||2026, next:NM(), headline:TV("exec.headline"),
-    tiles:[
-      {l:`New MQLs, ${RM()}`,v:N(s.oct),d:`Monthly goal ${s.goalMo}`},
-      {l:"MQLs, year to date",v:N(s.ytd),d:`${P(s.ytd/s.goalsYTD.c,0)} of the ${N(s.goalsYTD.c)} goal`},
-      D.defMql?{l:`Companies engaged, ${RM()}`,v:N(D.defMql.activeOct??D.defMql.newOct),d:`${N(D.defMql.newOct)} engaged for the first time`}:null,
-      {l:"SQLs, year to date",v:N(sqlY),d:`${P(sqlY/D.leads.sqlGoal,0)} of the ${D.leads.sqlGoal} goal`},
-      ss?{l:`Website sessions, ${RM()}`,v:N(ss.v),d:sp?`${MONTHS_LONG[cm-2]}: ${N(sp.v)}`:""}:null,
-      liCtr!=null?{l:"LinkedIn click-through rate",v:P(liCtr,2),d:liCtrP!=null?`${MONTHS_LONG[cm-2]}: ${P(liCtrP,2)}`:""}:null,
-      {l:`Healthcare ad spend, ${RM()}`,v:$(D.budget.hcAdSpend[cm-1]),d:`Budget ${$(adB)}`},
-      {l:"Marketing spend, year to date",v:$k(bl.ytdA),d:`${P(bl.ytdA/bl.ytdB,0)} of ${$k(bl.ytdB)} budgeted`}].filter(Boolean),
-    sess:sess.slice(-9), wins:sec("went well"), focus:sec("focused|focus"), budget:{a:bl.ytdA,b:bl.ytdB,annual:bl.annual,text:((sec("budget")||{}).body||"").split(/(?<=\.)\s+(?=[A-Z])/).slice(0,2).join(" ")},   // first two sentences: the headline numbers
-    flags:flags.map(f=>({title:f.title,detail:f.detail,action:f.action})), nextMonth:keep("exec.nextMonth")};
+  const pct=(a,b)=>b?a/b:null, liCtr=pct(li.c[cm-1],li.i[cm-1]), liCtrP=pct(li.c[cm-2],li.i[cm-2]), cpc=pct(li.s[cm-1],li.c[cm-1]), cpcP=pct(li.s[cm-2],li.c[cm-2]);
+  const ss=sess.find(x=>x.m===M()[cm-1]), sp=sess.find(x=>x.m===M()[cm-2]), PM=MONTHS_LONG[cm-2];
+  const L=u=>`${DG_SITE}/#${u}`;
+  const tiles=[
+    {l:`New MQLs, ${RM()}`,v:N(s.oct),d:`Monthly goal ${s.goalMo}`,u:L("leads"),g:"numbers"},
+    D.defMql?{l:`Companies engaged, ${RM()}`,v:N(D.defMql.activeOct??D.defMql.newOct),d:`${N(D.defMql.newOct)} engaged for the first time`,u:L("leads"),g:"numbers"}:null,
+    ss?{l:`Website sessions, ${RM()}`,v:N(ss.v),d:sp?`${PM}: ${N(sp.v)}`:"",u:L("website"),g:"numbers"}:null,
+    {l:"MQLs, year to date",v:N(s.ytd),d:`${P(s.ytd/s.goalsYTD.c,0)} of the ${N(s.goalsYTD.c)} goal`,u:L("leads"),g:"goals"},
+    {l:"SQLs, year to date",v:N(sqlY),d:`${P(sqlY/D.leads.sqlGoal,0)} of the ${D.leads.sqlGoal} goal`,u:L("leads"),g:"goals"},
+    {l:"Marketing spend, year to date",v:$k(bl.ytdA),d:`${P(bl.ytdA/bl.ytdB,0)} of ${$k(bl.ytdB)} budgeted`,u:L("budget"),g:"goals"},
+    liCtr!=null?{l:"LinkedIn click-through rate",v:P(liCtr,2),d:liCtrP!=null?`${PM}: ${P(liCtrP,2)}`:"",u:L("paid")}:null,
+    cpc!=null?{l:"LinkedIn cost per click",v:$(cpc,2),d:cpcP!=null?`${PM}: ${$(cpcP,2)}`:"",u:L("paid")}:null,
+    {l:`Healthcare ad spend, ${RM()}`,v:$(D.budget.hcAdSpend[cm-1]),d:`Budget ${$(adB)}`,u:L("paid")},
+    D.defMql&&D.defMql.ytdNew!=null?{l:`New companies engaged, ${D.year||2026}`,v:N(D.defMql.ytdNew),d:`${N(D.defMql.engagedYtd??D.defMql.total12)} engaged in all`,u:L("leads")}:null].filter(Boolean);
+  // LinkedIn ads that ran in the month: the best-performing ad of each campaign, campaigns by impressions.
+  // Campaign names are shortened: "Awareness | Healthcare | Outlook - Static Ads | 2026" reads "Outlook".
+  const camp={};
+  ((D.adPerf&&D.adPerf.linkedin)||[]).forEach(a=>{const m=(a.m||[])[cm-1]||[0,0,0];if(!m[0]||/senior/i.test(a.campaign||""))return;
+    const k=((a.campaign||"").split("|").slice(2).join("|").split("|")[0]||a.campaign||"LinkedIn").replace(/\s*-\s*(static|video|doc)\s*ads?\s*$/i,"").trim();const c=camp[k]||(camp[k]={name:k,impr:0,clicks:0,ads:0,top:null});
+    c.impr+=m[0];c.clicks+=m[1];c.ads++;if(!c.top||m[0]>c.top.m[0])c.top={...a,m};});
+  const ads=Object.values(camp).sort((a,b)=>b.impr-a.impr).slice(0,4).map(c=>({campaign:c.name,ads:c.ads,impr:c.impr,clicks:c.clicks,ctr:c.impr?c.clicks/c.impr:0,
+    id:c.top.id,headline:DG_FIX(c.top.headline),img:c.top.thumb?`${DG_SITE}/email/ad?id=${c.top.id}`:"",url:c.top.landing||c.top.post||L("creative")}));
+  const gAds=((D.adPerf&&D.adPerf.google)||[]).filter(a=>!/senior|demand ?gen|youtube/i.test(`${a.campaign} ${a.adGroup}`)&&((a.m||[])[cm-1]||[0])[0]>0);
+  return {ym, month:RM(), year:D.year||2026, next:NM(), headline:DG_FIX(TV("exec.headline")), gifs:gifs||[],
+    tiles, sess:sess.slice(-9), wins:sec("went well"), focus:sec("focused|focus"),
+    budget:{a:bl.ytdA,b:bl.ytdB,text:DG_FIX(((sec("budget")||{}).body||"").split(/(?<=\.)\s+(?=[A-Z])/).slice(0,2).join(" "))},
+    flags:flags.map(f=>({title:DG_FIX(f.title),detail:DG_FIX(f.detail),action:DG_FIX(f.action)})), nextMonth:keep("exec.nextMonth").map(DG_FIX), ads,
+    google:{groups:new Set(gAds.map(a=>a.campaign+"/"+a.adGroup)).size, campaigns:new Set(gAds.map(a=>a.campaign)).size}};
 }
 function digestHTML(g){
   const F="font-family:Arial,Helvetica,sans-serif;", NAVY="#033D51", YEL="#EBBC4E", INK="#1F2328", GRAY="#5F6368", LINE="#E3E4E7", BG="#F4F5F6";
-  const e=s=>esc(String(s==null?"":s));
-  const H=(t,top=28)=>`<tr><td style="padding:${top}px 32px 10px;${F}"><div style="font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:${GRAY};font-weight:bold">${e(t)}</div><div style="height:3px;width:36px;background:${YEL};margin-top:6px;font-size:0;line-height:0">&nbsp;</div></td></tr>`;
-  const bullets=a=>`<tr><td style="padding:0 32px;${F}"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">${a.map(x=>`<tr><td width="18" valign="top" style="padding:7px 0 0;${F}"><div style="width:7px;height:7px;background:${NAVY};border-radius:50%;font-size:0;line-height:0">&nbsp;</div></td><td style="padding:3px 0 7px;${F}font-size:14px;line-height:21px;color:${INK}">${e(x)}</td></tr>`).join("")}</table></td></tr>`;
-  const tile=t=>`<td width="50%" valign="top" style="padding:6px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#FFFFFF;border:1px solid ${LINE};border-radius:8px"><tr><td style="padding:14px 16px 13px;${F}border-left:4px solid ${NAVY};border-radius:8px">
+  const e=s=>esc(DG_FIX(s)), has=n=>g.gifs.includes(n+".gif"), gif=n=>`${DG_SITE}/email/${g.ym}/${n}.gif`;
+  const H=(t,u,top=30)=>`<tr><td style="padding:${top}px 32px 12px;${F}"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td style="${F}"><div style="font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:${NAVY};font-weight:bold">${e(t)}</div><div style="height:3px;width:36px;background:${YEL};margin-top:7px;font-size:0;line-height:0">&nbsp;</div></td>${u?`<td align="right" valign="top" style="${F}font-size:12px"><a href="${u}" style="color:${NAVY};text-decoration:underline">Details</a></td>`:""}</tr></table></td></tr>`;
+  const bullets=a=>`<tr><td style="padding:0 32px;${F}"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">${a.map(x=>`<tr><td width="18" valign="top" style="padding:8px 0 0;${F}"><div style="width:7px;height:7px;background:${YEL};border-radius:50%;font-size:0;line-height:0">&nbsp;</div></td><td style="padding:3px 0 8px;${F}font-size:14px;line-height:21px;color:${INK}">${e(x)}</td></tr>`).join("")}</table></td></tr>`;
+  const img=(src,alt,u,w=536)=>`<tr><td style="padding:0 32px;"><a href="${u}" style="text-decoration:none"><img src="${src}" width="${w}" alt="${esc(alt)}" style="display:block;width:100%;max-width:${w}px;height:auto;border:0;border-radius:8px"></a></td></tr>`;
+  const tile=t=>`<td width="50%" valign="top" style="padding:6px;"><a href="${t.u}" style="text-decoration:none;color:inherit;display:block"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#FFFFFF;border:1px solid ${LINE};border-radius:8px"><tr><td style="padding:14px 16px 13px;${F}border-left:4px solid ${NAVY};border-radius:8px">
       <div style="font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:${GRAY};font-weight:bold;line-height:15px">${e(t.l)}</div>
       <div style="font-size:28px;line-height:34px;font-weight:bold;color:${NAVY};padding-top:4px">${e(t.v)}</div>
-      <div style="font-size:12.5px;line-height:17px;color:${GRAY}">${e(t.d)}</div></td></tr></table></td>`;
-  const rows=[];for(let i=0;i<g.tiles.length;i+=2)rows.push(`<tr>${tile(g.tiles[i])}${g.tiles[i+1]?tile(g.tiles[i+1]):`<td width="50%"></td>`}</tr>`);
-  // sessions chart: bars are table cells with a fixed height, so Outlook draws them
+      <div style="font-size:12.5px;line-height:17px;color:${GRAY}">${e(t.d)}</div></td></tr></table></a></td>`;
+  const grid=ts=>{const r=[];for(let i=0;i<ts.length;i+=2)r.push(`<tr>${tile(ts[i])}${ts[i+1]?tile(ts[i+1]):`<td width="50%"></td>`}</tr>`);return `<tr><td style="padding:0 26px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">${r.join("")}</table></td></tr>`;};
+  // tiles already shown as a moving graphic are left out of the grid
+  const shown=new Set([...(has("numbers")?["numbers"]:[]),...(has("goals")?["goals"]:[])]), rest=g.tiles.filter(t=>!shown.has(t.g)).slice(0,6);
+  const numAlt=g.tiles.filter(t=>t.g==="numbers").map(t=>`${t.v} ${t.l}`).join(", "), goalAlt=g.tiles.filter(t=>t.g==="goals").map(t=>`${t.l}: ${t.v}, ${t.d}`).join(". ");
   const mx=Math.max(...g.sess.map(x=>x.v),1), CH=120;
-  const chart=g.sess.length?`<tr><td style="padding:0 32px;${F}"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-bottom:1px solid #C9CDD2"><tr>${g.sess.map((x,i)=>{const h=Math.max(2,Math.round(x.v/mx*CH)),last=i===g.sess.length-1;
+  const chartT=g.sess.length?`<tr><td style="padding:0 32px;${F}"><a href="${DG_SITE}/#website" style="text-decoration:none"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-bottom:1px solid #C9CDD2"><tr>${g.sess.map((x,i)=>{const h=Math.max(2,Math.round(x.v/mx*CH)),last=i===g.sess.length-1;
       return `<td valign="bottom" align="center" style="padding:0 5px;${F}"><div style="font-size:11px;color:${last?NAVY:GRAY};font-weight:${last?"bold":"normal"};padding-bottom:3px">${N(x.v)}</div><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td height="${h}" style="height:${h}px;background:${last?NAVY:"#A9BEC9"};font-size:0;line-height:0">&nbsp;</td></tr></table></td>`;}).join("")}</tr></table>
-      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>${g.sess.map((x,i)=>`<td align="center" style="padding:5px 5px 0;${F}font-size:11px;color:${i===g.sess.length-1?NAVY:GRAY};font-weight:${i===g.sess.length-1?"bold":"normal"}">${e(x.m)}</td>`).join("")}</tr></table></td></tr>`:"";
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>${g.sess.map((x,i)=>`<td align="center" style="padding:5px 5px 0;${F}font-size:11px;color:${i===g.sess.length-1?NAVY:GRAY};font-weight:${i===g.sess.length-1?"bold":"normal"}">${e(x.m)}</td>`).join("")}</tr></table></a></td></tr>`:"";
+  const sessAlt=`Healthcare website sessions by month: ${g.sess.map(x=>`${x.m} ${N(x.v)}`).join(", ")}`;
+  const ad=a=>`<td width="50%" valign="top" style="padding:6px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#FFFFFF;border:1px solid ${LINE};border-radius:8px;overflow:hidden">
+      ${a.img?`<tr><td><a href="${a.url}"><img src="${a.img}" width="256" alt="${esc(a.headline)}" style="display:block;width:100%;height:auto;border:0"></a></td></tr>`:""}
+      <tr><td style="padding:12px 14px 14px;${F}"><div style="font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:${GRAY};font-weight:bold">${e(a.campaign)}${a.ads>1?` · ${a.ads} ads`:""}</div>
+      <div style="font-size:14px;line-height:19px;font-weight:bold;color:${INK};padding:5px 0 8px"><a href="${a.url}" style="color:${INK};text-decoration:none">${e(a.headline)}</a></div>
+      <div style="font-size:12.5px;line-height:18px;color:${GRAY}"><b style="color:${NAVY}">${P(a.ctr,2)}</b> click-through · ${N(a.clicks)} clicks</div>
+      <div style="font-size:12.5px;padding-top:6px"><a href="${a.url}" style="color:${NAVY};font-weight:bold;text-decoration:underline">See the landing page</a></div></td></tr></table></td>`;
+  const adRows=[];for(let i=0;i<g.ads.length;i+=2)adRows.push(`<tr>${ad(g.ads[i])}${g.ads[i+1]?ad(g.ads[i+1]):`<td width="50%"></td>`}</tr>`);
   const pct=g.budget.b?Math.min(1,g.budget.a/g.budget.b):0;
   const budget=`<tr><td style="padding:0 32px;${F}"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td style="${F}font-size:14px;color:${INK};padding-bottom:6px"><b style="color:${NAVY};font-size:20px">${$k(g.budget.a)}</b> spent of <b>${$k(g.budget.b)}</b> budgeted through ${e(g.month)} (${P(g.budget.a/g.budget.b,0)})</td></tr>
       <tr><td><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#E3E6E9;border-radius:6px"><tr><td width="${Math.round(pct*100)}%" height="12" style="height:12px;background:${NAVY};border-radius:6px;font-size:0;line-height:0">&nbsp;</td><td style="font-size:0;line-height:0">&nbsp;</td></tr></table></td></tr>
       ${g.budget.text?`<tr><td style="${F}font-size:13.5px;line-height:20px;color:${GRAY};padding-top:10px">${e(g.budget.text)}</td></tr>`:""}</table></td></tr>`;
   const flags=g.flags.length?`${H(`What affected ${g.month}`)}<tr><td style="padding:0 32px;${F}">${g.flags.map(f=>`<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#FCF4F2;border-left:4px solid #B5452F;margin-bottom:8px"><tr><td style="padding:11px 14px;${F}font-size:13.5px;line-height:20px;color:${INK}"><b>${e(f.title)}</b><br>${e(f.detail)}${f.action?` ${e(f.action)}`:""}</td></tr></table>`).join("")}</td></tr>`:"";
-  const pre=`${g.month} healthcare marketing: ${g.tiles.slice(0,3).map(t=>`${t.v} ${t.l.replace(/,.*$/,"").toLowerCase()}`).join(", ")}.`;
+  const pre=`${g.month} healthcare marketing: ${g.tiles.filter(t=>t.g==="numbers").map(t=>`${t.v} ${t.l.replace(/,.*$/,"").toLowerCase()}`).join(", ")}.`;
   return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="x-apple-disable-message-reformatting"><title>Healthcare marketing digest, ${e(g.month)} ${g.year}</title></head>
 <body style="margin:0;padding:0;background:${BG};">
 <div style="display:none;max-height:0;overflow:hidden;opacity:0;color:${BG}">${e(pre)}</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:${BG};"><tr><td align="center" style="padding:24px 12px;">
 <!--[if mso]><table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0"><tr><td><![endif]--><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;background:#FFFFFF;border-radius:10px;overflow:hidden">
-<tr><td style="background:${NAVY};padding:26px 32px 24px;${F}">
-  <img src="${DG_SITE}/boldt-logo-white.png" width="110" alt="Boldt" style="display:block;width:110px;height:auto;border:0">
+<tr><td bgcolor="${NAVY}" style="background:${NAVY};padding:26px 32px ${has("numbers")?"6px":"24px"};${F}">
+  <a href="${DG_SITE}/#exec"><img src="${DG_SITE}/email/boldt-logo-white.png" width="110" alt="BOLDT" style="display:block;width:110px;height:auto;border:0;color:#FFFFFF;font-size:22px;font-weight:bold"></a>
   <div style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:${YEL};font-weight:bold;padding-top:22px">Healthcare marketing digest</div>
   <div style="font-size:30px;line-height:36px;font-weight:bold;color:#FFFFFF;padding-top:4px">${e(g.month)} ${g.year}</div></td></tr>
+${has("numbers")?`<tr><td bgcolor="${NAVY}" style="background:${NAVY};padding:0 32px 8px;"><a href="${DG_SITE}/#leads"><img src="${gif("numbers")}" width="536" alt="${esc(numAlt)}" style="display:block;width:100%;max-width:536px;height:auto;border:0"></a></td></tr>`:""}
 <tr><td style="height:4px;background:${YEL};font-size:0;line-height:0">&nbsp;</td></tr>
 ${g.headline?`<tr><td style="padding:26px 32px 4px;${F}font-size:16px;line-height:25px;color:${INK}">${e(g.headline)}</td></tr>`:""}
-${H("The numbers",22)}<tr><td style="padding:0 26px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">${rows.join("")}</table></td></tr>
+${has("goals")?H("Progress to goal",`${DG_SITE}/#leads`)+img(gif("goals"),goalAlt,`${DG_SITE}/#leads`):""}
+${rest.length?H(shown.size?"More numbers":"The numbers",`${DG_SITE}/#exec`,shown.size?24:22)+grid(rest):""}
 ${g.wins&&g.wins.bullets.length?H(g.wins.title||"What went well")+bullets(g.wins.bullets):""}
-${g.sess.length?H("Healthcare website sessions by month")+chart:""}
+${g.ads.length?H(`Ads running in ${g.month}`,`${DG_SITE}/#creative`)+`<tr><td style="padding:0 26px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">${adRows.join("")}</table></td></tr>`
+  +(g.google.groups?`<tr><td style="padding:6px 32px 0;${F}font-size:13px;line-height:19px;color:${GRAY}">Plus Google search ads in ${g.google.groups} healthcare ad groups across ${g.google.campaigns} campaign${g.google.campaigns===1?"":"s"}.</td></tr>`:""):""}
+${g.sess.length?H("Healthcare website sessions by month",`${DG_SITE}/#website`)+(has("sessions")?img(gif("sessions"),sessAlt,`${DG_SITE}/#website`):chartT):""}
 ${g.focus&&g.focus.bullets.length?H(g.focus.title||"Where we are focused")+bullets(g.focus.bullets):""}
 ${flags}
-${H("Budget")}${budget}
+${H("Budget",`${DG_SITE}/#budget`)}${budget}
 ${g.nextMonth.length?H(`Focus for ${g.next}`)+bullets(g.nextMonth):""}
-<tr><td style="padding:26px 32px 30px;${F}"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td style="background:${NAVY};border-radius:6px;"><a href="${DG_SITE}/#exec" style="display:inline-block;padding:12px 22px;${F}font-size:14px;font-weight:bold;color:#FFFFFF;text-decoration:none">See the full ${e(g.month)} report</a></td></tr></table></td></tr>
+<tr><td style="padding:28px 32px 32px;${F}"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td bgcolor="${NAVY}" style="background:${NAVY};border-radius:6px;"><a href="${DG_SITE}/#exec" style="display:inline-block;padding:13px 24px;${F}font-size:14px;font-weight:bold;color:#FFFFFF;text-decoration:none">See the full ${e(g.month)} report</a></td></tr></table></td></tr>
 <tr><td style="background:#F4F8FA;padding:16px 32px;${F}font-size:11.5px;line-height:17px;color:${GRAY}">Boldt Real Estate healthcare marketing. Figures cover healthcare campaigns; Brand and National General search count at half.</td></tr>
 </table><!--[if mso]></td></tr></table><![endif]--></td></tr></table></body></html>`;
 }
-function digestEml(html,subject){
-  const b64=btoa(unescape(encodeURIComponent(html))).replace(/.{76}/g,"$&\r\n");
-  return `To: \r\nSubject: ${subject}\r\nX-Unsent: 1\r\nMIME-Version: 1.0\r\nContent-Type: text/html; charset="utf-8"\r\nContent-Transfer-Encoding: base64\r\n\r\n${b64}\r\n`;
+// Outlook draft: images go inside the file (cid:), so they show without "download pictures"; ad photos are scaled to 560px.
+async function digestEml(html,subject){
+  const doc=new DOMParser().parseFromString(html,"text/html"), parts=[], seen={};
+  const b64=buf=>{let s="";const u=new Uint8Array(buf);for(let i=0;i<u.length;i+=0x8000)s+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(s).replace(/.{76}/g,"$&\r\n");};
+  const shrink=async blob=>{const bm=await createImageBitmap(blob),w=Math.min(560,bm.width),h=Math.round(bm.height*w/bm.width),c=document.createElement("canvas");c.width=w;c.height=h;
+    const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,w,h);x.drawImage(bm,0,0,w,h);return await new Promise(r=>c.toBlob(r,"image/jpeg",.86));};
+  for(const im of doc.querySelectorAll("img")){const src=im.getAttribute("src")||"";if(!src.startsWith(DG_SITE+"/email/"))continue;
+    if(!seen[src]){try{const r=await fetch(src.slice(DG_SITE.length),{cache:"force-cache"});if(!r.ok)throw 0;let blob=await r.blob();
+        if(/\/email\/ad\?/.test(src))blob=await shrink(blob);const id=`img${parts.length+1}@boldt`,type=blob.type||"image/png";
+        parts.push({id,type,data:b64(await blob.arrayBuffer()),name:id.split("@")[0]+(type.includes("gif")?".gif":type.includes("jpeg")?".jpg":".png")});seen[src]=id;}catch(_){seen[src]=null;}}
+    if(seen[src])im.setAttribute("src","cid:"+seen[src]);}
+  const body="<!DOCTYPE html>"+doc.documentElement.outerHTML, B="----=_Boldt_"+Date.now().toString(36);
+  const enc=s=>btoa(unescape(encodeURIComponent(s))).replace(/.{76}/g,"$&\r\n");
+  return `To: \r\nSubject: ${subject}\r\nX-Unsent: 1\r\nMIME-Version: 1.0\r\nContent-Type: multipart/related; boundary="${B}"; type="text/html"\r\n\r\n--${B}\r\nContent-Type: text/html; charset="utf-8"\r\nContent-Transfer-Encoding: base64\r\n\r\n${enc(body)}\r\n`
+    +parts.map(p=>`--${B}\r\nContent-Type: ${p.type}; name="${p.name}"\r\nContent-Transfer-Encoding: base64\r\nContent-ID: <${p.id}>\r\nContent-Disposition: inline; filename="${p.name}"\r\n\r\n${p.data}\r\n`).join("")+`--${B}--\r\n`;
 }
 function dgSave(name,text,type){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);}
-function digestOpen(){
-  const g=digestData(), html=digestHTML(g), subj=`Healthcare marketing digest: ${g.month} ${g.year}`, file=`Boldt_Healthcare_Marketing_Digest_${g.month}_${g.year}`;
+async function digestOpen(){
+  const ym=CURM||reportYM();
+  let gifs=[];try{const r=await fetch(`/email/${ym}/index.json`,{cache:"no-store"});if(r.ok)gifs=(await r.json()).files||[];}catch(_){}
+  const g=digestData(gifs), html=digestHTML(g), subj=`Healthcare marketing digest: ${g.month} ${g.year}`, file=`Boldt_Healthcare_Marketing_Digest_${g.month}_${g.year}`;
   let m=document.getElementById("dgModal"); if(m) m.remove();
   m=document.createElement("div"); m.id="dgModal"; m.className="dg-modal"; m.setAttribute("role","dialog"); m.setAttribute("aria-label","Email digest");
-  m.innerHTML=`<div class="dg-box"><div class="dg-bar"><div><b>Email digest, ${esc(g.month)} ${g.year}</b><span class="note" style="margin:0">Same numbers and wording as this executive summary. Edit the summary first if you want to change the text.</span></div>
-    <div class="dg-act"><button type="button" class="btn-sm primary" data-dg="copy">Copy email</button><button type="button" class="btn-sm" data-dg="eml">Download Outlook draft (.eml)</button><button type="button" class="btn-sm" data-dg="html">Download HTML</button><button type="button" class="btn-sm" data-dg="close" aria-label="Close">Close</button></div>
+  m.innerHTML=`<div class="dg-box"><div class="dg-bar"><div><b>Email digest, ${esc(g.month)} ${g.year}</b><span class="note" style="margin:0">Click any text in the email to change it. Links and images stay in place.</span></div>
+    <div class="dg-act"><label class="dg-tog"><input type="checkbox" data-dg="edit" checked> Edit text</label><button type="button" class="btn-sm primary" data-dg="copy">Copy email</button><button type="button" class="btn-sm" data-dg="eml">Outlook draft (.eml)</button><button type="button" class="btn-sm" data-dg="html">HTML</button><button type="button" class="btn-sm" data-dg="reset">Start over</button><button type="button" class="btn-sm" data-dg="close" aria-label="Close">Close</button></div>
     <span class="note dg-st" style="margin:0" role="status"></span></div><iframe class="dg-frame" title="Email preview"></iframe></div>`;
-  document.body.appendChild(m); m.querySelector("iframe").srcdoc=html;
-  const st=m.querySelector(".dg-st");
-  m.addEventListener("click",async ev=>{const b=ev.target.closest("[data-dg]"); if(ev.target===m||b&&b.dataset.dg==="close"){m.remove();return;} if(!b)return;
-    const k=b.dataset.dg;
-    if(k==="eml"){dgSave(file+".eml",digestEml(html,subj),"message/rfc822");st.textContent="Downloaded. Open it in Outlook, add recipients and send.";}
-    else if(k==="html"){dgSave(file+".html",html,"text/html");st.textContent="Downloaded.";}
-    else if(k==="copy"){try{await navigator.clipboard.write([new ClipboardItem({"text/html":new Blob([html],{type:"text/html"}),"text/plain":new Blob([m.querySelector("iframe").contentDocument.body.innerText],{type:"text/plain"})})]);}
-      catch(_){const d=m.querySelector("iframe").contentDocument,r=d.createRange();r.selectNodeContents(d.body);const sel=d.getSelection();sel.removeAllRanges();sel.addRange(r);d.execCommand("copy");sel.removeAllRanges();}
-      st.textContent=`Copied. Paste into a new email. Subject: ${subj}`;}});
+  document.body.appendChild(m);
+  const fr=m.querySelector("iframe"), st=m.querySelector(".dg-st");
+  const load=()=>{fr.srcdoc=html;};
+  fr.addEventListener("load",()=>{const d=fr.contentDocument;if(!d||!d.body)return;
+    d.designMode=m.querySelector('[data-dg="edit"]').checked?"on":"off";
+    d.addEventListener("click",ev=>{const a=ev.target.closest&&ev.target.closest("a");if(a&&d.designMode==="on")ev.preventDefault();});
+    const css=d.createElement("style");css.id="dg-ui";css.textContent="body[contenteditable],html{outline:none}*:hover>td{}";d.head.appendChild(css);});
+  load();
+  const cur=()=>{const d=fr.contentDocument;const c=d.documentElement.cloneNode(true);const ui=c.querySelector("#dg-ui");if(ui)ui.remove();return "<!DOCTYPE html>"+c.outerHTML;};
+  const done=t=>{st.textContent=t;};
+  m.addEventListener("change",ev=>{if(ev.target.dataset.dg==="edit"){fr.contentDocument.designMode=ev.target.checked?"on":"off";done(ev.target.checked?"Editing is on: click any text to change it.":"Editing is off: links in the preview open their pages.");}});
+  m.addEventListener("click",async ev=>{const b=ev.target.closest("button[data-dg]"); if(ev.target===m||b&&b.dataset.dg==="close"){m.remove();return;} if(!b)return;
+    const k=b.dataset.dg, h=cur();
+    if(k==="reset"){if(confirm("Undo your changes to the email text?")){load();done("Back to the original wording.");}}
+    else if(k==="eml"){done("Building the Outlook draft…");try{dgSave(file+".eml",await digestEml(h,subj),"message/rfc822");done("Downloaded. Open it in Outlook (Windows opens it as a draft), add recipients and send. On a Mac, use Copy email instead.");}catch(_){done("Couldn't build the draft. Use Copy email instead.");}}
+    else if(k==="html"){dgSave(file+".html",h,"text/html");done("Downloaded.");}
+    else if(k==="copy"){const txt=fr.contentDocument.body.innerText;
+      try{await navigator.clipboard.write([new ClipboardItem({"text/html":new Blob([h],{type:"text/html"}),"text/plain":new Blob([txt],{type:"text/plain"})})]);}
+      catch(_){const d=fr.contentDocument,r=d.createRange();r.selectNodeContents(d.body);const sel=d.getSelection();sel.removeAllRanges();sel.addRange(r);d.execCommand("copy");sel.removeAllRanges();}
+      done(`Copied. Paste into a new email in Outlook. Subject: ${subj}`);}});
   document.addEventListener("keydown",function k(ev){if(ev.key==="Escape"){m.remove();document.removeEventListener("keydown",k);}});
 }
 document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("[data-digest]"))digestOpen();});

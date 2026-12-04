@@ -36,6 +36,9 @@ const html = (body: string, status = 200, headers: Record<string, string> = {}) 
   new Response(body, { status, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "x-robots-tag": "noindex", ...headers } });
 
 export default async (request: Request, context: Context) => {
+  // Email digest images (logo, animated charts, LinkedIn ad images) must load in email apps, which can't sign in.
+  // Only /email/ is open: static images in public/email/ and the ad image route (img.mts). Nothing else is.
+  if (new URL(request.url).pathname.startsWith("/email/")) return;
   const password = Netlify.env.get("SITE_PASSWORD");
   const secret = Netlify.env.get("COOKIE_SECRET");
   if (!password || !secret) return html("Site is not configured yet.", 503);

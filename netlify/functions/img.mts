@@ -28,13 +28,15 @@ async function freshLinks(key: string): Promise<Record<string, string>> {
 }
 
 export default async (req: Request) => {
-  const id = new URL(req.url).searchParams.get("id") || "";
+  const u = new URL(req.url), id = u.searchParams.get("id") || "";
+  // /email/ad is the same image for the email digest: open to email apps (see gate.ts), cached publicly
+  const cc = u.pathname.startsWith("/email/") ? "public, max-age=2592000" : "private, max-age=604800";
   if (!ID.test(id)) return notFound();
   const imgs = getStore({ name: "creative-images" });
   try {
     const saved = await imgs.getWithMetadata(id, { type: "arrayBuffer" });
     if (saved && saved.data) {
-      return new Response(saved.data, { headers: { "content-type": String(saved.metadata?.type || "image/png"), "cache-control": "private, max-age=604800" } });
+      return new Response(saved.data, { headers: { "content-type": String(saved.metadata?.type || "image/png"), "cache-control": cc } });
     }
     const key = Netlify.env.get("WINDSOR_API_KEY");
     if (!key) return notFound();
@@ -46,10 +48,10 @@ export default async (req: Request) => {
     if (!/^image\//.test(type)) return notFound();
     const buf = await r.arrayBuffer();
     await imgs.set(id, buf, { metadata: { type, savedAt: new Date().toISOString() } });
-    return new Response(buf, { headers: { "content-type": type, "cache-control": "private, max-age=604800" } });
+    return new Response(buf, { headers: { "content-type": type, "cache-control": cc } });
   } catch (err) {
     return notFound();
   }
 };
 
-export const config: Config = { path: "/api/img", method: ["GET"] };
+export const config: Config = { path: ["/api/img", "/email/ad"], method: ["GET"] };
