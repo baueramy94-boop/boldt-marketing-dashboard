@@ -728,7 +728,8 @@ function summaryParts(){
       <div class="bar"><i style="width:${Math.min(100,s.ytd/s.goalsYTD.o*100)}%"></i><u style="left:${s.goalsYTD.c/s.goalsYTD.o*100}%"></u><u style="left:${s.goalsYTD.b/s.goalsYTD.o*100}%"></u></div>
       <div class="bar-labels"><span>${P(pc,0)} of conservative goal (${s.goalsYTD.c})</span><span>${s.goalsYTD.o}</span></div></div>`;
     h+=kpi(`New MQLs in ${RM()}${SOFAR()}`,N(s.oct),`Monthly goal ${s.goalMo} (conservative)`);
-    if(D.defMql) h+=kpi(`All Engaged Companies, ${RM()}`,`${N(D.defMql.activeOct??D.defMql.newOct)}`,`${N(D.defMql.newOct)} new by engagement · ${D.defMql.ytdNew!=null?N(D.defMql.ytdNew)+" new in "+(D.year||2026)+" · ":""}${N(D.defMql.engagedYtd??D.defMql.total12)} engaged in ${D.year||2026}`);
+    if(D.defMql){const X=D.defMql, act=X.activeOct??X.newOct, YR=D.year||2026;
+      h+=kpi(`Engaged Companies, ${RM()}`,`${N(act)}`,`${N(X.newOct)} new · ${N(act-X.newOct)} returning${X.engagedYtd!=null?` · ${N(X.engagedYtd)} engaged in ${YR}${X.ytdNew!=null?`, ${N(X.ytdNew)} of them first engaged in ${YR}`:""}`:""}`);}
     h+=kpi("Cost per MQL, YTD",$(c.all),`2025: ${$(D.roiAnnual["2025"].cpMql)}. Ad spend per MQL ${$(c.ad)}`);
     h+=kpi("SQLs year to date",N(sqlY),`${P(sqlY/D.leads.sqlGoal,0)} of the ${D.leads.sqlGoal} goal. Same months 2025: ${sql25}`);
   }
@@ -792,9 +793,10 @@ function defMqlPanel(){
   const YR=String(D.year||"2026");
   let h=`<h3 class="sec-h">MQLs by our engagement definition, ${RM()}</h3><p class="sec-sub">${esc(X.definition)} ${esc(X.newRule)}</p>
   <div class="grid g-kpi">${kpi(`New MQLs, ${RM()}`,N(X.newOct),`Engaged in ${RM()} for the first time in 12 months`)}
-    ${X.ytdNew!=null?kpi(`New MQLs, ${YR}`,N(X.ytdNew),`January to ${RM()}. ${RM()} is ${P(X.newOct/X.ytdNew,0)} of the year.`):""}
-    ${kpi(`Total Engaged Companies, ${RM()}`,N(X.activeOct),"New plus returning companies")}
-    ${X.engagedYtd!=null?kpi(`Total Engaged Companies, ${YR}`,N(X.engagedYtd),`Engaged at least once, January to ${RM()}`):""}</div>`;
+    ${kpi(`Returning companies, ${RM()}`,N(X.activeOct-X.newOct),`Engaged in ${RM()} and in the 12 months before. ${P(X.activeOct?(X.activeOct-X.newOct)/X.activeOct:0,0)} of the month's engaged companies.`)}
+    ${kpi(`Engaged Companies, ${RM()}`,N(X.activeOct),`${N(X.newOct)} new plus ${N(X.activeOct-X.newOct)} returning`)}
+    ${X.engagedYtd!=null?kpi(`Engaged in ${YR}`,N(X.engagedYtd),`Engaged at least once, January to ${RM()}. Each company counts once, however often it came back.`):""}
+    ${X.ytdNew!=null?kpi(`First engaged in ${YR}`,N(X.ytdNew),`Companies whose first engagement in 12 months came in ${YR}. ${RM()} is ${P(X.ytdNew?X.newOct/X.ytdNew:0,0)} of the year.`):""}</div>`;
   const NB=X.newBySource;
   if(NB){const SC=[["Website visit","--mk-web"],["LinkedIn ad click","--c-hc"],["Google ad click","--c-ga"],["Email click","--mk-em"],["Bing ad click","--c-sl"]].filter(([k])=>sum(NB.bySource[k]||[]));
     h+=`<div class="panel"><h3>New MQLs by source, month by month</h3><p class="sub">New MQLs each month, ${N(sum(NB.total))} so far this year (average ${N(sum(NB.total)/NB.total.length)} a month). Each bar is the month's total, divided by how those companies engaged. A company that engaged through more than one source is split across them. Hover over a month to see the counts.</p>
@@ -1579,7 +1581,7 @@ function trendsSection(){
   const T=D.trends, W=T.dow, L=T.loc, YR=String(D.year||"2026");
   const peak=W.days[W.engagements.indexOf(Math.max(...W.engagements))], vpk=W.days[W.visitsAvg.indexOf(Math.max(...W.visitsAvg))];
   const wk=sum(W.engagements.slice(0,5)), we=sum(W.engagements.slice(5));
-  const opts=[["ytd",`Total Engaged Companies, ${YR} (${N(L.ytd.n)})`],["oct",`Total Engaged Companies, ${RM()} (${N(L.oct.n)})`],["new",`New MQLs, ${RM()} (${N(L.new.n)})`]];
+  const opts=[["ytd",`Engaged in ${YR} (${N(L.ytd.n)})`],["oct",`Engaged Companies, ${RM()} (${N(L.oct.n)})`],["new",`New MQLs, ${RM()} (${N(L.new.n)})`]];
   let h=`<h3 class="sec-h">When companies engage</h3><p class="sec-sub">Day of week trends across every source.</p>`;
   const AL=W.all;
   if(AL){const mxr=r=>Math.max(...r);
@@ -2263,7 +2265,7 @@ R.plan=()=>{
 };
 
 /* ---------- keep written MQL numbers in step with removals ---------- */
-const MQLK=[["newOct","New MQLs this month"],["ytdNew","New MQLs this year"],["activeOct","Total Engaged Companies this month"],["engagedYtd","Total Engaged Companies this year"]];
+const MQLK=[["newOct","New MQLs this month"],["ytdNew","Companies first engaged this year"],["activeOct","Engaged companies this month"],["engagedYtd","Companies engaged this year"]];
 function mqlTextChanges(){
   const X=D&&D.defMql, O=ORIG&&ORIG.defMql; if(!X||!O) return [];
   const last=(D.meta&&D.meta.mqlNums)||{}, pairs=MQLK.map(([k])=>[k,String(last[k]??O[k]),String(X[k])]).filter(([k,a,b])=>a!==b&&a!=="undefined");
@@ -2333,7 +2335,7 @@ function digestData(gifs){
   const L=u=>`${DG_SITE}/#${u}`;
   const tiles=[
     {l:`New MQLs, ${RM()}`,v:N(s.oct),d:`Monthly goal ${s.goalMo}`,u:L("leads"),g:"numbers"},
-    D.defMql?{l:`Companies engaged, ${RM()}`,v:N(D.defMql.activeOct??D.defMql.newOct),d:`${N(D.defMql.newOct)} engaged for the first time`,u:L("leads"),g:"numbers"}:null,
+    D.defMql?{l:`Companies engaged, ${RM()}`,v:N(D.defMql.activeOct??D.defMql.newOct),d:`${N(D.defMql.newOct)} new, ${N((D.defMql.activeOct??D.defMql.newOct)-D.defMql.newOct)} returning`,u:L("leads"),g:"numbers"}:null,
     ss?{l:`Website sessions, ${RM()}`,v:N(ss.v),d:sp?`${PM}: ${N(sp.v)}`:"",u:L("website"),g:"numbers"}:null,
     {l:"MQLs, year to date",v:N(s.ytd),d:`${P(s.ytd/s.goalsYTD.c,0)} of the ${N(s.goalsYTD.c)} goal`,u:L("leads"),g:"goals"},
     {l:"SQLs, year to date",v:N(sqlY),d:`${P(sqlY/D.leads.sqlGoal,0)} of the ${D.leads.sqlGoal} goal`,u:L("leads"),g:"goals"},
@@ -2341,7 +2343,8 @@ function digestData(gifs){
     liCtr!=null?{l:"LinkedIn click-through rate",v:P(liCtr,2),d:liCtrP!=null?`${PM}: ${P(liCtrP,2)}`:"",u:L("paid")}:null,
     cpc!=null?{l:"LinkedIn cost per click",v:$(cpc,2),d:cpcP!=null?`${PM}: ${$(cpcP,2)}`:"",u:L("paid")}:null,
     {l:`Healthcare ad spend, ${RM()}`,v:$(D.budget.hcAdSpend[cm-1]),d:`Budget ${$(adB)}`,u:L("paid")},
-    D.defMql&&D.defMql.ytdNew!=null?{l:`New companies engaged, ${D.year||2026}`,v:N(D.defMql.ytdNew),d:`${N(D.defMql.engagedYtd??D.defMql.total12)} engaged in all`,u:L("leads")}:null].filter(Boolean);
+    D.defMql&&D.defMql.activeOct!=null?{l:`Returning companies, ${RM()}`,v:N(D.defMql.activeOct-D.defMql.newOct),d:`${P(D.defMql.activeOct?(D.defMql.activeOct-D.defMql.newOct)/D.defMql.activeOct:0,0)} of the month's engaged companies`,u:L("leads")}:null,
+    D.defMql&&D.defMql.engagedYtd!=null?{l:`Engaged in ${D.year||2026}`,v:N(D.defMql.engagedYtd),d:D.defMql.ytdNew!=null?`${N(D.defMql.ytdNew)} first engaged in ${D.year||2026}`:"",u:L("leads")}:null].filter(Boolean);
   // LinkedIn ads that ran in the month: the best-performing ad of each campaign, campaigns by impressions.
   // Campaign names are shortened: "Awareness | Healthcare | Outlook - Static Ads | 2026" reads "Outlook".
   const camp={};
@@ -2369,7 +2372,7 @@ function digestHTML(g){
       <div style="font-size:12.5px;line-height:17px;color:${GRAY}">${e(t.d)}</div></td></tr></table></a></td>`;
   const grid=ts=>{const r=[];for(let i=0;i<ts.length;i+=2)r.push(`<tr>${tile(ts[i])}${ts[i+1]?tile(ts[i+1]):`<td width="50%"></td>`}</tr>`);return `<tr><td style="padding:0 26px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">${r.join("")}</table></td></tr>`;};
   // tiles already shown as a moving graphic are left out of the grid
-  const shown=new Set([...(has("numbers")?["numbers"]:[]),...(has("goals")?["goals"]:[])]), rest=g.tiles.filter(t=>!shown.has(t.g)).slice(0,6);
+  const shown=new Set([...(has("numbers")?["numbers"]:[]),...(has("goals")?["goals"]:[])]), rest=g.tiles.filter(t=>!shown.has(t.g)).slice(0,shown.size?6:12);
   const numAlt=g.tiles.filter(t=>t.g==="numbers").map(t=>`${t.v} ${t.l}`).join(", "), goalAlt=g.tiles.filter(t=>t.g==="goals").map(t=>`${t.l}: ${t.v}, ${t.d}`).join(". ");
   const mx=Math.max(...g.sess.map(x=>x.v),1), CH=120;
   const chartT=g.sess.length?`<tr><td style="padding:0 32px;${F}"><a href="${DG_SITE}/#website" style="text-decoration:none"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-bottom:1px solid #C9CDD2"><tr>${g.sess.map((x,i)=>{const h=Math.max(2,Math.round(x.v/mx*CH)),last=i===g.sess.length-1;
