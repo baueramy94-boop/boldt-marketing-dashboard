@@ -1347,6 +1347,9 @@ function applyExcl(){
   X.engagedYtd=less(X.engagedYtd,L.engagedYtd); X.activeOct=less(X.activeOct,L.activeOct);
   const nb={};X.companies.forEach(c=>c.channels.forEach(k=>nb[k]=(nb[k]||0)+1));X.newByChannel=nb;
   if(X.hot)X.hot=X.hot.filter(h=>!ex.has(h.domain));
+  // Months whose New MQLs are the engagement count (leads.mqlEngaged, e.g. November 2026, when no Lead records were made)
+  // follow removals too, so the MQL tiles, charts and the email digest match the New MQL list.
+  if((D.leads.mqlEngaged||[]).includes(ym))D.leads.mql[ym-1]=X.newOct;
 }
 async function setExcl(d,n,on){try{const r=await fetch("/api/exclusions",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({domain:d,name:n,exclude:on})});const j=await r.json();if(!j.ok)throw 0;EXCL=j.list||{};rebuild();return true;}catch(e){return false;}}
 function exInit(){
