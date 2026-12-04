@@ -538,6 +538,12 @@ body.editing .ed-mod{background:color-mix(in srgb,var(--yellow) 16%,transparent)
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 @media (max-width:640px){.cb-right{align-items:flex-start}.cb-sby{text-align:left}}
 @media (max-width:860px){.cb-steps{grid-template-columns:1fr}.cb-grid{grid-template-columns:1fr}.cb-brief dl{grid-template-columns:1fr}}
+.ex-btns{display:flex;gap:8px;flex-wrap:wrap}
+.dg-modal{position:fixed;inset:0;z-index:90;background:rgba(10,20,25,.55);display:flex;align-items:center;justify-content:center;padding:16px}
+.dg-box{background:var(--surface,#fff);border-radius:12px;width:min(760px,100%);height:min(92vh,1100px);display:flex;flex-direction:column;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.dg-bar{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--line)}.dg-bar>div:first-child{display:flex;flex-direction:column;gap:2px;max-width:340px}
+.dg-act{display:flex;gap:6px;flex-wrap:wrap}.dg-st{flex-basis:100%;color:var(--good,#296C51)}.dg-frame{flex:1;border:0;width:100%;background:#F4F5F6}
+@media print{.dg-modal,.ex-btns{display:none!important}}
 </style>
 
 <header class="mast">
@@ -2287,7 +2293,7 @@ R.exec=()=>{
   const E=D.exec||{}, s=mqlStats(), c=costPerMql(), bt=budgetTotals(budgetLines()), sqlY=sum(D.leads.sql.filter(x=>x!=null)), T=trackerLists();
   const list=(arr)=>`<ul class="ex-list">${(arr||[]).map(x=>`<li>${x}</li>`).join("")}</ul>`;
   const elist=(p)=>`<ul class="ex-list">${live(p,gp(D,p)||[]).map(([x,i])=>`<li class="${gone(p+"."+i).trim()}">${E_(`${p}.${i}`)}${delBtn(p+"."+i)}</li>`).join("")}</ul>${addBtn(p,"str")}`;
-  let h=`<div class="page-head ex-head"><div><div class="eyebrow">Executive Summary</div><h2>${RM()} 2026 marketing report</h2><p>Healthcare. ${E_("exec.prepared")}</p></div><button type="button" class="btn-print" onclick="window.print()">Print or save as PDF</button></div>`;
+  let h=`<div class="page-head ex-head"><div><div class="eyebrow">Executive Summary</div><h2>${RM()} 2026 marketing report</h2><p>Healthcare. ${E_("exec.prepared")}</p></div><div class="ex-btns"><button type="button" class="btn-print" data-digest>Email digest</button><button type="button" class="btn-print" onclick="window.print()">Print or save as PDF</button></div></div>`;
   h+=rfBanner()+mqlSyncBox();
   const SP=summaryParts(); h+=SP.kp; h+=rfSection();
   h+=`<article class="panel ex-doc">`;
@@ -2300,6 +2306,104 @@ R.exec=()=>{
   return h;
 };
 
+
+/* ---------- email digest (Dec 4, 2026) ----------
+   A one-page email for leadership with the month's high-level numbers, built from the same figures and edited wording as the
+   executive summary. Email-safe HTML: tables, inline styles, Arial, bars drawn with table cells (no images but the logo, no
+   scripts), 600px wide. Copy it into Outlook, or download a draft (.eml) that Outlook opens ready to address and send. */
+const DG_SITE="https://boldt-marketing-dashboard.netlify.app";
+function digestData(){
+  // spend matches the executive summary's Budget section: healthcare tab lines (budget.hcSpend) and healthcare ad spend (hcAdSpend)
+  const s=mqlStats(), bl=budgetTotals(budgetLines().filter(l=>l.hcTab)), cm=CM(), E=D.exec||{};
+  const li={c:paidSeries("linkedin","clicks"),i:paidSeries("linkedin","impr")};
+  const adB=sum(budgetLines().filter(l=>/^(Google|LinkedIn)/.test(l.line)).map(l=>l.budget[cm-1]));
+  const sqlY=sum(D.leads.sql.filter(x=>x!=null));
+  const fw=D.factorsWeb, sess=fw?fw.months.map((m,i)=>({m,v:sum(Object.values(fw.sources).map(a=>a[i]||0))})):[];
+  const keep=p=>live(p,gp(D,p)||[]).map(([x])=>String(x));
+  const sec=t=>{const i=(E.sections||[]).findIndex(x=>new RegExp(t,"i").test(x.title||""));return i<0||DELS.has(`exec.sections.${i}`)?null:{title:TV(`exec.sections.${i}.title`),body:TV(`exec.sections.${i}.body`),bullets:keep(`exec.sections.${i}.bullets`)};};
+  const ym=CURM||reportYM(), flags=(typeof rfAll==="function"?rfAll():[]).filter(f=>f.exec!==false&&f.kind!=="messaging"&&rfInMonth(f,ym));
+  const liCtr=li.i[cm-1]?li.c[cm-1]/li.i[cm-1]:null, liCtrP=li.i[cm-2]?li.c[cm-2]/li.i[cm-2]:null;
+  const ss=sess.find(x=>x.m===M()[cm-1]), sp=sess.find(x=>x.m===M()[cm-2]);
+  return {month:RM(), year:D.year||2026, next:NM(), headline:TV("exec.headline"),
+    tiles:[
+      {l:`New MQLs, ${RM()}`,v:N(s.oct),d:`Monthly goal ${s.goalMo}`},
+      {l:"MQLs, year to date",v:N(s.ytd),d:`${P(s.ytd/s.goalsYTD.c,0)} of the ${N(s.goalsYTD.c)} goal`},
+      D.defMql?{l:`Companies engaged, ${RM()}`,v:N(D.defMql.activeOct??D.defMql.newOct),d:`${N(D.defMql.newOct)} engaged for the first time`}:null,
+      {l:"SQLs, year to date",v:N(sqlY),d:`${P(sqlY/D.leads.sqlGoal,0)} of the ${D.leads.sqlGoal} goal`},
+      ss?{l:`Website sessions, ${RM()}`,v:N(ss.v),d:sp?`${MONTHS_LONG[cm-2]}: ${N(sp.v)}`:""}:null,
+      liCtr!=null?{l:"LinkedIn click-through rate",v:P(liCtr,2),d:liCtrP!=null?`${MONTHS_LONG[cm-2]}: ${P(liCtrP,2)}`:""}:null,
+      {l:`Healthcare ad spend, ${RM()}`,v:$(D.budget.hcAdSpend[cm-1]),d:`Budget ${$(adB)}`},
+      {l:"Marketing spend, year to date",v:$k(bl.ytdA),d:`${P(bl.ytdA/bl.ytdB,0)} of ${$k(bl.ytdB)} budgeted`}].filter(Boolean),
+    sess:sess.slice(-9), wins:sec("went well"), focus:sec("focused|focus"), budget:{a:bl.ytdA,b:bl.ytdB,annual:bl.annual,text:((sec("budget")||{}).body||"").split(/(?<=\.)\s+(?=[A-Z])/).slice(0,2).join(" ")},   // first two sentences: the headline numbers
+    flags:flags.map(f=>({title:f.title,detail:f.detail,action:f.action})), nextMonth:keep("exec.nextMonth")};
+}
+function digestHTML(g){
+  const F="font-family:Arial,Helvetica,sans-serif;", NAVY="#033D51", YEL="#EBBC4E", INK="#1F2328", GRAY="#5F6368", LINE="#E3E4E7", BG="#F4F5F6";
+  const e=s=>esc(String(s==null?"":s));
+  const H=(t,top=28)=>`<tr><td style="padding:${top}px 32px 10px;${F}"><div style="font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:${GRAY};font-weight:bold">${e(t)}</div><div style="height:3px;width:36px;background:${YEL};margin-top:6px;font-size:0;line-height:0">&nbsp;</div></td></tr>`;
+  const bullets=a=>`<tr><td style="padding:0 32px;${F}"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">${a.map(x=>`<tr><td width="18" valign="top" style="padding:7px 0 0;${F}"><div style="width:7px;height:7px;background:${NAVY};border-radius:50%;font-size:0;line-height:0">&nbsp;</div></td><td style="padding:3px 0 7px;${F}font-size:14px;line-height:21px;color:${INK}">${e(x)}</td></tr>`).join("")}</table></td></tr>`;
+  const tile=t=>`<td width="50%" valign="top" style="padding:6px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#FFFFFF;border:1px solid ${LINE};border-radius:8px"><tr><td style="padding:14px 16px 13px;${F}border-left:4px solid ${NAVY};border-radius:8px">
+      <div style="font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:${GRAY};font-weight:bold;line-height:15px">${e(t.l)}</div>
+      <div style="font-size:28px;line-height:34px;font-weight:bold;color:${NAVY};padding-top:4px">${e(t.v)}</div>
+      <div style="font-size:12.5px;line-height:17px;color:${GRAY}">${e(t.d)}</div></td></tr></table></td>`;
+  const rows=[];for(let i=0;i<g.tiles.length;i+=2)rows.push(`<tr>${tile(g.tiles[i])}${g.tiles[i+1]?tile(g.tiles[i+1]):`<td width="50%"></td>`}</tr>`);
+  // sessions chart: bars are table cells with a fixed height, so Outlook draws them
+  const mx=Math.max(...g.sess.map(x=>x.v),1), CH=120;
+  const chart=g.sess.length?`<tr><td style="padding:0 32px;${F}"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-bottom:1px solid #C9CDD2"><tr>${g.sess.map((x,i)=>{const h=Math.max(2,Math.round(x.v/mx*CH)),last=i===g.sess.length-1;
+      return `<td valign="bottom" align="center" style="padding:0 5px;${F}"><div style="font-size:11px;color:${last?NAVY:GRAY};font-weight:${last?"bold":"normal"};padding-bottom:3px">${N(x.v)}</div><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td height="${h}" style="height:${h}px;background:${last?NAVY:"#A9BEC9"};font-size:0;line-height:0">&nbsp;</td></tr></table></td>`;}).join("")}</tr></table>
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>${g.sess.map((x,i)=>`<td align="center" style="padding:5px 5px 0;${F}font-size:11px;color:${i===g.sess.length-1?NAVY:GRAY};font-weight:${i===g.sess.length-1?"bold":"normal"}">${e(x.m)}</td>`).join("")}</tr></table></td></tr>`:"";
+  const pct=g.budget.b?Math.min(1,g.budget.a/g.budget.b):0;
+  const budget=`<tr><td style="padding:0 32px;${F}"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td style="${F}font-size:14px;color:${INK};padding-bottom:6px"><b style="color:${NAVY};font-size:20px">${$k(g.budget.a)}</b> spent of <b>${$k(g.budget.b)}</b> budgeted through ${e(g.month)} (${P(g.budget.a/g.budget.b,0)})</td></tr>
+      <tr><td><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#E3E6E9;border-radius:6px"><tr><td width="${Math.round(pct*100)}%" height="12" style="height:12px;background:${NAVY};border-radius:6px;font-size:0;line-height:0">&nbsp;</td><td style="font-size:0;line-height:0">&nbsp;</td></tr></table></td></tr>
+      ${g.budget.text?`<tr><td style="${F}font-size:13.5px;line-height:20px;color:${GRAY};padding-top:10px">${e(g.budget.text)}</td></tr>`:""}</table></td></tr>`;
+  const flags=g.flags.length?`${H(`What affected ${g.month}`)}<tr><td style="padding:0 32px;${F}">${g.flags.map(f=>`<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#FCF4F2;border-left:4px solid #B5452F;margin-bottom:8px"><tr><td style="padding:11px 14px;${F}font-size:13.5px;line-height:20px;color:${INK}"><b>${e(f.title)}</b><br>${e(f.detail)}${f.action?` ${e(f.action)}`:""}</td></tr></table>`).join("")}</td></tr>`:"";
+  const pre=`${g.month} healthcare marketing: ${g.tiles.slice(0,3).map(t=>`${t.v} ${t.l.replace(/,.*$/,"").toLowerCase()}`).join(", ")}.`;
+  return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="x-apple-disable-message-reformatting"><title>Healthcare marketing digest, ${e(g.month)} ${g.year}</title></head>
+<body style="margin:0;padding:0;background:${BG};">
+<div style="display:none;max-height:0;overflow:hidden;opacity:0;color:${BG}">${e(pre)}</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:${BG};"><tr><td align="center" style="padding:24px 12px;">
+<!--[if mso]><table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0"><tr><td><![endif]--><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;background:#FFFFFF;border-radius:10px;overflow:hidden">
+<tr><td style="background:${NAVY};padding:26px 32px 24px;${F}">
+  <img src="${DG_SITE}/boldt-logo-white.png" width="110" alt="Boldt" style="display:block;width:110px;height:auto;border:0">
+  <div style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:${YEL};font-weight:bold;padding-top:22px">Healthcare marketing digest</div>
+  <div style="font-size:30px;line-height:36px;font-weight:bold;color:#FFFFFF;padding-top:4px">${e(g.month)} ${g.year}</div></td></tr>
+<tr><td style="height:4px;background:${YEL};font-size:0;line-height:0">&nbsp;</td></tr>
+${g.headline?`<tr><td style="padding:26px 32px 4px;${F}font-size:16px;line-height:25px;color:${INK}">${e(g.headline)}</td></tr>`:""}
+${H("The numbers",22)}<tr><td style="padding:0 26px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">${rows.join("")}</table></td></tr>
+${g.wins&&g.wins.bullets.length?H(g.wins.title||"What went well")+bullets(g.wins.bullets):""}
+${g.sess.length?H("Healthcare website sessions by month")+chart:""}
+${g.focus&&g.focus.bullets.length?H(g.focus.title||"Where we are focused")+bullets(g.focus.bullets):""}
+${flags}
+${H("Budget")}${budget}
+${g.nextMonth.length?H(`Focus for ${g.next}`)+bullets(g.nextMonth):""}
+<tr><td style="padding:26px 32px 30px;${F}"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td style="background:${NAVY};border-radius:6px;"><a href="${DG_SITE}/#exec" style="display:inline-block;padding:12px 22px;${F}font-size:14px;font-weight:bold;color:#FFFFFF;text-decoration:none">See the full ${e(g.month)} report</a></td></tr></table></td></tr>
+<tr><td style="background:#F4F8FA;padding:16px 32px;${F}font-size:11.5px;line-height:17px;color:${GRAY}">Boldt Real Estate healthcare marketing. Figures cover healthcare campaigns; Brand and National General search count at half.</td></tr>
+</table><!--[if mso]></td></tr></table><![endif]--></td></tr></table></body></html>`;
+}
+function digestEml(html,subject){
+  const b64=btoa(unescape(encodeURIComponent(html))).replace(/.{76}/g,"$&\r\n");
+  return `To: \r\nSubject: ${subject}\r\nX-Unsent: 1\r\nMIME-Version: 1.0\r\nContent-Type: text/html; charset="utf-8"\r\nContent-Transfer-Encoding: base64\r\n\r\n${b64}\r\n`;
+}
+function dgSave(name,text,type){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);}
+function digestOpen(){
+  const g=digestData(), html=digestHTML(g), subj=`Healthcare marketing digest: ${g.month} ${g.year}`, file=`Boldt_Healthcare_Marketing_Digest_${g.month}_${g.year}`;
+  let m=document.getElementById("dgModal"); if(m) m.remove();
+  m=document.createElement("div"); m.id="dgModal"; m.className="dg-modal"; m.setAttribute("role","dialog"); m.setAttribute("aria-label","Email digest");
+  m.innerHTML=`<div class="dg-box"><div class="dg-bar"><div><b>Email digest, ${esc(g.month)} ${g.year}</b><span class="note" style="margin:0">Same numbers and wording as this executive summary. Edit the summary first if you want to change the text.</span></div>
+    <div class="dg-act"><button type="button" class="btn-sm primary" data-dg="copy">Copy email</button><button type="button" class="btn-sm" data-dg="eml">Download Outlook draft (.eml)</button><button type="button" class="btn-sm" data-dg="html">Download HTML</button><button type="button" class="btn-sm" data-dg="close" aria-label="Close">Close</button></div>
+    <span class="note dg-st" style="margin:0" role="status"></span></div><iframe class="dg-frame" title="Email preview"></iframe></div>`;
+  document.body.appendChild(m); m.querySelector("iframe").srcdoc=html;
+  const st=m.querySelector(".dg-st");
+  m.addEventListener("click",async ev=>{const b=ev.target.closest("[data-dg]"); if(ev.target===m||b&&b.dataset.dg==="close"){m.remove();return;} if(!b)return;
+    const k=b.dataset.dg;
+    if(k==="eml"){dgSave(file+".eml",digestEml(html,subj),"message/rfc822");st.textContent="Downloaded. Open it in Outlook, add recipients and send.";}
+    else if(k==="html"){dgSave(file+".html",html,"text/html");st.textContent="Downloaded.";}
+    else if(k==="copy"){try{await navigator.clipboard.write([new ClipboardItem({"text/html":new Blob([html],{type:"text/html"}),"text/plain":new Blob([m.querySelector("iframe").contentDocument.body.innerText],{type:"text/plain"})})]);}
+      catch(_){const d=m.querySelector("iframe").contentDocument,r=d.createRange();r.selectNodeContents(d.body);const sel=d.getSelection();sel.removeAllRanges();sel.addRange(r);d.execCommand("copy");sel.removeAllRanges();}
+      st.textContent=`Copied. Paste into a new email. Subject: ${subj}`;}});
+  document.addEventListener("keydown",function k(ev){if(ev.key==="Escape"){m.remove();document.removeEventListener("keydown",k);}});
+}
+document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("[data-digest]"))digestOpen();});
 
 /* ---------- ask panel ---------- */
 const ASK={history:[],busy:false};
