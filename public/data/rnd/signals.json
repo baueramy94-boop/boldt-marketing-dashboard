@@ -1,6 +1,6 @@
 {
- "generated": "2026-11-30",
- "reportMonth": "2026-10",
+ "generated": "2026-12-07",
+ "reportMonth": "2026-11",
  "engagement": {
   "month": "2026-10",
   "engaged": 206,
@@ -28,33 +28,33 @@
    }
   },
   "monthToDate": {
-   "month": "2026-11",
-   "through": "2026-11-29",
-   "engaged": 143,
-   "new": 31
+   "month": "2026-12",
+   "through": "2026-12-06",
+   "engaged": 42,
+   "new": 12
   }
  },
  "topContent": [
   {
    "title": "2026 Healthcare Real Estate Outlook",
    "path": "/blog/2026-healthcare-real-estate-outlook/",
-   "views": 6385,
+   "views": 6448,
    "ai": 24,
    "organic": 103,
-   "linkedinAds": 5992
+   "linkedinAds": 6036
   },
   {
    "title": "Should my health system issue bonds to raise capital?",
    "path": "/blog/should-my-health-system-issue-bonds-to-raise-capital-a-complete-guide/",
-   "views": 172,
+   "views": 174,
    "ai": 8,
-   "organic": 90,
+   "organic": 91,
    "linkedinAds": 0
   },
   {
    "title": "Top 10 reasons to avoid traditional real estate financing models",
    "path": "/blog/top-10-reasons-healthcare-executives-should-avoid-traditional-real-estate-financing-models/",
-   "views": 156,
+   "views": 157,
    "ai": 0,
    "organic": 7,
    "linkedinAds": 123
@@ -78,15 +78,15 @@
   {
    "title": "Location matters: choosing the ideal site for healthcare facilities",
    "path": "/blog/location-matters-choosing-the-ideal-site-for-healthcare-facilities/",
-   "views": 117,
+   "views": 119,
    "ai": 1,
-   "organic": 62,
+   "organic": 63,
    "linkedinAds": 0
   },
   {
    "title": "PIH Health Whittier MOB groundbreaking",
    "path": "/blog/boldt-real-estate-the-boldt-company-and-pih-health-break-ground-on-new-multi-specialty-medical-office-building-on-pih-health-whittier-hospital-campus/",
-   "views": 92,
+   "views": 93,
    "ai": 0,
    "organic": 20,
    "linkedinAds": 0
@@ -94,9 +94,9 @@
   {
    "title": "Welcoming our new project executive",
    "path": "/blog/boldt-real-estate-welcomes-stuart-armstrong-as-project-executive/",
-   "views": 68,
+   "views": 69,
    "ai": 0,
-   "organic": 29,
+   "organic": 30,
    "linkedinAds": 0
   },
   {
@@ -181,37 +181,37 @@
  "messagingThemes": [
   {
    "theme": "Cost certainty",
-   "impr": 55411,
-   "clicks": 1028,
-   "ctr": 1.86,
+   "impr": 56091,
+   "clicks": 1033,
+   "ctr": 1.84,
    "ads": 10
   },
   {
    "theme": "Strategic insight (campus, outpatient)",
-   "impr": 8344,
+   "impr": 8371,
    "clicks": 149,
-   "ctr": 1.79,
+   "ctr": 1.78,
    "ads": 1
   },
   {
    "theme": "Market outlook (thought leadership)",
-   "impr": 296950,
-   "clicks": 4704,
-   "ctr": 1.58,
+   "impr": 317621,
+   "clicks": 5108,
+   "ctr": 1.61,
    "ads": 18
   },
   {
    "theme": "Brand promise (Boldt difference, impact)",
-   "impr": 130742,
-   "clicks": 1374,
+   "impr": 131015,
+   "clicks": 1377,
    "ctr": 1.05,
    "ads": 13
   },
   {
    "theme": "Financing and ownership models",
-   "impr": 72569,
-   "clicks": 464,
-   "ctr": 0.64,
+   "impr": 83560,
+   "clicks": 649,
+   "ctr": 0.78,
    "ads": 8
   },
   {
@@ -226,69 +226,122 @@
   {
    "title": "View Our 2026 Healthcare Real Estate Outlook",
    "campaign": "Awareness | Healthcare | Healthcare Real Estate Outlook - Static Ads | 2026",
-   "impr": 12549,
-   "clicks": 248,
-   "ctr": 1.98
+   "impr": 5840,
+   "clicks": 118,
+   "ctr": 2.02
   },
   {
    "title": "View Our 2026 Healthcare Real Estate Outlook",
    "campaign": "Awareness | Healthcare | Healthcare Real Estate Outlook - Static Ads | 2026",
-   "impr": 10423,
-   "clicks": 192,
-   "ctr": 1.84
+   "impr": 4349,
+   "clicks": 87,
+   "ctr": 2.0
   },
   {
    "title": "View Our 2026 Healthcare Real Estate Outlook",
    "campaign": "Awareness | Healthcare | Healthcare Real Estate Outlook - Static Ads | 2026",
-   "impr": 10588,
-   "clicks": 184,
-   "ctr": 1.74
+   "impr": 5027,
+   "clicks": 97,
+   "ctr": 1.93
+  },
+  {
+   "title": "Vacancy Is Costing You Millions, And 20–40% of Your Building's Potential Value.",
+   "campaign": "Awareness | Healthcare | Value+",
+   "impr": 2854,
+   "clicks": 55,
+   "ctr": 1.93
   },
   {
    "title": "View Our 2026 Healthcare Real Estate Outlook",
    "campaign": "Awareness | Healthcare | Healthcare Real Estate Outlook - Static Ads | 2026",
-   "impr": 7024,
-   "clicks": 111,
-   "ctr": 1.58
+   "impr": 5455,
+   "clicks": 102,
+   "ctr": 1.87
+  },
+  {
+   "title": "Hidden Value in Your Real Estate Portfolio? Boldt's Value+ Model Unlocks It.",
+   "campaign": "Awareness | Healthcare | Value+",
+   "impr": 2874,
+   "clicks": 47,
+   "ctr": 1.64
+  },
+  {
+   "title": "What if your worst-performing MOB became your best asset? That's the Value+ model.",
+   "campaign": "Awareness | Healthcare | Value+",
+   "impr": 2479,
+   "clicks": 40,
+   "ctr": 1.61
+  },
+  {
+   "title": "What If Your Facilities Could Serve Patients and Improve Your Bottom Line?",
+   "campaign": "Awareness | Healthcare | Value+",
+   "impr": 2784,
+   "clicks": 43,
+   "ctr": 1.54
   }
  ],
  "searchDemand": {
-  "window": "Sep 1 to Oct 31",
+  "window": "Oct 1 to Nov 30",
   "terms": [
    {
-    "term": "healthcare solution providers",
-    "clicks": 82,
-    "impr": 142
-   },
-   {
-    "term": "healthcare management companies",
-    "clicks": 29,
-    "impr": 47
+    "term": "healthcare software companies",
+    "clicks": 133,
+    "impr": 228
    },
    {
     "term": "commercial real estate loans",
-    "clicks": 9,
-    "impr": 14
+    "clicks": 38,
+    "impr": 518
    },
    {
-    "term": "healthcare software companies",
-    "clicks": 7,
+    "term": "healthcare management companies",
+    "clicks": 24,
+    "impr": 46
+   },
+   {
+    "term": "boldt development",
+    "clicks": 10,
+    "impr": 38
+   },
+   {
+    "term": "commercial real estate investment strategies",
+    "clicks": 10,
+    "impr": 443
+   },
+   {
+    "term": "boldt real estate development",
+    "clicks": 9,
+    "impr": 36
+   },
+   {
+    "term": "structuring commercial real estate loans",
+    "clicks": 9,
     "impr": 12
    },
    {
-    "term": "investment options for companies",
-    "clicks": 5,
-    "impr": 5
+    "term": "freddie mac multifamily",
+    "clicks": 6,
+    "impr": 9
    },
    {
-    "term": "start your own medical practice pdf",
-    "clicks": 5,
-    "impr": 22
+    "term": "property for business",
+    "clicks": 6,
+    "impr": 7
    },
    {
-    "term": "commercial real estate listings near me",
-    "clicks": 3,
-    "impr": 3
+    "term": "boldt holdings",
+    "clicks": 5,
+    "impr": 21
+   },
+   {
+    "term": "healthcare solution providers",
+    "clicks": 5,
+    "impr": 10
+   },
+   {
+    "term": "healthcare architecture",
+    "clicks": 5,
+    "impr": 10
    }
   ]
  },
@@ -392,77 +445,74 @@
  ],
  "newThisMonth": [
   {
-   "name": "Baptist Health",
-   "domain": "baptisthealthal.com",
+   "name": "Carle ",
+   "domain": "carle.org",
    "channels": [
     "Website visit"
    ]
   },
   {
-   "name": "Halifax Health",
-   "domain": "halifaxhealth.org",
-   "channels": [
-    "Google ad click",
-    "Website visit"
-   ]
-  },
-  {
-   "name": "Methodist Hospitals",
-   "domain": "methodisthospitals.org",
-   "channels": [
-    "Website visit"
-   ]
-  },
-  {
-   "name": "Signature Healthcare",
-   "domain": "signature-healthcare.org",
+   "name": "Central Maine Healthcare",
+   "domain": "cmhc.org",
    "channels": [
     "Google ad click",
     "Website visit"
    ]
   },
   {
-   "name": "Singing River Health System",
-   "domain": "singingriverhealthsystem.com",
+   "name": "Emerus",
+   "domain": "emerus.com",
    "channels": [
     "Website visit"
    ]
   },
   {
-   "name": "St. Louis Children's Hospital",
-   "domain": "stlouischildrens.org",
+   "name": "North Philadelphia Health System",
+   "domain": "bewellctr.org",
    "channels": [
-    "Google ad click",
     "Website visit"
    ]
   },
   {
-   "name": "Bothwell Regional Health Center",
-   "domain": "brhc.org",
+   "name": "PIH Health",
+   "domain": "pihhealth.org",
+   "channels": [
+    "Website visit"
+   ]
+  },
+  {
+   "name": "Randolph Health",
+   "domain": "randolphhealth.org",
+   "channels": [
+    "Website visit"
+   ]
+  },
+  {
+   "name": "UAMS Health",
+   "domain": "uamshealth.com",
+   "channels": [
+    "Website visit"
+   ]
+  },
+  {
+   "name": "Children's Hospital of The King's Daughters",
+   "domain": "chkd.org",
    "channels": [
     "LinkedIn ad click"
    ]
   },
   {
-   "name": "Allegiance Health Management",
-   "domain": "ahmgt.com",
+   "name": "Montrose Regional Health",
+   "domain": "montrosehealth.com",
    "channels": [
-    "Bing ad click",
-    "Website visit"
+    "LinkedIn ad click"
    ]
   },
   {
-   "name": "Crossover Health",
-   "domain": "crossoverhealth.com",
+   "name": "Our Lady of Lourdes",
+   "domain": "lourdesrmc.com",
    "channels": [
-    "Website visit"
-   ]
-  },
-  {
-   "name": "Mountain View Hospital",
-   "domain": "mtnviewhospital.com",
-   "channels": [
-    "Website visit"
+    "LinkedIn ad click"
    ]
   }
  ],
