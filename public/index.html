@@ -1137,7 +1137,7 @@ R.rnd=()=>{
   if(d.healthSystems&&d.healthSystems.length)h+=sect("health-systems","Health system news","What health systems are building, buying, financing and planning, with what each means for Boldt.",d.healthSystems,RND_HS,"rnd-hs");
   h+=sect("industry","Healthcare industry intelligence","Health system growth, real estate, consolidation, capital, facilities, regulation and workforce, from Becker's, Modern Healthcare and other trade sources.",d.industry,RND_IND,"rnd-ind");
   if(d.finance&&d.finance.length)h+=sect("finance","Finance and real estate capital markets","Interest rates, lending and capital markets news that affects commercial and healthcare real estate, with what each means for Boldt.",d.finance,RND_FIN,"rnd-fin");
-  h+=sect("marketing","Marketing best practices","B2B marketing research and benchmarks from sources such as Gartner, Forrester, LinkedIn, HubSpot and the Content Marketing Institute, with what each means for Boldt.",d.marketing,RND_MKT,"rnd-mkt");
+  h+=sect("marketing","Marketing best practices","Channel updates for Google Ads, Microsoft Advertising, LinkedIn, organic search and AI answers, and email, with what each means for Boldt.",d.marketing,RND_MKT,"rnd-mkt");
   h+=`<p class="sec-note">Compiled ${rndD(d.generated)} from the linked sources. Summaries are written for Boldt's healthcare real estate audience; open each link for the full story.</p>`;
   return h;
 };
