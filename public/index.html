@@ -1265,8 +1265,8 @@ function defMqlList(X,C){
   const PG=p=>esc(String(p).replace(/^https?:\/\//,"").replace("www.boldthealthcarerealestate.com","")||"/");
   // Why a website visit can have no pages: Factors' weekly account report counts the visit for the company, but page detail only
   // comes from the company's Factors timeline, and some counted visits never show up there. Same wording in the HubSpot task note.
-  const NOPAGE_WHY="Factors.ai identified the company from the visit and counted it in its weekly website report, but the visit isn't in the company's Factors.ai timeline, which is the only place page detail comes from.";
-  const NOPAGE=`<br><span class="note dm-np" style="margin:0">We don't know which pages were viewed. ${NOPAGE_WHY}</span>`;
+  const NOPAGE_TXT="pages viewed not known due to company privacy settings";   // Amy's wording, Dec 14, 2026
+  const NOPAGE=`<br><span class="note dm-np" style="margin:0">Pages viewed not known due to company privacy settings</span>`;
   const chips=c=>{const o=[];
     const li=c.li.reduce((s,x)=>s+x.clicks,0)||c.liClicksMonth; if(li) o.push(`<span class="chip good">LinkedIn: ${pl(li,"click")}</span>`);
     const g=c.search.filter(x=>x.channel==="Google Ads"), b=c.search.filter(x=>x.channel==="Bing Ads");
@@ -1291,16 +1291,15 @@ function defMqlList(X,C){
     c.li.forEach(x=>L.push([x.date,`LinkedIn ad click: ${pl(x.clicks,"click")} on ${x.campaign}${x.ads&&x.ads.length&&x.exactAd?` (ad: ${x.ads[0].title})`:""}`]));
     if(!c.li.length&&c.liClicksMonth) L.push(["",`LinkedIn ad click: ${pl(c.liClicksMonth,"click")} in ${DML.name}`]);
     c.search.forEach(x=>L.push([x.date,`${x.channel} click: ${x.campaign}${x.keyword?`, searched "${x.keyword}"`:""}`]));
-    let noPage=false;const short=p=>String(p).replace(/^https?:\/\//,"").replace("www.boldthealthcarerealestate.com","")||"/";
+    const short=p=>String(p).replace(/^https?:\/\//,"").replace("www.boldthealthcarerealestate.com","")||"/";
     c.web.forEach(w=>{const end=new Date(w.start+"T12:00:00");end.setDate(end.getDate()+6);const e=end.toISOString().slice(0,10);
       const pages=[...new Set((c.visits||[]).filter(v=>v.date>=w.start&&v.date<=e).flatMap(v=>v.pages))].slice(0,4).map(short);
       const fallback=!pages.length&&!(c.visits||[]).length&&c.pages&&c.pages.length?c.pages.slice(0,4).map(short):[];
-      if(!pages.length&&!fallback.length)noPage=true;
-      L.push([w.start,`Website visit: ${pl(w.sessions,"session")}, week of ${w.week.split(" to ")[0]}${pages.length?`, pages ${pages.join(", ")}`:fallback.length?`, pages viewed in ${DML.name}: ${fallback.join(", ")}`:", pages viewed not known"}`]);});
+            L.push([w.start,`Website visit: ${pl(w.sessions,"session")}, week of ${w.week.split(" to ")[0]}${pages.length?`, pages ${pages.join(", ")}`:fallback.length?`, pages viewed in ${DML.name}: ${fallback.join(", ")}`:`, ${NOPAGE_TXT}`}`]);});
     c.email.forEach(e=>L.push([e.date,e.type==="1:1 email"?`Email click: 1:1 email from Boldt${e.name?`, ${e.name}`:""}`:`Email click: marketing email${e.name?`, ${e.name}`:""}`]));
     L.sort((a,b)=>a[0]<b[0]?-1:1);
     // Each "- date: Channel: detail" line becomes a bullet in HubSpot with the channel in bold (hs-task.mts).
-    return `What they engaged with in ${DML.name}:\n${L.map(([d,t])=>`- ${d?fdShort(d):DML.name}: ${t}`).join("\n")}${noPage?`\n\nWhy some website visits list no pages: we don't know which pages were viewed. ${NOPAGE_WHY}`:""}`;};
+    return `What they engaged with in ${DML.name}:\n${L.map(([d,t])=>`- ${d?fdShort(d):DML.name}: ${t}`).join("\n")}`;};
   C.forEach(c=>{if(c.hubspotId)DM_NOTES[c.hubspotId]=plain(c);});
   const byD={}; C.forEach(c=>byD[c.domain]=c);
   const wk=d=>{const n=+d.slice(8,10);return n<=7?0:n<=14?1:n<=21?2:n<=28?3:4;}, WL=[`${MS3[DML.mo-1]} 1 to 7`,"8 to 14","15 to 21","22 to 28","29 to 31"];
