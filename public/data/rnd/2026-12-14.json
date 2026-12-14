@@ -103,9 +103,9 @@
    "Provider-based attestation and off-campus sites: what it means for where you build"
   ]
  },
- "industry": [
+ "healthSystems": [
   {
-   "area": "Health system growth initiatives",
+   "area": "Growth and strategy",
    "items": [
     {
      "title": "Health systems look to ambulatory care, AI to fuel growth",
@@ -126,7 +126,7 @@
    ]
   },
   {
-   "area": "Real estate expansion activity",
+   "area": "New outpatient facilities",
    "items": [
     {
      "title": "NYU Langone continues outpatient expansion with 162K-square-foot facility",
@@ -143,7 +143,39 @@
      "date": "2026-12-10",
      "summary": "Broward Health placed the final beam on an eight-story, 188,000 square foot medical office building across from Broward Health Medical Center, with 129 exam rooms that can expand to 237. A seven-story garage with nearly 700 spaces is part of the project. Completion is expected in 2027, with Concord Healthcare Development and Remedy Medical Properties as partners.",
      "takeaway": "This is a hospital-adjacent medical office building delivered with development partners. It is a useful example for systems deciding whether to build on campus and how to share the cost."
-    },
+    }
+   ]
+  },
+  {
+   "area": "Finance and credit",
+   "items": [
+    {
+     "title": "Fitch Ratings sees neutral outlook on nonprofit hospitals in 2027, but trouble looms",
+     "source": "Chief Healthcare Executive",
+     "url": "https://www.chiefhealthcareexecutive.com/view/fitch-ratings-sees-neutral-outlook-on-nonprofit-hospitals-in-2027-but-trouble-looms",
+     "date": "2026-12-09",
+     "summary": "Fitch keeps a neutral 2027 outlook for nonprofit hospitals but says it will almost certainly turn to deteriorating heading into 2028 without major federal policy changes. Fitch expects 2025 to 2027 to be the peak of post-pandemic performance, with a median operating margin of 1.5% against the roughly 3% systems want to fund facilities.",
+     "takeaway": "Systems have a short window of steady margins before pressure returns. Financing options that keep new outpatient buildings off the balance sheet or protect debt capacity will get a closer look in 2027 planning."
+    }
+   ]
+  },
+  {
+   "area": "Operations and workforce",
+   "items": [
+    {
+     "title": "How this health system slashed anesthesia costs by 71%",
+     "source": "Becker's ASC Review",
+     "url": "https://www.beckersasc.com/anesthesia/how-this-health-system-slashed-anesthesia-costs-by-71/",
+     "date": "2026-12-11",
+     "summary": "Meritus Health cut anesthesia operating costs more than 71% by replacing locum staffing with a managed partnership and hired its full CRNA team in 47 days."
+    }
+   ]
+  }
+ ],
+ "industry": [
+  {
+   "area": "Real estate expansion activity",
+   "items": [
     {
      "title": "The state with the most ASC growth in 2026",
      "source": "Becker's ASC Review",
@@ -177,18 +209,6 @@
      "url": "https://natlawreview.com/article/final-rule-update-new-provider-based-requirements-campus-hospital-outpatient",
      "date": "2026-12-02",
      "summary": "Off-campus departments must attest to provider-based status, each location needs its own NPI, and departments approved before 2026 must attest again by Dec. 31, 2027."
-    }
-   ]
-  },
-  {
-   "area": "Workforce challenges",
-   "items": [
-    {
-     "title": "How this health system slashed anesthesia costs by 71%",
-     "source": "Becker's ASC Review",
-     "url": "https://www.beckersasc.com/anesthesia/how-this-health-system-slashed-anesthesia-costs-by-71/",
-     "date": "2026-12-11",
-     "summary": "Meritus Health cut anesthesia operating costs more than 71% by replacing locum staffing with a managed partnership and hired its full CRNA team in 47 days."
     }
    ]
   }
@@ -228,16 +248,8 @@
      "source": "Becker's ASC Review",
      "url": "https://www.beckersasc.com/asc-transactions-and-valuation-issues/chiron-to-nearly-exit-outpatient-real-estate-with-1-2b-pe-deal/",
      "date": "2026-12-11",
-     "summary": "Chiron Real Estate, formerly Global Medical REIT, agreed to sell 179 outpatient medical properties totaling about 4.4 million square feet to a new TPG Real Estate backed entity for up to $1.2 billion. About 90% of the value is expected to close in the first quarter of 2027. The sale covers about 98% of the net operating income from its legacy outpatient portfolio.",
+     "summary": "Chiron Real Estate, formerly Global Medical REIT, agreed to sell 179 outpatient medical properties totaling about 4.4 million square feet to a new TPG Real Estate backed entity for up to $1.2 billion. The portfolio includes 34 Florida properties, and about 90% of the value is expected to close in the first quarter of 2027. The sale covers about 98% of the net operating income from its legacy outpatient portfolio.",
      "takeaway": "Private capital is still buying outpatient medical buildings at scale. Health systems that lease space will see new landlords, and systems weighing a sale or buyback of their buildings have active buyers to compare against."
-    },
-    {
-     "title": "Chiron to sell 179 medical office properties to TPG for $1.2B",
-     "source": "Commercial Observer",
-     "url": "https://commercialobserver.com/2026/12/chiron-medical-office-tpg/",
-     "date": "2026-12-11",
-     "summary": "The portfolio includes 34 Florida properties totaling 513,000 square feet, with the rest spread across Ohio, Texas, Illinois, Michigan, Pennsylvania, California and Northern Virginia. The sale effectively completes the seller's exit from medical office.",
-     "takeaway": "The buyer now owns buildings in many of the markets where systems are expanding outpatient care, so tenants in those buildings should expect lease talks with a new owner."
     },
     {
      "title": "Q3 2026 U.S. Medical Outpatient Buildings Market Report",
@@ -246,19 +258,6 @@
      "date": "2026-11-05",
      "summary": "Net absorption reached 931,000 square feet, vacancy fell to 9.7%, completions dropped to 264,000 square feet and quarterly sales reached $3.1 billion.",
      "takeaway": "Strong demand and very little new supply keep medical office rents rising. For systems that need space, building new can compare well with competing for scarce existing space."
-    }
-   ]
-  },
-  {
-   "area": "Health system finance and credit",
-   "items": [
-    {
-     "title": "Fitch Ratings sees neutral outlook on nonprofit hospitals in 2027, but trouble looms",
-     "source": "Chief Healthcare Executive",
-     "url": "https://www.chiefhealthcareexecutive.com/view/fitch-ratings-sees-neutral-outlook-on-nonprofit-hospitals-in-2027-but-trouble-looms",
-     "date": "2026-12-09",
-     "summary": "Fitch keeps a neutral 2027 outlook for nonprofit hospitals but says it will almost certainly turn to deteriorating heading into 2028 without major federal policy changes. Fitch expects 2025 to 2027 to be the peak of post-pandemic performance, with a median operating margin of 1.5% against the roughly 3% systems want to fund facilities.",
-     "takeaway": "Systems have a short window of steady margins before pressure returns. Financing options that keep new outpatient buildings off the balance sheet or protect debt capacity will get a closer look in 2027 planning."
     }
    ]
   }
