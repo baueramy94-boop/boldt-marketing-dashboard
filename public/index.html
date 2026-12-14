@@ -1003,7 +1003,7 @@ function rndInsights(d){const I=d.insights;if(!I)return "";const sig=RND_SIG;
     <div class="ins-grid">${I.observations.map(o=>`<div class="rnd-trend ins"><span class="ins-t">${esc(o.type)}</span><b>${esc(o.title)}</b><p>${esc(o.detail)}</p>${o.evidence?`<p class="rnd-meta">From: ${esc(o.evidence)}</p>`:""}</div>`).join("")}</div>
     ${intent.length?`<h4>Companies showing buying intent</h4><div class="tbl-wrap"><table><thead><tr><th class="l">Company</th><th>Engagements</th><th class="l">Signal</th></tr></thead><tbody>${intent.map(c=>`<tr><td class="l">${esc(c.name)} <span class="note" style="margin:0">${esc(c.domain)}</span></td><td>${N(c.engagements)}</td><td class="l">${c.contactPage?'<span class="chip warn">Visited contact page</span> ':""}${c.newThisMonth?'<span class="chip good">New MQL</span>':""}${!c.contactPage&&!c.newThisMonth?'<span class="note" style="margin:0">High engagement</span>':""}</td></tr>`).join("")}</tbody></table></div>`:""}</div>`;}
 /* ---------- R&D: weekly executive briefing, healthcare industry intelligence, marketing best practices (data/rnd/*.json) ---------- */
-let RND_IX=null, RND={}, RND_W="", RND_ERR="", RND_IND="all", RND_MKT="all";
+let RND_IX=null, RND={}, RND_W="", RND_ERR="", RND_IND="all", RND_FIN="all", RND_MKT="all";
 function rndLoad(){
   if(RND_IX&&(!RND_W||RND[RND_W]))return;
   const go=()=>{if(current()==="rnd"||current()==="recs"){const y=scrollY;render();scrollTo(0,y);}};
@@ -1013,14 +1013,15 @@ function rndLoad(){
   }).catch(()=>{RND_ERR="The R&D briefing couldn't be loaded. Refresh to try again.";go();});}
 const rndD=s=>{if(!s)return "";const d=new Date(s+"T12:00:00Z");return d.toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric",timeZone:"UTC"});};
 const rndSrc=i=>`<a href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.source)}</a>${i.date?` · ${rndD(i.date)}`:""}`;
-function rndCopy(b){const d=RND[RND_W];if(!d)return;const L=[`Weekly Executive Briefing, week of ${rndD(d.weekOf)}`,"",d.summary,"","TOP STORIES",...d.topStories.map(s=>`- ${s.title} (${s.source}, ${rndD(s.date)}): ${s.summary} Why it matters: ${s.whyItMatters} ${s.url}`),"","EMERGING HEALTHCARE TRENDS",...d.trends.map(t=>`- ${t.title}: ${t.detail}`),"",
+function rndCopy(b){const d=RND[RND_W];if(!d)return;const L=[`Weekly Executive Briefing, week of ${rndD(d.weekOf)}`,"",d.summary,"",...(d.topStories&&d.topStories.length?["TOP STORIES",...d.topStories.map(s=>`- ${s.title} (${s.source}, ${rndD(s.date)}): ${s.summary} Why it matters: ${s.whyItMatters} ${s.url}`),""]:[]),"EMERGING HEALTHCARE TRENDS",...d.trends.map(t=>`- ${t.title}: ${t.detail}`),"",
+  ...[["HEALTHCARE INDUSTRY INTELLIGENCE",d.industry],["FINANCE AND REAL ESTATE CAPITAL MARKETS",d.finance]].flatMap(([h,G])=>G&&G.length?[h,...G.flatMap(g=>[g.area.toUpperCase(),...g.items.map(i=>`- ${i.title} (${i.source}, ${rndD(i.date)}): ${i.summary}${i.takeaway?` For Boldt: ${i.takeaway}`:""} ${i.url}`)]),""]:[]),
   "MARKETING OPPORTUNITIES",...d.opportunities.marketing.map(x=>`- ${x}`),"","THOUGHT LEADERSHIP OPPORTUNITIES",...d.opportunities.thoughtLeadership.map(x=>`- ${x}`),"","CONTENT OPPORTUNITIES",...d.opportunities.content.map(x=>`- ${x}`),"",
   "RECOMMENDED CAMPAIGN THEMES",...d.recommend.campaignThemes.map(x=>`- ${x}`),"","RECOMMENDED WEBINAR TOPICS",...d.recommend.webinarTopics.map(x=>`- ${x}`),"","RECOMMENDED ARTICLE TOPICS",...d.recommend.articleTopics.map(x=>`- ${x}`)];
   const t=L.join("\n"),ok=()=>{b.textContent="Copied";setTimeout(()=>{b.textContent="Copy briefing";},2000);};
   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,()=>prompt("Copy the briefing:",t));else prompt("Copy the briefing:",t);}
-document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-rnd-copy],[data-rnd-ind],[data-rnd-mkt]");if(!t)return;
+document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-rnd-copy],[data-rnd-ind],[data-rnd-fin],[data-rnd-mkt]");if(!t)return;
   if(t.dataset.rndCopy!=null)return rndCopy(t);
-  if(t.dataset.rndInd){RND_IND=t.dataset.rndInd;}if(t.dataset.rndMkt){RND_MKT=t.dataset.rndMkt;}const y=scrollY;render();scrollTo(0,y);});
+  if(t.dataset.rndInd){RND_IND=t.dataset.rndInd;}if(t.dataset.rndFin){RND_FIN=t.dataset.rndFin;}if(t.dataset.rndMkt){RND_MKT=t.dataset.rndMkt;}const y=scrollY;render();scrollTo(0,y);});
 document.addEventListener("change",e=>{if(e.target.id==="rnd-week"){RND_W=e.target.value;rndLoad();const y=scrollY;render();scrollTo(0,y);}});
 /* ---------- Campaign Builder (Nov 18, 2026): healthcare campaigns, built in order: LinkedIn ads, landing page, PDF ---------- */
 const CB_CAMPS=[{key:"wl-senior-living",name:"White Label Senior Living",line:"Healthcare",dir:"campaigns/white-label",ads:24,status:"Ready for review",
@@ -1126,7 +1127,7 @@ R.rnd=()=>{
   const list=a=>`<ul class="rnd-ul">${a.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;
   h+=`<div class="panel rnd-brief" id="briefing"><div class="lt-h"><h3>Weekly Executive Briefing</h3><div class="rnd-act">${weeks.length>1?`<label class="adper">Week of <select id="rnd-week">${weeks.map(w=>`<option value="${esc(w.weekOf)}" ${w.weekOf===RND_W?"selected":""}>${rndD(w.weekOf)}</option>`).join("")}</select></label>`:`<span class="note" style="margin:0">Week of ${rndD(d.weekOf)}</span>`}<button type="button" class="btn-sm" data-rnd-copy>Copy briefing</button></div></div>
     <p class="rnd-sum">${esc(d.summary)}</p>
-    <h4>Top industry stories</h4><div class="rnd-stories">${d.topStories.map(s=>`<article class="rnd-story"><h5><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a></h5><p class="rnd-meta">${rndSrc(s)}</p><p>${esc(s.summary)}</p><p class="rnd-why"><b>Why it matters:</b> ${esc(s.whyItMatters)}</p></article>`).join("")}</div>
+    ${d.topStories&&d.topStories.length?`<h4>Top industry stories</h4><div class="rnd-stories">${d.topStories.map(s=>`<article class="rnd-story"><h5><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a></h5><p class="rnd-meta">${rndSrc(s)}</p><p>${esc(s.summary)}</p><p class="rnd-why"><b>Why it matters:</b> ${esc(s.whyItMatters)}</p></article>`).join("")}</div>`:""}
     <h4>Emerging healthcare trends</h4><div class="rnd-trends">${d.trends.map(t=>`<div class="rnd-trend"><b>${esc(t.title)}</b><p>${esc(t.detail)}</p><p class="rnd-meta">${t.sources.map(s=>`<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a>`).join(" · ")}</p></div>`).join("")}</div>
     <p class="sec-note">This week's opportunities, campaign, webinar and article topics, recommended actions and content ideas are on the <a href="#recs">Recommendations</a> tab.</p></div>`;
   h+=rndInsights(d);
@@ -1134,6 +1135,7 @@ R.rnd=()=>{
     return `<div class="panel" id="${id}"><h3>${title}</h3><p class="sub">${sub}</p><div class="rnd-chips"><button type="button" class="chip-btn ${sel==="all"?"on":""}" data-${attr}="all">All</button>${areas.map(a=>`<button type="button" class="chip-btn ${sel===a?"on":""}" data-${attr}="${esc(a)}">${esc(a)}</button>`).join("")}</div>
       ${G.map(g=>`<h4>${esc(g.area)}</h4>${g.items.map(i=>`<div class="rnd-item"><h5><a href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.title)}</a></h5><p class="rnd-meta">${rndSrc(i)}</p><p>${esc(i.summary)}</p>${i.takeaway?`<p class="rnd-why"><b>For Boldt:</b> ${esc(i.takeaway)}</p>`:""}</div>`).join("")}`).join("")}</div>`;};
   h+=sect("industry","Healthcare industry intelligence","Health system growth, real estate, consolidation, capital, facilities, regulation and workforce, from Becker's, Modern Healthcare and other trade sources.",d.industry,RND_IND,"rnd-ind");
+  if(d.finance&&d.finance.length)h+=sect("finance","Finance and real estate capital markets","Interest rates, lending, capital markets and health system finance news that affects commercial and healthcare real estate, with what each means for Boldt.",d.finance,RND_FIN,"rnd-fin");
   h+=sect("marketing","Marketing best practices","B2B marketing research and benchmarks from sources such as Gartner, Forrester, LinkedIn, HubSpot and the Content Marketing Institute, with what each means for Boldt.",d.marketing,RND_MKT,"rnd-mkt");
   h+=`<p class="sec-note">Compiled ${rndD(d.generated)} from the linked sources. Summaries are written for Boldt's healthcare real estate audience; open each link for the full story.</p>`;
   return h;

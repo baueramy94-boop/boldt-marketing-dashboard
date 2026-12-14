@@ -27,7 +27,7 @@ export default async (req: Request, context: Context) => {
     const week: any = await own(`/data/rnd/${ix.weeks[0].file}`);
     const signals: any = await own("/data/rnd/signals.json").catch(() => ({}));
     const recent: any = (await store.get("index", { type: "json" }).catch(() => null)) || { items: [] };
-    const ctx = { briefing: { weekOf: week.weekOf, summary: week.summary, topStories: week.topStories, trends: week.trends, industry: week.industry, marketing: week.marketing, recommend: week.recommend, contentIdeas: week.contentIdeas },
+    const ctx = { briefing: { weekOf: week.weekOf, summary: week.summary, topStories: week.topStories, trends: week.trends, industry: week.industry, finance: week.finance, marketing: week.marketing, recommend: week.recommend, contentIdeas: week.contentIdeas },
       boldtProjects: BOLDT_PROJECTS, dashboardSignals: signals, recentlyGeneratedTitles: recent.items.slice(0, 10).map((x: any) => x.title) };
     const ask = b.topic
       ? `Write the article on this topic: "${String(b.topic).slice(0, 300)}".${b.why ? ` Why it was suggested: ${String(b.why).slice(0, 400)}` : ""}`
