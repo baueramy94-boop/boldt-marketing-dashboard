@@ -1267,6 +1267,8 @@ function defMqlList(X,C){
   // comes from the company's Factors timeline, and some counted visits never show up there. Same wording in the HubSpot task note.
   const NOPAGE_TXT="pages viewed not known due to company privacy settings";   // Amy's wording, Dec 14, 2026
   const NOPAGE=`<br><span class="note dm-np" style="margin:0">Pages viewed not known due to company privacy settings</span>`;
+  // LinkedIn reports company clicks by campaign, not by ad, and sometimes not even the campaign (same style, Dec 14, 2026)
+  const NOAD_TXT="ad clicked not known due to LinkedIn privacy settings", NOCAMP_TXT="campaign and ad not known due to LinkedIn privacy settings";
   const chips=c=>{const o=[];
     const li=c.li.reduce((s,x)=>s+x.clicks,0)||c.liClicksMonth; if(li) o.push(`<span class="chip good">LinkedIn: ${pl(li,"click")}</span>`);
     const g=c.search.filter(x=>x.channel==="Google Ads"), b=c.search.filter(x=>x.channel==="Bing Ads");
@@ -1276,10 +1278,10 @@ function defMqlList(X,C){
     if(em) o.push(`<span class="chip good">Marketing email click</span>`); if(e1) o.push(`<span class="chip good">1:1 email click</span>`);
     return o.join("");};
   const thumbs=ads=>ads&&ads.length?`<span class="dm-ads">${ads.map(a=>`<img src="${LIVE_IMG?`/api/img?id=${a.id}`:esc(a.thumb)}" data-fb="${LIVE_IMG?esc(a.thumb):""}" data-ph="Ad" alt="${esc(a.title)}" title="${esc(a.title)}" data-zoom="1" loading="lazy" referrerpolicy="no-referrer" onerror="imgFail(this)">`).join("")}</span>`:"";
-  const adLine=x=>!x.ads||!x.ads.length?"":x.exactAd?`<br><span class="note" style="margin:0">Ad clicked: ${esc(x.ads[0].title)}</span>${thumbs(x.ads)}`:`<br><span class="note" style="margin:0">${x.ads.length>1?`One of the ${x.ads.length} ads running in this campaign${new Set(x.ads.map(a=>a.title)).size===1?`, all titled “${esc(x.ads[0].title)}”`:""}`:`Ad: ${esc(x.ads[0].title)}`}. Click an ad to enlarge it.</span>${thumbs(x.ads)}`;
+  const adLine=x=>!x.ads||!x.ads.length?"":x.exactAd?`<br><span class="note" style="margin:0">Ad clicked: ${esc(x.ads[0].title)}</span>${thumbs(x.ads)}`:`<br><span class="note" style="margin:0">Ad clicked not known due to LinkedIn privacy settings. ${x.ads.length>1?`The ${x.ads.length} ads running in this campaign${new Set(x.ads.map(a=>a.title)).size===1?`, all titled “${esc(x.ads[0].title)}”`:""}`:`The ad running in this campaign: ${esc(x.ads[0].title)}`}. Click an ad to enlarge it.</span>${thumbs(x.ads)}`;
   const events=c=>{const r=[], seen=new Set();
     c.li.forEach(x=>r.push({d:x.date,k:"LinkedIn ad click",h:`<b>LinkedIn ad click</b> ${pl(x.clicks,"click")} on <i>${esc(x.campaign)}</i>${x.group?` <span class="note" style="margin:0">(${esc(x.group)})</span>`:""}${seen.has(x.campaign)?"":(seen.add(x.campaign),adLine(x))}${x.landing?`<br><span class="note" style="margin:0">Landed on ${PG(x.landing)}</span>`:""}`}));
-    if(!c.li.length&&c.liClicksMonth) r.push({d:DML.m+"-00",k:"LinkedIn ad click",h:`<b>LinkedIn ad click</b> ${pl(c.liClicksMonth,"click")} in ${DML.name}. LinkedIn did not report which campaign.`});
+    if(!c.li.length&&c.liClicksMonth) r.push({d:DML.m+"-00",k:"LinkedIn ad click",h:`<b>LinkedIn ad click</b> ${pl(c.liClicksMonth,"click")} in ${DML.name}<br><span class="note" style="margin:0">Campaign and ad not known due to LinkedIn privacy settings</span>`});
     c.search.forEach(x=>r.push({d:x.date,k:x.channel==="Bing Ads"?"Bing ad click":"Google ad click",h:`<b>${esc(x.channel)} click</b> ${esc(x.campaign)}${x.adGroup?`, ad group ${esc(x.adGroup)}`:""}${x.keyword?`, searched “${esc(x.keyword)}”`:""}${x.headlines&&x.headlines.length?`<br><span class="note" style="margin:0">Ad headlines include ${x.headlines.map(esc).join(" · ")}</span>`:""}${x.landing?`<br><span class="note" style="margin:0">Landed on ${PG(x.landing)}</span>`:""}`}));
     c.web.forEach(w=>{const end=new Date(w.start+"T12:00:00");end.setDate(end.getDate()+6);const e=end.toISOString().slice(0,10);
       const vv=(c.visits||[]).filter(v=>v.date>=w.start&&v.date<=e), pages=[...new Set(vv.flatMap(v=>v.pages))].slice(0,5), src=[...new Set(vv.map(v=>v.source).filter(Boolean))];
@@ -1288,8 +1290,8 @@ function defMqlList(X,C){
     c.email.forEach(e=>r.push({d:e.date,k:"Email click",h:`<b>Email click</b> ${e.type==="1:1 email"?`Clicked a 1:1 email from Boldt${e.name?`: <i>${esc(e.name)}</i>${e.sent?` <span class="note" style="margin:0">(sent ${fdShort(e.sent)})</span>`:""}`:""}`:`Clicked a marketing email${e.name?`: <i>${esc(e.name)}</i>`:""}`}${e.link?`<br><span class="note" style="margin:0">Link: ${PG(e.link)}</span>`:""}`}));
     return r.sort((a,b)=>a.d<b.d?-1:1);};
   const plain=c=>{const L=[];const seenC=new Set();
-    c.li.forEach(x=>L.push([x.date,`LinkedIn ad click: ${pl(x.clicks,"click")} on ${x.campaign}${x.ads&&x.ads.length&&x.exactAd?` (ad: ${x.ads[0].title})`:""}`]));
-    if(!c.li.length&&c.liClicksMonth) L.push(["",`LinkedIn ad click: ${pl(c.liClicksMonth,"click")} in ${DML.name}`]);
+    c.li.forEach(x=>L.push([x.date,`LinkedIn ad click: ${pl(x.clicks,"click")} on ${x.campaign}${x.ads&&x.ads.length&&x.exactAd?` (ad: ${x.ads[0].title})`:`, ${NOAD_TXT}`}`]));
+    if(!c.li.length&&c.liClicksMonth) L.push(["",`LinkedIn ad click: ${pl(c.liClicksMonth,"click")} in ${DML.name}, ${NOCAMP_TXT}`]);
     c.search.forEach(x=>L.push([x.date,`${x.channel} click: ${x.campaign}${x.keyword?`, searched "${x.keyword}"`:""}`]));
     const short=p=>String(p).replace(/^https?:\/\//,"").replace("www.boldthealthcarerealestate.com","")||"/";
     c.web.forEach(w=>{const end=new Date(w.start+"T12:00:00");end.setDate(end.getDate()+6);const e=end.toISOString().slice(0,10);
@@ -1299,7 +1301,7 @@ function defMqlList(X,C){
     c.email.forEach(e=>L.push([e.date,e.type==="1:1 email"?`Email click: 1:1 email from Boldt${e.name?`, ${e.name}`:""}`:`Email click: marketing email${e.name?`, ${e.name}`:""}`]));
     L.sort((a,b)=>a[0]<b[0]?-1:1);
     // Each "- date: Channel: detail" line becomes a bullet in HubSpot with the channel in bold (hs-task.mts).
-    return `What they engaged with in ${DML.name}:\n${L.map(([d,t])=>`- ${d?fdShort(d):DML.name}: ${t}`).join("\n")}`;};
+    return `What they engaged with in ${DML.name}:\n${L.map(([d,t])=>`- ${d&&!d.endsWith("-00")?fdShort(d):DML.name}: ${t}`).join("\n")}`;};
   C.forEach(c=>{if(c.hubspotId)DM_NOTES[c.hubspotId]=plain(c);});
   const byD={}; C.forEach(c=>byD[c.domain]=c);
   const wk=d=>{const n=+d.slice(8,10);return n<=7?0:n<=14?1:n<=21?2:n<=28?3:4;}, WL=[`${MS3[DML.mo-1]} 1 to 7`,"8 to 14","15 to 21","22 to 28","29 to 31"];
