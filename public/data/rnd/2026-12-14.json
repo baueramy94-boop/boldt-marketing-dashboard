@@ -1,0 +1,479 @@
+{
+ "weekOf": "2026-12-14",
+ "generated": "2026-12-14",
+ "summary": "A Chartis survey finds roughly two-thirds of health system executives are considering ambulatory acquisitions in the next three years, even as about 42% plan to close facilities or exit markets. Large outpatient buildings keep opening, led by NYU Langone's 162,000 square foot center with eight operating rooms, while a TPG Real Estate backed buyer agreed to acquire 179 outpatient properties for up to $1.2 billion. On the marketing side, Google now breaks out results for each AI Max feature in Search Insights, and new CMI research finds 72% of technology marketers worry AI is making audiences more skeptical.",
+ "topStories": [
+  {
+   "title": "Health systems look to ambulatory care, AI to fuel growth",
+   "source": "Healthcare Dive",
+   "url": "https://www.healthcaredive.com/news/health-systems-look-to-ambulatory-care-ai-to-fuel-growth/876970/",
+   "date": "2026-12-10",
+   "summary": "A new Chartis survey finds roughly two-thirds of health system executives are considering acquiring another provider in the next three years, mostly in the ambulatory space. About 42% plan to close facilities or programs, or exit markets, over the same period. Chartis says systems will need parallel strategies rather than growth or cost cutting alone.",
+   "whyItMatters": "Systems plan to buy and close at the same time, so outpatient portfolios will be reshaped, not just added to. That creates demand for site reviews, new ambulatory buildings and decisions on which sites to keep."
+  },
+  {
+   "title": "NYU Langone continues outpatient expansion with 162K-square-foot facility",
+   "source": "Becker's ASC Review",
+   "url": "https://www.beckersasc.com/new-asc-development/nyu-langone-continues-outpatient-expansion-with-162k-square-foot-facility/",
+   "date": "2026-12-11",
+   "summary": "NYU Langone opened a 162,000 square foot ambulatory care center in Manhasset, N.Y., with eight operating rooms, 42 pre- and postoperative bays and more than 70 exam rooms. It offers cardiology, gastroenterology, orthopedics, pulmonary medicine and radiology. The system runs more than 170 outpatient locations across Long Island.",
+   "whyItMatters": "Large ambulatory buildings now combine surgery, imaging and specialty clinics under one roof. Planning that mix, and how to fund it, is the kind of project Boldt develops."
+  },
+  {
+   "title": "Chiron to nearly exit outpatient real estate with $1.2B PE deal",
+   "source": "Becker's ASC Review",
+   "url": "https://www.beckersasc.com/asc-transactions-and-valuation-issues/chiron-to-nearly-exit-outpatient-real-estate-with-1-2b-pe-deal/",
+   "date": "2026-12-11",
+   "summary": "Chiron Real Estate, formerly Global Medical REIT, agreed to sell 179 outpatient medical properties totaling about 4.4 million square feet to a new TPG Real Estate backed entity for up to $1.2 billion. About 90% of the value is expected to close in the first quarter of 2027. The sale covers about 98% of the net operating income from its legacy outpatient portfolio.",
+   "whyItMatters": "Private capital is still buying outpatient medical buildings at scale. Health systems that lease space will see new landlords, and systems weighing a sale or buyback of their buildings have active buyers to compare against."
+  },
+  {
+   "title": "The year health systems went all in on ASCs",
+   "source": "Becker's ASC Review",
+   "url": "https://www.beckersasc.com/asc-transactions-and-valuation-issues/the-year-health-systems-went-all-in-on-ascs/",
+   "date": "2026-12-10",
+   "summary": "Ascension closed its $3.9 billion Amsurg deal and now has more than 312 ASCs, and a Bon Secours Mercy Health affiliate is buying Surgery Partners in a deal valued near $6 billion. Sutter Health plans to nearly double its 36 ASCs by 2030, and CommonSpirit launched an ASC division. CMS removed 285 procedures from the inpatient-only list for 2026, and 271 of them are also allowed in ASCs.",
+   "whyItMatters": "Systems are building surgery centers on their own, through joint ventures and by acquisition. Each path needs a real estate and financing plan, which is where Boldt can help a system compare options."
+  },
+  {
+   "title": "Broward Health tops out new medical office building in Fort Lauderdale",
+   "source": "South Florida Hospital News",
+   "url": "https://southfloridahospitalnews.com/2026/12/10/broward-health-medical-center-raises-the-final-beam-on-its-new-medical-office-building-with-topping-out-ceremony-in-fort-lauderdale/",
+   "date": "2026-12-10",
+   "summary": "Broward Health placed the final beam on an eight-story, 188,000 square foot medical office building across from Broward Health Medical Center, with 129 exam rooms that can expand to 237. A seven-story garage with nearly 700 spaces is part of the project. Completion is expected in 2027, with Concord Healthcare Development and Remedy Medical Properties as partners.",
+   "whyItMatters": "This is a hospital-adjacent medical office building delivered with development partners. It is a useful example for systems deciding whether to build on campus and how to share the cost."
+  },
+  {
+   "title": "Senate passes stopgap funding bill to avert government shutdown",
+   "source": "Fierce Healthcare",
+   "url": "https://www.fiercehealthcare.com/regulatory/how-proposed-senate-house-propose-stopgap-bills-differ-healthcare-funding",
+   "date": "2026-12-12",
+   "summary": "The Senate passed a stripped-down stopgap 82-14 on Dec. 12 after the House passed it, and it dropped most healthcare priorities. It extends the Medicare-dependent hospital program and the low-volume hospital adjustment through March 31, 2027, and raises physician fee schedule payments about 2.4% for the first quarter. Prior authorization reform, price transparency and physician pay are expected in a separate bill.",
+   "whyItMatters": "Hospital and physician payment stays on short extensions into 2027. Systems planning outpatient projects will be watching cash flow closely, which makes financing choices part of every early conversation."
+  }
+ ],
+ "trends": [
+  {
+   "title": "Ambulatory is where systems plan to buy and build",
+   "detail": "Roughly two-thirds of health system executives are considering acquisitions in the next three years, mostly ambulatory, while about 42% plan to close facilities or exit markets. Sutter plans to nearly double its 36 ASCs by 2030, and Trinity Health expects community-based services to grow from 62% of revenue to at least 75%.",
+   "sources": [
+    {
+     "name": "Healthcare Dive",
+     "url": "https://www.healthcaredive.com/news/health-systems-look-to-ambulatory-care-ai-to-fuel-growth/876970/"
+    },
+    {
+     "name": "Becker's ASC Review",
+     "url": "https://www.beckersasc.com/asc-transactions-and-valuation-issues/the-year-health-systems-went-all-in-on-ascs/"
+    }
+   ]
+  },
+  {
+   "title": "Bigger outpatient buildings with surgery inside",
+   "detail": "NYU Langone opened a 162,000 square foot center with eight operating rooms, Broward Health topped out a 188,000 square foot medical office building, and Loyola Medicine plans a $120 million, nearly 100,000 square foot ambulatory center with an ASC, infusion and imaging. Florida led all states with 10 new ASC or surgery center projects this year.",
+   "sources": [
+    {
+     "name": "Becker's ASC Review",
+     "url": "https://www.beckersasc.com/new-asc-development/nyu-langone-continues-outpatient-expansion-with-162k-square-foot-facility/"
+    },
+    {
+     "name": "South Florida Hospital News",
+     "url": "https://southfloridahospitalnews.com/2026/12/10/broward-health-medical-center-raises-the-final-beam-on-its-new-medical-office-building-with-topping-out-ceremony-in-fort-lauderdale/"
+    },
+    {
+     "name": "Becker's ASC Review",
+     "url": "https://www.beckersasc.com/new-asc-development/the-state-with-the-most-asc-growth-in-2026/"
+    }
+   ]
+  },
+  {
+   "title": "Investors keep buying outpatient real estate",
+   "detail": "Chiron agreed to sell 179 outpatient properties to a TPG Real Estate backed entity for up to $1.2 billion. CBRE reports $3.1 billion in medical outpatient building sales in the third quarter and $14.8 billion over four quarters, up 58%, with vacancy at 9.7% and new completions of only 264,000 square feet.",
+   "sources": [
+    {
+     "name": "Becker's ASC Review",
+     "url": "https://www.beckersasc.com/asc-transactions-and-valuation-issues/chiron-to-nearly-exit-outpatient-real-estate-with-1-2b-pe-deal/"
+    },
+    {
+     "name": "CBRE",
+     "url": "https://www.cbre.com/insights/figures/q3-2026-us-medical-outpatient-buildings-market-report"
+    }
+   ]
+  },
+  {
+   "title": "Payment rules shift which outpatient services pencil out",
+   "detail": "The 2027 outpatient rule raises aggregate Medicare ASC payments about 2%, with total joint payments up 4% to 7% and top pain management codes down 3.5% to 4.1%. Off-campus hospital departments must now attest to provider-based status, and those with determinations before 2026 must attest again by Dec. 31, 2027.",
+   "sources": [
+    {
+     "name": "Becker's ASC Review",
+     "url": "https://www.beckersasc.com/asc-news/the-biggest-2027-threat-to-each-asc-specialty/"
+    },
+    {
+     "name": "National Law Review",
+     "url": "https://natlawreview.com/article/final-rule-update-new-provider-based-requirements-campus-hospital-outpatient"
+    }
+   ]
+  }
+ ],
+ "opportunities": {
+  "marketing": [
+   "Target systems with open acquisition plans with LinkedIn content on reviewing an outpatient portfolio: which sites to keep, combine, sell or build.",
+   "Run the strategic insight (campus, outpatient) message on more ads, since its single ad earned 1.78% click-through, close to cost certainty.",
+   "Promote the outpatient real estate buyback article alongside news of large portfolio sales, with a clear next step to talk through own, lease or sell options."
+  ],
+  "thoughtLeadership": [
+   "A Boldt point of view on the ambulatory hub: how to plan surgery, imaging and clinics in one building and phase the cost.",
+   "What a $1.2 billion portfolio sale means for systems that lease their medical office space, and when owning makes more sense.",
+   "How the provider-based attestation for off-campus departments should shape where systems place new outpatient sites."
+  ],
+  "content": [
+   "A short guide to ASC paths for health systems: build alone, joint venture or acquire, with the real estate questions for each.",
+   "A checklist for a hospital-adjacent medical office building: exam room count, room to expand, parking and partner roles.",
+   "An update to the site selection article covering ambulatory hubs, payment rules and the 250-yard campus definition."
+  ]
+ },
+ "recommend": {
+  "campaignThemes": [
+   "Keep, combine or build: plan your outpatient portfolio",
+   "One building for surgery, imaging and clinics",
+   "Own, lease or sell: know your outpatient real estate options"
+  ],
+  "webinarTopics": [
+   "Planning an ambulatory hub with operating rooms: size, mix and phasing",
+   "Who owns your outpatient buildings now: what portfolio sales mean for health systems",
+   "ASC growth paths for health systems: build, partner or buy"
+  ],
+  "articleTopics": [
+   "Two-thirds of health systems plan ambulatory deals. What to review in your real estate first",
+   "Inside the large ambulatory center: planning surgery, imaging and clinics under one roof",
+   "Outpatient buildings are changing hands. Should your health system own, lease or buy back?",
+   "Provider-based attestation and off-campus sites: what it means for where you build"
+  ]
+ },
+ "industry": [
+  {
+   "area": "Health system growth initiatives",
+   "items": [
+    {
+     "title": "Health systems look to ambulatory care, AI to fuel growth",
+     "source": "Healthcare Dive",
+     "url": "https://www.healthcaredive.com/news/health-systems-look-to-ambulatory-care-ai-to-fuel-growth/876970/",
+     "date": "2026-12-10",
+     "summary": "A Chartis survey finds roughly two-thirds of executives are considering ambulatory acquisitions in the next three years, while about 42% plan closures or market exits."
+    },
+    {
+     "title": "The year health systems went all in on ASCs",
+     "source": "Becker's ASC Review",
+     "url": "https://www.beckersasc.com/asc-transactions-and-valuation-issues/the-year-health-systems-went-all-in-on-ascs/",
+     "date": "2026-12-10",
+     "summary": "Ascension, Bon Secours Mercy Health, CommonSpirit, Sutter, Trinity and others expanded ASC holdings through acquisitions, divisions and joint ventures in 2026."
+    }
+   ]
+  },
+  {
+   "area": "Real estate expansion activity",
+   "items": [
+    {
+     "title": "NYU Langone continues outpatient expansion with 162K-square-foot facility",
+     "source": "Becker's ASC Review",
+     "url": "https://www.beckersasc.com/new-asc-development/nyu-langone-continues-outpatient-expansion-with-162k-square-foot-facility/",
+     "date": "2026-12-11",
+     "summary": "The Manhasset center has eight operating rooms, 42 pre- and postoperative bays and more than 70 exam rooms."
+    },
+    {
+     "title": "Broward Health tops out new medical office building in Fort Lauderdale",
+     "source": "South Florida Hospital News",
+     "url": "https://southfloridahospitalnews.com/2026/12/10/broward-health-medical-center-raises-the-final-beam-on-its-new-medical-office-building-with-topping-out-ceremony-in-fort-lauderdale/",
+     "date": "2026-12-10",
+     "summary": "The eight-story, 188,000 square foot building has 129 exam rooms, expandable to 237, and is expected to finish in 2027."
+    },
+    {
+     "title": "The state with the most ASC growth in 2026",
+     "source": "Becker's ASC Review",
+     "url": "https://www.beckersasc.com/new-asc-development/the-state-with-the-most-asc-growth-in-2026/",
+     "date": "2026-12-11",
+     "summary": "Becker's reported 10 Florida ASC or surgery center projects this year, more than any other state, with leaders crediting the state's certificate of need rollback."
+    }
+   ]
+  },
+  {
+   "area": "Capital investment trends",
+   "items": [
+    {
+     "title": "Chiron to nearly exit outpatient real estate with $1.2B PE deal",
+     "source": "Becker's ASC Review",
+     "url": "https://www.beckersasc.com/asc-transactions-and-valuation-issues/chiron-to-nearly-exit-outpatient-real-estate-with-1-2b-pe-deal/",
+     "date": "2026-12-11",
+     "summary": "A TPG Real Estate backed entity will buy 179 outpatient properties totaling about 4.4 million square feet, with about 90% of the value closing in the first quarter of 2027."
+    },
+    {
+     "title": "Q3 2026 U.S. Medical Outpatient Buildings Market Report",
+     "source": "CBRE",
+     "url": "https://www.cbre.com/insights/figures/q3-2026-us-medical-outpatient-buildings-market-report",
+     "date": "2026-11-05",
+     "summary": "Net absorption reached 931,000 square feet, vacancy fell to 9.7%, completions dropped to 264,000 square feet and quarterly sales reached $3.1 billion."
+    }
+   ]
+  },
+  {
+   "area": "Workforce challenges",
+   "items": [
+    {
+     "title": "How this health system slashed anesthesia costs by 71%",
+     "source": "Becker's ASC Review",
+     "url": "https://www.beckersasc.com/anesthesia/how-this-health-system-slashed-anesthesia-costs-by-71/",
+     "date": "2026-12-11",
+     "summary": "Meritus Health cut anesthesia operating costs more than 71% by replacing locum staffing with a managed partnership and hired its full CRNA team in 47 days."
+    }
+   ]
+  },
+  {
+   "area": "Regulatory changes",
+   "items": [
+    {
+     "title": "Senate passes stopgap funding bill to avert government shutdown",
+     "source": "Fierce Healthcare",
+     "url": "https://www.fiercehealthcare.com/regulatory/how-proposed-senate-house-propose-stopgap-bills-differ-healthcare-funding",
+     "date": "2026-12-12",
+     "summary": "The stopgap dropped most healthcare priorities and extends rural hospital payment programs through March 31, 2027."
+    },
+    {
+     "title": "The biggest 2027 threat to each ASC specialty",
+     "source": "Becker's ASC Review",
+     "url": "https://www.beckersasc.com/asc-news/the-biggest-2027-threat-to-each-asc-specialty/",
+     "date": "2026-12-09",
+     "summary": "The 2027 rule raises aggregate ASC payments about 2%, with gains for total joints and cardiology and cuts for pain management, cataract and GI codes."
+    },
+    {
+     "title": "Final rule update: new provider-based requirements for off-campus hospital outpatient departments",
+     "source": "National Law Review",
+     "url": "https://natlawreview.com/article/final-rule-update-new-provider-based-requirements-campus-hospital-outpatient",
+     "date": "2026-12-02",
+     "summary": "Off-campus departments must attest to provider-based status, each location needs its own NPI, and departments approved before 2026 must attest again by Dec. 31, 2027."
+    }
+   ]
+  }
+ ],
+ "marketing": [
+  {
+   "area": "AI-driven marketing",
+   "items": [
+    {
+     "title": "Google Ads adds AI feature performance breakdowns to Search Insights",
+     "source": "Search Engine Land",
+     "url": "https://searchengineland.com/google-ads-adds-ai-feature-performance-breakdowns-to-search-insights-504222",
+     "date": "2026-12-11",
+     "summary": "Advertisers can now see results for search term matching, text customization and final URL expansion on their own and in pairs, with clicks, cost and conversions for each.",
+     "takeaway": "Check which AI features drive Boldt's search conversions and turn off any that add cost on healthcare development terms without leads."
+    },
+    {
+     "title": "Forrester's 2027 B2B go-to-market predictions",
+     "source": "Forrester",
+     "url": "https://www.forrester.com/press-newsroom/forresters-2027-b2b-go-to-market-predictions-ai-agents-will-influence-75-of-b2b-purchase-decisions/",
+     "date": "2026-10-21",
+     "summary": "Forrester predicts two-thirds of providers will lose deals because buyers can't verify claims, and buyers will double their human interactions to check AI recommendations.",
+     "takeaway": "Back Boldt's claims with project facts and named case studies, and make it easy to reach a person after reading."
+    }
+   ]
+  },
+  {
+   "area": "Emerging content trends",
+   "items": [
+    {
+     "title": "Louder isn't better: 2027 technology content and marketing research",
+     "source": "Content Marketing Institute",
+     "url": "https://contentmarketinginstitute.com/technology-research/content-marketing-technology-research",
+     "date": "2026-12-09",
+     "summary": "Among technology marketers, 84% say AI adds speed but only 11% say it adds quality, 72% worry AI is making audiences more skeptical, and customer stories are the top trust builder at 65%.",
+     "takeaway": "Put project stories and expert voices ahead of volume, starting with a case study format for outpatient work."
+    },
+    {
+     "title": "Find what's lost in the leadership perception gap",
+     "source": "Content Marketing Institute",
+     "url": "https://contentmarketinginstitute.com/strategy-planning/leadership-perception-gap",
+     "date": "2026-12-10",
+     "summary": "Marketing leaders report efficiency gains more often than their teams, who report more burnout, and the piece cites a health system magazine tied to nearly 40,000 new patients.",
+     "takeaway": "Set content goals on quality and pipeline, not output counts."
+    }
+   ]
+  },
+  {
+   "area": "LinkedIn advertising trends",
+   "items": [
+    {
+     "title": "LinkedIn brings its B2B ad targeting to U.K. connected TVs",
+     "source": "Digiday",
+     "url": "https://digiday.com/marketing/linkedin-brings-its-b2b-ad-targeting-to-u-k-connected-tvs/",
+     "date": "2026-11-12",
+     "summary": "LinkedIn CTV ads target by job role, industry and level and have been widely available in the U.S. since 2025. LinkedIn says exposed audiences cost 30% less to convert into leads, though one agency found its pricing higher than other CTV options.",
+     "takeaway": "Keep CTV on the list for a later awareness test, but weigh its higher minimum spend against current in-feed results."
+    }
+   ]
+  }
+ ],
+ "insights": {
+  "asOf": "2026-12-14",
+  "basis": "Latest dashboard data (November report, October engagement totals, December through Dec. 13) and this week's industry research.",
+  "observations": [
+   {
+    "type": "Engagement behavior",
+    "title": "83 companies engaged in the first half of December",
+    "detail": "Through Dec. 13, 83 healthcare companies engaged, 21 of them for the first time. October reached 206 engaged companies, up from 158 in September and well above the 2026 average of 128 a month.",
+    "evidence": "Engaged companies, month over month, and December so far"
+   },
+   {
+    "type": "High-performing message",
+    "title": "Campus and outpatient strategy ads match cost certainty",
+    "detail": "The strategic insight (campus, outpatient) theme earned a 1.78% click-through rate on one ad and 8,371 impressions, close to cost certainty at 1.84% across 10 ads. This week's news centers on ambulatory hubs, so this message has room to scale.",
+    "evidence": "LinkedIn creative analysis; this week's briefing"
+   },
+   {
+    "type": "High-performing message",
+    "title": "Value+ ads hold up next to the outlook ads",
+    "detail": "The top Value+ ad on vacancy cost earned 1.93% from 2,854 impressions, and three other Value+ ads earned 1.54% to 1.64%. The best outlook static ads reached about 2%.",
+    "evidence": "Top LinkedIn ads last month"
+   },
+   {
+    "type": "Declining area",
+    "title": "Financing and direct-ask ads still trail",
+    "detail": "Financing and ownership model ads earn 0.78% across 8 ads and direct-ask ads earn 0.54% across 6 ads, well below the 1.61% to 1.84% of the leading themes.",
+    "evidence": "LinkedIn creative analysis"
+   },
+   {
+    "type": "Underused content",
+    "title": "The buyback article fits this week's portfolio sale",
+    "detail": "\"Health systems are buying back outpatient real estate\" has 137 views, 24 from LinkedIn ads, 16 from organic search and 5 from AI assistants. A $1.2 billion outpatient portfolio sale makes ownership a timely topic to promote it with.",
+    "evidence": "Top blog posts by source; this week's briefing"
+   },
+   {
+    "type": "Topic gaining momentum",
+    "title": "Ambulatory hubs with operating rooms",
+    "detail": "NYU Langone opened a 162,000 square foot center with eight operating rooms, Broward Health topped out a 188,000 square foot medical office building, and two-thirds of system executives are weighing ambulatory acquisitions.",
+    "evidence": "This week's briefing"
+   },
+   {
+    "type": "Emerging audience interest",
+    "title": "Financing searches keep drawing clicks",
+    "detail": "\"Commercial real estate loans\" drew 518 impressions and 38 clicks, and \"structuring commercial real estate loans\" earned 9 clicks from 12 impressions between Oct. 1 and Nov. 30. Readers want financing answers even though financing ads underperform.",
+    "evidence": "Paid search terms"
+   },
+   {
+    "type": "ABM opportunity",
+    "title": "New December companies came through search and LinkedIn ads",
+    "detail": "Newton-Wellesley Hospital arrived through a Bing ad click, Central Maine Healthcare through a Google ad click and Redington-Fairview General Hospital through a LinkedIn ad click. Altru Health System, Randolph Health and UAMS Health visited the website.",
+    "evidence": "New MQLs so far this month"
+   }
+  ],
+  "actions": {
+   "d30": [
+    "Add two more ads in the strategic insight (campus, outpatient) theme and test them against cost certainty.",
+    "Promote the outpatient real estate buyback article on LinkedIn with a portfolio sale angle.",
+    "Review Google Ads AI feature results in Search Insights and pause features that add cost without leads.",
+    "Send the new December companies a short ambulatory hub planning piece."
+   ],
+   "d60": [
+    "Publish a blog on what systems should review in their real estate before ambulatory deals.",
+    "Host a webinar on planning an ambulatory hub with operating rooms.",
+    "Rewrite two financing ads to answer a specific loan or ownership question that search readers ask."
+   ],
+   "d90": [
+    "Release a guide comparing build, partner and acquire paths for ASCs with the real estate questions for each.",
+    "Build a case study format for large outpatient buildings that combine surgery, imaging and clinics.",
+    "Review results against the 206 engaged companies in October and the 128 a month average."
+   ]
+  }
+ },
+ "contentIdeas": [
+  {
+   "type": "Blog",
+   "title": "Two-thirds of health systems plan ambulatory deals. What to review in your real estate first",
+   "why": "A Chartis survey this week finds most executives are weighing ambulatory acquisitions while 42% plan closures or exits.",
+   "signals": [
+    "Trending healthcare topic",
+    "Business priority",
+    "AEO opportunity"
+   ]
+  },
+  {
+   "type": "Blog",
+   "title": "Planning an ambulatory hub: surgery, imaging and clinics under one roof",
+   "why": "NYU Langone opened a 162,000 square foot center with eight operating rooms, and the campus and outpatient ad theme earns 1.78%.",
+   "signals": [
+    "Trending healthcare topic",
+    "High-performing message"
+   ]
+  },
+  {
+   "type": "Blog",
+   "title": "Outpatient buildings are changing hands. Should your health system own, lease or buy back?",
+   "why": "A $1.2 billion portfolio sale this week, and the buyback article already draws views from ads, search and AI assistants.",
+   "signals": [
+    "Trending healthcare topic",
+    "High-performing content",
+    "AEO opportunity"
+   ]
+  },
+  {
+   "type": "Blog",
+   "title": "Provider-based attestation for off-campus sites: what it means for where you build",
+   "why": "Off-campus departments must attest again by Dec. 31, 2027, and few developers explain the site planning side.",
+   "signals": [
+    "Trending healthcare topic",
+    "Competitive gap"
+   ]
+  },
+  {
+   "type": "White paper",
+   "title": "Build, partner or buy: ASC growth paths for health systems",
+   "why": "Systems grew ASCs through acquisitions, divisions and joint ventures this year, and each path carries different real estate needs.",
+   "signals": [
+    "Business priority",
+    "Trending healthcare topic"
+   ]
+  },
+  {
+   "type": "Webinar",
+   "title": "Planning an ambulatory hub with operating rooms: size, mix and phasing",
+   "why": "Large outpatient centers with surgery are opening and topping out across the country.",
+   "signals": [
+    "Trending healthcare topic",
+    "Engaged audience"
+   ]
+  },
+  {
+   "type": "LinkedIn",
+   "title": "Carousel: keep, combine or build, a quick outpatient portfolio review",
+   "why": "Systems plan to acquire and close at the same time, and strategy ads on campus and outpatient topics perform well.",
+   "signals": [
+    "High-performing message",
+    "Trending healthcare topic"
+   ]
+  },
+  {
+   "type": "Case study",
+   "title": "PIH Health Whittier medical office building: planning a multi-specialty building on a hospital campus",
+   "why": "Hospital-adjacent medical office buildings like Broward Health's are in the news, and PIH Health visited the website this month.",
+   "signals": [
+    "CRM engagement",
+    "Business priority"
+   ]
+  },
+  {
+   "type": "Email nurture",
+   "title": "Three emails on financing outpatient projects: loans, ownership and buybacks",
+   "why": "Financing search terms draw clicks while financing ads trail, so a nurture series can answer the questions directly.",
+   "signals": [
+    "Search demand",
+    "Engaged audience"
+   ]
+  },
+  {
+   "type": "Campaign",
+   "title": "One building for surgery, imaging and clinics",
+   "why": "Ties this week's ambulatory hub news to Boldt's development and financing options for health systems.",
+   "signals": [
+    "Trending healthcare topic",
+    "High-performing message"
+   ]
+  }
+ ]
+}

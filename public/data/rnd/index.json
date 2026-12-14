@@ -1,6 +1,11 @@
 {
  "weeks": [
   {
+   "weekOf": "2026-12-14",
+   "file": "2026-12-14.json",
+   "headline": "Health systems look to ambulatory care, AI to fuel growth"
+  },
+  {
    "weekOf": "2026-12-07",
    "file": "2026-12-07.json",
    "headline": "Sutter Health eyes deal to add two-hospital Southern California system"

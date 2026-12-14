@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-07",
+ "generated": "2026-12-14",
  "reportMonth": "2026-11",
  "engagement": {
   "month": "2026-10",
@@ -29,9 +29,9 @@
   },
   "monthToDate": {
    "month": "2026-12",
-   "through": "2026-12-06",
-   "engaged": 42,
-   "new": 12
+   "through": "2026-12-13",
+   "engaged": 83,
+   "new": 21
   }
  },
  "topContent": [
@@ -245,7 +245,7 @@
    "ctr": 1.93
   },
   {
-   "title": "Vacancy Is Costing You Millions, And 20–40% of Your Building's Potential Value.",
+   "title": "Vacancy Is Costing You Millions — And 20–40% of Your Building's Potential Value.",
    "campaign": "Awareness | Healthcare | Value+",
    "impr": 2854,
    "clicks": 55,
@@ -445,6 +445,13 @@
  ],
  "newThisMonth": [
   {
+   "name": "Altru Health System",
+   "domain": "altru.org",
+   "channels": [
+    "Website visit"
+   ]
+  },
+  {
    "name": "Carle ",
    "domain": "carle.org",
    "channels": [
@@ -495,24 +502,18 @@
    ]
   },
   {
-   "name": "Children's Hospital of The King's Daughters",
-   "domain": "chkd.org",
+   "name": "Redington-Fairview General Hospital",
+   "domain": "rfgh.net",
    "channels": [
     "LinkedIn ad click"
    ]
   },
   {
-   "name": "Montrose Regional Health",
-   "domain": "montrosehealth.com",
+   "name": "Newton-Wellesley Hospital",
+   "domain": "nwh.org",
    "channels": [
-    "LinkedIn ad click"
-   ]
-  },
-  {
-   "name": "Our Lady of Lourdes",
-   "domain": "lourdesrmc.com",
-   "channels": [
-    "LinkedIn ad click"
+    "Bing ad click",
+    "Website visit"
    ]
   }
  ],
