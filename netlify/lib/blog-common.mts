@@ -139,18 +139,35 @@ export async function siteMessaging(): Promise<{ pages: { url: string; text: str
 export const siteBlock = (site: { pages: { url: string; text: string }[]; error?: string }) =>
   site.pages.length ? site.pages.map((p) => `--- ${p.url}\n${p.text}`).join("\n") : `${site.error || "The website couldn't be read."} Treat every Boldt fact as unverified: use only boldtProjects and bracketed placeholders for Boldt specifics.`;
 
-// One forced save_blog call, trying each model in turn.
+/* Where the Claude calls go, for logs: connection type and host/path only, never a key. */
+export function connInfo() {
+  const c = claudeConn(); if (!c) return "none";
+  let where = ""; try { const u = new URL((c.client as any).baseURL); where = u.host + u.pathname.replace(/\/+$/, ""); } catch {}
+  return `${c.via} ${where}`;
+}
+// One forced save_blog call, trying each model in turn. If every model gets a 404 through the gateway, the gateway address is
+// tried once more without the /anthropic suffix (Dec 14, 2026: all calls came back "404 status code (no body)").
 export async function writeBlog(client: Anthropic, system: string, content: string, prefer?: string): Promise<{ input: any; used: string }> {
-  let lastErr: any = null;
-  for (const model of [prefer, ...MODELS()].filter((m, i, a) => m && a.indexOf(m) === i) as string[]) {
-    try {
-      const res: any = await client.messages.create({ model, max_tokens: 12000, system, tools: [TOOL as any], tool_choice: { type: "tool", name: "save_blog" } as any, messages: [{ role: "user", content }] });
-      const t = (res.content || []).find((c: any) => c.type === "tool_use");
-      if (t && t.input && t.input.title && Array.isArray(t.input.sections)) return { input: t.input, used: model };
-      lastErr = new Error(`no article returned (stop: ${res.stop_reason})`);
-    } catch (e) { lastErr = e; }
+  const tries: string[] = [];
+  const attempt = async (cl: Anthropic, tag: string) => {
+    for (const model of [prefer, ...MODELS()].filter((m, i, a) => m && a.indexOf(m) === i) as string[]) {
+      try {
+        const res: any = await cl.messages.create({ model, max_tokens: 12000, system, tools: [TOOL as any], tool_choice: { type: "tool", name: "save_blog" } as any, messages: [{ role: "user", content }] });
+        const t = (res.content || []).find((c: any) => c.type === "tool_use");
+        if (t && t.input && t.input.title && Array.isArray(t.input.sections)) return { input: t.input, used: model };
+        tries.push(`${tag}${model}: no article returned (stop ${res.stop_reason})`);
+      } catch (e: any) { tries.push(`${tag}${model}: ${claudeErr(e)}`); }
+    }
+    return null;
+  };
+  const r = await attempt(client, "");
+  if (r) return r;
+  const gw = (process.env.NETLIFY_AI_GATEWAY_URL || process.env.NETLIFY_AI_GATEWAY_BASE_URL || "").replace(/\/+$/, ""), gwKey = process.env.NETLIFY_AI_GATEWAY_KEY || "";
+  if (gw && gwKey && tries.every((t) => /404/.test(t))) {
+    const r2 = await attempt(new Anthropic({ apiKey: gwKey, authToken: gwKey, baseURL: gw }), "gateway root ");
+    if (r2) { console.log(`claude: gateway root address worked (${hostOf(gw)}), /anthropic did not`); return r2; }
   }
-  throw lastErr || new Error("no response");
+  throw new Error(`via ${connInfo()}; ${tries.join("; ")}`.slice(0, 900));
 }
 
 // Every draft and revision goes through this: names check (with one rewrite pass), em dashes, allowed links only, schema, word count.
