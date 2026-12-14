@@ -2,6 +2,11 @@
 Active engagement = website visit (Factors, includes visits from ad clicks), LinkedIn ad click (LinkedIn company data),
 marketing email click (HubSpot). Counted by organization (unique domain). Healthcare only."""
 import json, re, datetime as dt
+
+# The month being built. Set it, and the W_* windows and labels below, before each run. The Factors agent filters (LinkedIn
+# clicks, Google and Bing clicks, page visits) use MONTH; November 2026 was built with "2026-10" left in the page visit filter,
+# which dropped every November page view (fixed by hand Dec 14, 2026).
+MONTH = "2026-10"
 from collections import defaultdict
 
 HS = json.load(open("hs_companies.json"))
@@ -206,7 +211,7 @@ for r in new:
     li_month = sum(x.get("clicks", 0) for d, ch, x in ev if ch == "LinkedIn ad click")
     li, search = [], []
     for a in f.get("clicked_ads", []):
-        if not a.get("date", "").startswith("2026-10") or re.search(r"senior", json.dumps(a), re.I): continue
+        if not a.get("date", "").startswith(MONTH) or re.search(r"senior", json.dumps(a), re.I): continue
         if a["channel"] == "LinkedIn ad click":
             aid = (a.get("ad") or "").strip()
             if aid.isdigit() and aid in LAD:
@@ -217,7 +222,7 @@ for r in new:
                 ads = [{k: x[k] for k in ("id", "title", "thumb")} for x in act][:6]; exact = False
             li.append({"date": a["date"], "campaign": nm, "ads": ads, "exactAd": exact, "group": camp_group(a.get("campaign") or a.get("ad") or ""), "clicks": a.get("clicks") or 1, "landing": a.get("landing_page")})
     # Google and Bing visits come from the Factors paid search reports; the account journey adds the ad and landing page when it has them
-    agent_paid = [a for a in f.get("clicked_ads", []) if a.get("channel") in ("Google Ads", "Bing Ads") and a.get("date", "").startswith("2026-10")]
+    agent_paid = [a for a in f.get("clicked_ads", []) if a.get("channel") in ("Google Ads", "Bing Ads") and a.get("date", "").startswith(MONTH)]
     ms = {}
     for d, ch, x in ev:
         if ch not in ("Google ad click", "Bing ad click"): continue
@@ -263,7 +268,7 @@ for r in new:
         return best or (None, None)
     visits = []
     for v in f.get("page_visits", []):
-        if not v.get("date", "").startswith("2026-10"): continue
+        if not v.get("date", "").startswith(MONTH): continue
         pg = [p for p in (v.get("pages") or []) if isinstance(p, str) and not SENC.search(p)]
         if pg or v.get("source"): visits.append({"date": v["date"], "source": v.get("source"), "pages": pg[:4]})
     visits.sort(key=lambda v: v["date"])
