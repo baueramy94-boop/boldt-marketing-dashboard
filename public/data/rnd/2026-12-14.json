@@ -105,27 +105,6 @@
  },
  "healthSystems": [
   {
-   "area": "Growth and strategy",
-   "items": [
-    {
-     "title": "Health systems look to ambulatory care, AI to fuel growth",
-     "source": "Healthcare Dive",
-     "url": "https://www.healthcaredive.com/news/health-systems-look-to-ambulatory-care-ai-to-fuel-growth/876970/",
-     "date": "2026-12-10",
-     "summary": "A new Chartis survey finds roughly two-thirds of health system executives are considering acquiring another provider in the next three years, mostly in the ambulatory space. About 42% plan to close facilities or programs, or exit markets, over the same period. Chartis says systems will need parallel strategies rather than growth or cost cutting alone.",
-     "takeaway": "Systems plan to buy and close at the same time, so outpatient portfolios will be reshaped, not just added to. That creates demand for site reviews, new ambulatory buildings and decisions on which sites to keep."
-    },
-    {
-     "title": "The year health systems went all in on ASCs",
-     "source": "Becker's ASC Review",
-     "url": "https://www.beckersasc.com/asc-transactions-and-valuation-issues/the-year-health-systems-went-all-in-on-ascs/",
-     "date": "2026-12-10",
-     "summary": "Ascension closed its $3.9 billion Amsurg deal and now has more than 312 ASCs, and a Bon Secours Mercy Health affiliate is buying Surgery Partners in a deal valued near $6 billion. Sutter Health plans to nearly double its 36 ASCs by 2030, and CommonSpirit launched an ASC division. CMS removed 285 procedures from the inpatient-only list for 2026, and 271 of them are also allowed in ASCs.",
-     "takeaway": "Systems are building surgery centers on their own, through joint ventures and by acquisition. Each path needs a real estate and financing plan, which is where Boldt can help a system compare options."
-    }
-   ]
-  },
-  {
    "area": "New outpatient facilities",
    "items": [
     {
@@ -147,15 +126,15 @@
    ]
   },
   {
-   "area": "Finance and credit",
+   "area": "Hospital campus projects",
    "items": [
     {
-     "title": "Fitch Ratings sees neutral outlook on nonprofit hospitals in 2027, but trouble looms",
-     "source": "Chief Healthcare Executive",
-     "url": "https://www.chiefhealthcareexecutive.com/view/fitch-ratings-sees-neutral-outlook-on-nonprofit-hospitals-in-2027-but-trouble-looms",
-     "date": "2026-12-09",
-     "summary": "Fitch keeps a neutral 2027 outlook for nonprofit hospitals but says it will almost certainly turn to deteriorating heading into 2028 without major federal policy changes. Fitch expects 2025 to 2027 to be the peak of post-pandemic performance, with a median operating margin of 1.5% against the roughly 3% systems want to fund facilities.",
-     "takeaway": "Systems have a short window of steady margins before pressure returns. Financing options that keep new outpatient buildings off the balance sheet or protect debt capacity will get a closer look in 2027 planning."
+     "title": "AdventHealth plans 120-bed Polk County hospital with an 80,000 square foot medical office building",
+     "source": "Business Observer",
+     "url": "https://businessobserverfl.com/news/2026/dec/12/healthcare-giant-plans-polk-hospital/",
+     "date": "2026-12-12",
+     "summary": "AdventHealth plans a 120-bed hospital, expandable to 320 beds, on its 42-acre Winter Haven, Fla., campus, with construction starting in early 2027 and completion expected in 2029. The plan includes five operating rooms, a cardiac catheterization lab and a four-story, 80,000 square foot medical office building. In October the system also bought a 43,100 square foot medical office building in Davenport.",
+     "takeaway": "AdventHealth is pairing a new hospital with on-campus medical office space and buying existing buildings nearby. That mix of build and buy is a common question for systems entering a growing market."
     }
    ]
   },
@@ -167,12 +146,69 @@
      "source": "Becker's ASC Review",
      "url": "https://www.beckersasc.com/anesthesia/how-this-health-system-slashed-anesthesia-costs-by-71/",
      "date": "2026-12-11",
-     "summary": "Meritus Health cut anesthesia operating costs more than 71% by replacing locum staffing with a managed partnership and hired its full CRNA team in 47 days."
+     "summary": "Meritus Health cut anesthesia operating costs more than 71% by replacing locum staffing with a managed partnership and hired its full CRNA team in 47 days.",
+     "takeaway": "Anesthesia coverage is one of the limits on how fast surgery centers fill. Systems planning ASCs will want a staffing plan before they size the building."
+    }
+   ]
+  }
+ ],
+ "execMoves": [
+  {
+   "area": "CEO appointments and exits",
+   "items": [
+    {
+     "title": "10 recent hospital, health system CEO moves",
+     "source": "Becker's Hospital Review",
+     "url": "https://www.beckershospitalreview.com/hospital-executive-moves/10-recent-hospital-health-system-ceo-moves-21/",
+     "date": "2026-12-09",
+     "summary": "Dartmouth Health president and CEO Joanne Conroy, MD, will retire in summer 2027. Matthew Eagens was named CEO of Sutter Solano Medical Center, Nate Mabry, RN, CEO of Providence Little Company of Mary Medical Centers, and Justin Coury CEO of TriStar Centennial Medical Center in Nashville. Jason Ross now leads UT Health Carthage and UT Health Henderson."
+    },
+    {
+     "title": "6 recent hospital, health system CEO exits",
+     "source": "Becker's Hospital Review",
+     "url": "https://www.beckershospitalreview.com/hospital-executive-moves/5-recent-hospital-health-system-ceo-exits-3/",
+     "date": "2026-12-10",
+     "summary": "Care New England named Lisa Colombo, DNP, RN, its CEO, effective Feb. 22. UC Davis Health named Will Cook, previously of Vail Health, as CEO. Christina Mathis left Medical City Healthcare to become president of Ascension Seton Williamson.",
+     "takeaway": "New system CEOs often review strategy and capital plans in their first year, which makes the first months a good time to share Boldt's outpatient and financing content."
+    }
+   ]
+  },
+  {
+   "area": "Finance and strategy leaders",
+   "items": [
+    {
+     "title": "44 recent hospital, health system executive moves",
+     "source": "Becker's Hospital Review",
+     "url": "https://www.beckershospitalreview.com/hospital-executive-moves/44-recent-hospital-health-system-executive-moves-2-2/",
+     "date": "2026-12-11",
+     "summary": "Legacy Health named Andrew Tokar CFO. Adventist HealthCare named Kevin Cargill CFO and Costin Jordache chief strategy officer. Troy Hammett, central region CFO at CommonSpirit Health, is stepping down Jan. 15.",
+     "takeaway": "CFOs and strategy chiefs own the decision on how outpatient buildings get funded. New leaders in these roles are worth adding to LinkedIn targeting and outreach lists."
     }
    ]
   }
  ],
  "industry": [
+  {
+   "area": "Health system growth initiatives",
+   "items": [
+    {
+     "title": "Health systems look to ambulatory care, AI to fuel growth",
+     "source": "Healthcare Dive",
+     "url": "https://www.healthcaredive.com/news/health-systems-look-to-ambulatory-care-ai-to-fuel-growth/876970/",
+     "date": "2026-12-10",
+     "summary": "A new Chartis survey finds roughly two-thirds of health system executives are considering acquiring another provider in the next three years, mostly in the ambulatory space. About 42% plan to close facilities or programs, or exit markets, over the same period. Chartis says systems will need parallel strategies rather than growth or cost cutting alone.",
+     "takeaway": "Systems plan to buy and close at the same time, so outpatient portfolios will be reshaped, not just added to. That creates demand for site reviews, new ambulatory buildings and decisions on which sites to keep."
+    },
+    {
+     "title": "The year health systems went all in on ASCs",
+     "source": "Becker's ASC Review",
+     "url": "https://www.beckersasc.com/asc-transactions-and-valuation-issues/the-year-health-systems-went-all-in-on-ascs/",
+     "date": "2026-12-10",
+     "summary": "Ascension closed its $3.9 billion Amsurg deal and now has more than 312 ASCs, and a Bon Secours Mercy Health affiliate is buying Surgery Partners in a deal valued near $6 billion. Sutter Health plans to nearly double its 36 ASCs by 2030, and CommonSpirit launched an ASC division. CMS removed 285 procedures from the inpatient-only list for 2026, and 271 of them are also allowed in ASCs.",
+     "takeaway": "Systems are building surgery centers on their own, through joint ventures and by acquisition. Each path needs a real estate and financing plan, which is where Boldt can help a system compare options."
+    }
+   ]
+  },
   {
    "area": "Real estate expansion activity",
    "items": [
@@ -258,6 +294,19 @@
      "date": "2026-11-05",
      "summary": "Net absorption reached 931,000 square feet, vacancy fell to 9.7%, completions dropped to 264,000 square feet and quarterly sales reached $3.1 billion.",
      "takeaway": "Strong demand and very little new supply keep medical office rents rising. For systems that need space, building new can compare well with competing for scarce existing space."
+    }
+   ]
+  },
+  {
+   "area": "Health system finance and credit",
+   "items": [
+    {
+     "title": "Fitch Ratings sees neutral outlook on nonprofit hospitals in 2027, but trouble looms",
+     "source": "Chief Healthcare Executive",
+     "url": "https://www.chiefhealthcareexecutive.com/view/fitch-ratings-sees-neutral-outlook-on-nonprofit-hospitals-in-2027-but-trouble-looms",
+     "date": "2026-12-09",
+     "summary": "Fitch keeps a neutral 2027 outlook for nonprofit hospitals but says it will almost certainly turn to deteriorating heading into 2028 without major federal policy changes. Fitch expects 2025 to 2027 to be the peak of post-pandemic performance, with a median operating margin of 1.5% against the roughly 3% systems want to fund facilities.",
+     "takeaway": "Systems have a short window of steady margins before pressure returns. Financing options that keep new outpatient buildings off the balance sheet or protect debt capacity will get a closer look in 2027 planning."
     }
    ]
   }
