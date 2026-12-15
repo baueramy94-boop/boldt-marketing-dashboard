@@ -721,11 +721,12 @@ const mvKey=m=>`${m.date}|${m.name}|${m.org}`;
 const cleanTitle=role=>{const t=String(role||"").replace(/\s*\([^)]*\)/g,"").replace(/,\s*(named to|now also)\b.*$/i,"").trim();return t.charAt(0).toUpperCase()+t.slice(1);};
 const MV_LEAVING=new Set(["retiring","retired","stepping down","stepped down","departed","departing","exited","resigned","terminated"]);
 function mvMatchLoad(){if(mvMatchLoad.on||!MOVES)return;mvMatchLoad.on=true;MV_HS="loading";
-  const all=MOVES.moves.map(m=>({k:mvKey(m),name:m.name,org:m.org})), step=i=>{if(i>=all.length){MV_HS="ready";rerenderMoves();return;}
+  const all=MOVES.moves.map(m=>({k:mvKey(m),name:m.name,org:m.org})), step=(i,n)=>{if(i>=all.length){MV_HS="ready";rerenderMoves();return;}
     fetch("/api/hs-moves",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({op:"match",people:all.slice(i,i+25)})}).then(r=>r.json()).then(j=>{
-      if(j.ready===false){MV_HS="off";rerenderMoves();return;} if(!j.ok){MV_HS=j.permission?"perm":"error";rerenderMoves();return;}
-      Object.assign(MVM,j.matches||{});Object.assign(MVD,j.done||{});rerenderMoves();step(i+25);}).catch(()=>{MV_HS="error";rerenderMoves();});};
-  step(0);}
+      if(j.ready===false){MV_HS="off";rerenderMoves();return;} if(j.permission){MV_HS="perm";rerenderMoves();return;}
+      if(!j.ok)throw 0;
+      Object.assign(MVM,j.matches||{});Object.assign(MVD,j.done||{});rerenderMoves();step(i+25,0);}).catch(()=>{if(n<4){setTimeout(()=>step(i,n+1),1500+n*1500);}else{MV_HS="error";mvMatchLoad.on=false;rerenderMoves();}});};
+  step(0,0);}
 const rerenderMoves=()=>{if(S&&current()==="moves")render(true);};
 function mvCell(m){const k=mvKey(m), x=MVM[k], d=MVD[k], msg=MV_MSG[k];
   if(!x) return MV_HS==="loading"?`<span class="note" style="margin:0">Checking…</span>`:"–";

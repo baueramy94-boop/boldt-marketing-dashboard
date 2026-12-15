@@ -40,7 +40,13 @@ export default async (req: Request, context: Context) => {
   const auth = { authorization: `Bearer ${token}`, "content-type": "application/json" };
   const store = getStore({ name: "sales", consistency: "strong" });
   const hs = async (path: string, method = "GET", body?: unknown) => {
-    const r = await fetch(API + path, { method, headers: auth, ...(body ? { body: JSON.stringify(body) } : {}) });
+    // HubSpot allows only a few searches a second, and other tabs' lookups share that limit: wait and try again on 429.
+    let r: Response;
+    for (let k = 0; ; k++) {
+      r = await fetch(API + path, { method, headers: auth, ...(body ? { body: JSON.stringify(body) } : {}) });
+      if (r.status !== 429 || k >= 5) break;
+      await new Promise((ok) => setTimeout(ok, 700 + k * 500));
+    }
     const d: any = r.status === 204 ? {} : await r.json().catch(() => ({}));
     if (!r.ok) { const e: any = new Error(`${method} ${path.split("?")[0]} ${r.status}: ${String(d.message || "").slice(0, 180)}`); e.status = r.status; throw e; }
     return d;
