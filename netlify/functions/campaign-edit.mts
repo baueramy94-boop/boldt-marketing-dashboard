@@ -32,6 +32,14 @@ Rules for this campaign:
 - Tax wording stays hedged: "may", "potentially", "opportunity to". Never promise or imply a guaranteed tax result, price, return, timeline or closing, and never promise that employees keep their jobs.
 - The five-year transition guide is mentioned only in retargeting ads. Do not add it to an awareness ad.`,
 };
+CAMPAIGN_RULES["outlook-2027"] = `Campaign: LinkedIn ads from Boldt Real Estate for the 2027 Healthcare Real Estate Outlook (a free PDF). Audience: real estate, facilities, construction, finance and strategy leaders at U.S. health systems. Awareness ads offer the outlook; retargeting ads offer the download or a conversation with Boldt's team.
+Facts you may use, exactly as written (each is from the outlook; keep forecasts labeled as forecasts): outpatient volumes forecast to grow 20% from 2026 to 2036, inpatient discharges 7%, population growth alone about 14%; service-line outpatient growth: cardiovascular 29%, neurosciences 27%, behavioral health 22%, cancer 20%, orthopedics 17%, women's health 9%; MOB vacancy 9.7% in Q3 2026, the third straight quarterly decline; 264,000 sq. ft. of new MOB space completed in Q3 2026, just over 1 million a year earlier, 2 million to 3 million a quarter on average over the past decade; MOB investment sales $14.8 billion over the trailing four quarters, up 58%; federal funds target 3.75% to 4.00%, held on October 28, 2026; contractor bid prices forecast to rise 3.1% to 4.2% in 2027, against a 2% to 3% norm before 2020; Medicare outpatient payment update 2.3% for 2027; 637 services leave the inpatient-only list and 619 procedures join the ASC covered list; Boldt Real Estate develops, finances and owns healthcare facilities with health system partners, $2.5B+ healthcare real estate developed, $6.5B+ healthcare construction completed, 135+ years, 100% employee-owned.
+Rules for this campaign:
+- Never change a number, date or source. Never add a figure that is not in the list above.
+- Headlines state a fact or a point of view. Do not turn an awareness ad into a request for a meeting.
+- Healthcare only. Never mention senior living.
+- No semicolons.`;
+
 const GENERAL_RULES = `Campaign: LinkedIn ads from Boldt Real Estate. Use only facts that are already in the ad.`;
 
 const SYSTEM = (rules: string) => `You edit the wording of one LinkedIn ad for Boldt Real Estate. A reviewer on the marketing team typed a change request. Apply it and return the ad's full wording.
@@ -41,7 +49,7 @@ ${rules}
 How to edit:
 - Change only what the request asks for. Copy every other block and field back exactly as given, character for character.
 - Do not add facts, numbers, names, claims or offers that are not in the current ad or the campaign notes above.
-- Plain, warm, direct American English, written to the owner as "you". Short sentences. No em dashes or en dashes. No exclamation points unless the reviewer asks. Avoid: seamless, journey, unlock, leverage, navigate, elevate, robust, holistic, game-changer, "it's not just X, it's Y".
+- Plain, warm, direct American English, written to the reader as "you". Short sentences. No em dashes or en dashes. No exclamation points unless the reviewer asks. Avoid: seamless, journey, unlock, leverage, navigate, elevate, robust, holistic, game-changer, "it's not just X, it's Y".
 - If the request conflicts with a rule above, apply the parts that don't conflict, leave the rest unchanged, and say why in the note.
 - If the request is about something other than wording (a different photo, layout, color, logo, button or a brand-new ad), change nothing and say in the note that design changes need a new version from Amy.
 
@@ -90,7 +98,7 @@ export default async (req: Request, context: Context) => {
   const conn = claudeConn();
   if (!conn) return json({ ok: false, error: "AI editing isn't set up for the dashboard yet." }, 503);
   const client = conn.client;
-  const content = `AD: ${cut(ad.label, 80)} (${cut(ad.direction, 40)} design, ${ad.kind === "retargeting" ? "retargeting ad that offers the five-year transition guide" : "awareness ad"})
+  const content = `AD: ${cut(ad.label, 80)} (${cut(ad.direction, 40)} design, ${ad.kind === "retargeting" ? (c === "sl-transition" ? "retargeting ad that offers the five-year transition guide" : "retargeting ad") : "awareness ad"})
 
 CURRENT WORDING (JSON):
 ${JSON.stringify({ image: image.map((x, i) => ({ block: i + 1, role: x.role, length: x.text.replace(/<[^>]*>/g, "").length, text: x.text })), ...cur })}

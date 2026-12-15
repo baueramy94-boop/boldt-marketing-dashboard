@@ -1,0 +1,13 @@
+# LinkedIn document ad (uses the designed outlook PDF Boldt provides). Values are HTML.
+DOC = [
+ ("Campaign", "<p>Retargeting | Healthcare | 2027 Healthcare Real Estate Outlook | Document Ads</p>"),
+ ("Audience", "<ul><li>Visitors to the landing page and boldthealthcarerealestate.com, last 90 days</li><li>People who engaged with the 2027 awareness ads, last 90 days</li><li>The target account list (health systems in HubSpot), filtered to real estate, facilities, construction, finance and strategy job functions</li><li>Exclude clinical job functions, Boldt employees and anyone who already submitted the 2027 outlook form</li></ul>"),
+ ("Document", "<p>The final designed outlook PDF. Upload it to the ad as the document and to HubSpot File Manager for the landing page form.</p>"),
+ ("Preview pages", "<p>Show the first 3 pages before the form (cover, 2027 at a glance, the start of section 1). Adjust once the page count is final.</p>"),
+ ("Intro text A", "<p>The 2027 Healthcare Real Estate Outlook: outpatient demand by service line, MOB vacancy and supply, capital and rates, bid prices and Medicare's 2027 rule. Preview it here.</p>"),
+ ("Intro text B", "<p>MOB vacancy is 9.7%, new supply is far below its 10-year average and bid prices are forecast to rise up to 4.2%. Read the four priorities health systems should set for 2027.</p>"),
+ ("Document title", "<p>2027 Healthcare Real Estate Outlook</p>"),
+ ("Lead gen form", "<ul><li>Form name: LinkedIn Lead Generation Ad: 2027 Healthcare Real Estate Outlook (same pattern as the 2026 form, so HubSpot conversion names line up)</li><li>Headline: Get the 2027 Healthcare Real Estate Outlook</li><li>Details: Download the full PDF. Market data through Q3 2026, policy through November 16, 2026.</li><li>Fields, prefilled from LinkedIn: first name, last name, email, company, job title</li><li>Optional question: Are you planning an outpatient project in the next 24 months? (Yes, No, Not sure)</li><li>Thank-you message: Your copy of the outlook is ready. Chris White, Business Development Manager, can walk you through what it means for your projects.</li><li>Thank-you button: Download the PDF (link to the PDF in HubSpot)</li></ul>"),
+ ("HubSpot", "<p>Sync the form to HubSpot through the LinkedIn Lead Gen integration and add the contacts to the 2027 Healthcare Real Estate Outlook campaign.</p>"),
+ ("Budget and why", "<p>$7,500 for the year, retargeting only. In 2026 the outlook document ad ran to cold audiences: $13,859 for 16,706 impressions, 0.26% CTR and 13 named leads (about $1,066 each). The leads were strong (real estate, facilities and finance leaders at health systems), so the format stays, aimed at people who already know the outlook.</p>"),
+]
