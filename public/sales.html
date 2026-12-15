@@ -452,7 +452,7 @@ td.acc-co{display:flex;align-items:flex-start}td.acc-co small{display:block;colo
 th[aria-sort="ascending"] .th-sort,th[aria-sort="descending"] .th-sort{color:var(--ink)}
 tr.acc-nudge>td{background:var(--warn-bg)}tr.acc-nudge>td:first-child{box-shadow:inset 3px 0 0 var(--warn)}
 td.acc-co small .chip{margin-top:4px;font-size:11px}
-td.acc-co small.fam-of{text-wrap:balance}.chip.fam-p{background:var(--ink);color:var(--surface)}.chip.fam-c{background:transparent;box-shadow:inset 0 0 0 1px var(--line)}
+td.mv-org small{display:block}td.mv-org small .chip{margin-top:4px;font-size:11px}td.mv-org small.fam-of{text-wrap:balance}td.acc-co small.fam-of{text-wrap:balance}.chip.fam-p{background:var(--ink);color:var(--surface)}.chip.fam-c{background:transparent;box-shadow:inset 0 0 0 1px var(--line)}
 .kpi-btn{font:inherit;color:inherit;text-align:left;cursor:pointer;border:1px solid var(--line)}.kpi-btn:hover,.kpi-btn.on{border-color:var(--warn);box-shadow:inset 0 3px 0 var(--warn)}.kpi-btn:focus-visible{outline:2px solid var(--yellow)}
 .nw-open{all:unset;cursor:pointer;display:inline-flex;flex-wrap:wrap;gap:4px}.nw-open:hover .chip{filter:brightness(.94)}.nw-open:focus-visible,.acc-rm:focus-visible{outline:2px solid var(--yellow);outline-offset:2px;border-radius:999px}
 .chip.rf-o{background:var(--navy);color:var(--yellow)}.chip.rf-p{background:var(--good-bg);color:var(--good)}
@@ -662,7 +662,7 @@ function emailOpen(subject){emailOpen.from=document.activeElement;
   }).catch(()=>{body.innerHTML=`<p class="note">The emails didn't load. Close this and try again.</p>`;});}
 
 /* ---------- Companies: meetings in the past 12 months, recent outreach, what's scheduled (hs-accounts) ---------- */
-let ACC=null, ACC_ERR="", ACC_TRY=0, ACC_WIN=30, ACC_REP="team", ACC_FILTER="all", ACC_SORT="lastMeet", ACC_DIR=-1, ACC_Q="", NEWS=null, MOVES=null, MVM={}, MVD={}, MV_HS="", MV_DETAIL="", MV_MSG={}, MV_AUD="all", MV_SCOPE="all", MV_CO="", MV_ALL=false, STATUS={}, ADD_MSG="", HIDDEN={}, HIDDEN_OPEN=false, ACC_OPEN=new Set(), ACC_ALL=false;
+let ACC=null, ACC_ERR="", ACC_TRY=0, ACC_WIN=30, ACC_REP="team", ACC_FILTER="all", ACC_SORT="lastMeet", ACC_DIR=-1, ACC_Q="", NEWS=null, MOVES=null, MVM={}, MVD={}, MVO={}, MV_HS="", MV_DETAIL="", MV_MSG={}, MV_AUD="all", MV_SCOPE="all", MV_CO="", MV_ALL=false, STATUS={}, ADD_MSG="", HIDDEN={}, HIDDEN_OPEN=false, ACC_OPEN=new Set(), ACC_ALL=false;
 function accLoad(fresh){accLoad.busy=true;fetch(`/api/hs-accounts${fresh?"?fresh=1":""}`,{cache:"no-store"}).then(r=>r.json()).then(j=>{
     if(j.ready===false){ACC_ERR="This turns on when HubSpot is connected.";} else if(!j.ok){ACC_ERR="Company activity didn't load from HubSpot. Refresh to try again.";} else {ACC=j;ACC_ERR="";}
     if(ACC&&ACC.partial&&ACC_TRY<20){ACC_TRY++;setTimeout(()=>accLoad(),2200);}
@@ -709,7 +709,7 @@ function newsLoad(){if(newsLoad.on)return;newsLoad.on=true;
       if(!it.url||seen.has(it.url))return;seen.add(it.url);out.push({kind:newsKind(sec,it),area:a.area||"",title:it.title||"",source:it.source||"",url:it.url,date:it.date||w.weekOf,summary:it.summary||"",text:coreName(`${it.title} ${it.summary}`)});}))));
     NEWS=out.sort((a,b)=>b.date.localeCompare(a.date));
   }).catch(()=>{NEWS=[];}).then(()=>{if(S&&(current()==="companies"||current()==="moves")&&document.activeElement.id!=="acc-q")render(true);});
-  fetch("data/exec-moves.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.moves){j.moves.forEach(m=>m._t=coreName(m.org));MOVES=j;if(current()==="moves")mvMatchLoad();if(S&&(current()==="companies"||current()==="moves")&&document.activeElement.id!=="acc-q")render(true);}}).catch(()=>{});
+  fetch("data/exec-moves.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.moves){j.moves.forEach(m=>m._t=coreName(m.org));MOVES=j;if(current()==="moves"){mvMatchLoad();mvOrgLoad();}if(S&&(current()==="companies"||current()==="moves")&&document.activeElement.id!=="acc-q")render(true);}}).catch(()=>{});
   fetch("/api/sales-companies",{cache:"no-store"}).then(r=>r.json()).then(j=>{if(j.ok){HIDDEN=j.hidden||{};STATUS=j.status||{};if(S&&(current()==="companies"||current()==="moves")&&document.activeElement.id!=="acc-q")render(true);}}).catch(()=>{});
 }
 /* People who changed positions, in Boldt's target roles only (data/exec-moves.json), matched to a company by name. */
@@ -721,6 +721,9 @@ const ACTION={named:"Named",appointed:"Appointed",promoted:"Promoted",joined:"Jo
 const mvKey=m=>`${m.date}|${m.name}|${m.org}`;
 const cleanTitle=role=>{const t=String(role||"").replace(/\s*\([^)]*\)/g,"").replace(/,\s*(named to|now also)\b.*$/i,"").trim();return t.charAt(0).toUpperCase()+t.slice(1);};
 const MV_LEAVING=new Set(["retiring","retired","stepping down","stepped down","departed","departing","exited","resigned","terminated"]);
+// Parent and child marks for the Organization column: one read of the matched HubSpot companies, retried a few times if HubSpot is busy.
+function mvOrgLoad(n){if(!MOVES||(mvOrgLoad.on&&!n))return;mvOrgLoad.on=true;const ids=[...new Set(MOVES.moves.map(m=>m.co).filter(Boolean))];if(!ids.length)return;
+  fetch("/api/hs-moves",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({op:"orgs",ids})}).then(r=>r.json()).then(j=>{if(j.ready===false||j.permission)return;if(!j.ok)throw 0;MVO=j.orgs||{};rerenderMoves();}).catch(()=>{if((n||0)<3)setTimeout(()=>mvOrgLoad((n||0)+1),2000+(n||0)*2000);});}
 function mvMatchLoad(){if(mvMatchLoad.on||!MOVES)return;mvMatchLoad.on=true;MV_HS="loading";
   const all=MOVES.moves.map(m=>({k:mvKey(m),name:m.name,org:m.org})), step=(i,n)=>{if(i>=all.length){MV_HS="ready";rerenderMoves();return;}
     fetch("/api/hs-moves",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({op:"match",people:all.slice(i,i+25)})}).then(r=>r.json()).then(j=>{
@@ -747,6 +750,10 @@ function mvUpdate(btn){const k=btn.dataset.mvup, m=MOVES.moves.find(x=>mvKey(x)=
     if(!j.ok){MV_MSG[k]=j.error||"That didn't go through. Nothing was changed.";return;} Object.assign(MVD,j.done||{}); if(j.match)MVM[k]=j.match;
   }).catch(()=>{MV_MSG[k]="That didn't go through. Check the contact in HubSpot before trying again.";}).then(rerenderMoves);}
 /* Personnel moves: one running list in its own section, newest first. */
+// HubSpot companies behind a move's organization: the ones on the Companies tab plus the one matched when the list was built, each with its parent or child mark.
+function mvOrgs(m,cs){const o=m.co&&MVO[m.co], list=cs.map(c=>({id:c.id,n:c.n,par:c.par,pn:c.pn,kids:c.kids}));
+  if(o&&!list.some(c=>String(c.id)===String(m.co)))list.unshift({id:m.co,...o});
+  return list.map(c=>`<small>${coName(c.n,c.id)}</small>${famChips(c)}`).join("");}
 function movesPanel(all){if(!MOVES)return "";const fdY=fdM;
   const byMove=new Map(); all.forEach(r=>movesFor(r.c).forEach(m=>{if(!byMove.has(m))byMove.set(m,[]);byMove.get(m).push(r.c);}));
   let list=MOVES.moves.filter(m=>MV_SCOPE==="all"||byMove.has(m));
@@ -760,7 +767,7 @@ function movesPanel(all){if(!MOVES)return "";const fdY=fdM;
       <label class="sel">Audience <select id="mv-aud">${opt("all","All target roles",MV_AUD)}${(MOVES.audiences||[]).map(a=>opt(a,a,MV_AUD)).join("")}</select></label>
       ${co?`<span class="chip">${esc(co.c.n)} only <button type="button" class="acc-rm" id="mv-clear" aria-label="Show every company" style="width:18px;height:18px;font-size:14px">×</button></span>`:""}</div>
     ${show.length?`<div class="tbl-wrap"><table class="acc-t mv-t"><thead><tr><th class="l">Reported week ending</th><th class="l">Person</th><th class="l">Move</th><th class="l">Organization</th><th class="l">Audience</th><th class="l">HubSpot contact</th></tr></thead><tbody>${show.map(m=>{const cs=byMove.get(m)||[];
-      return `<tr><td class="l" style="white-space:nowrap">${fdY(m.date)}</td><td class="l" style="white-space:nowrap"><b>${esc(m.name)}</b></td><td class="l">${esc(ACTION[m.action]||"")} ${esc(m.role)}${m.effective?`, effective ${esc(m.effective)}`:""}</td><td class="l">${esc(m.org)}${cs.length?`<small style="display:block">${cs.map(c=>coName(c.n,c.id)).join(" · ")}</small>`:""}</td><td class="l"><span class="chip nk-p">${esc(m.audience)}</span></td><td class="l mv-hs">${mvCell(m)}</td></tr>`;}).join("")}</tbody></table></div>
+      return `<tr><td class="l" style="white-space:nowrap">${fdY(m.date)}</td><td class="l" style="white-space:nowrap"><b>${esc(m.name)}</b></td><td class="l">${esc(ACTION[m.action]||"")} ${esc(m.role)}${m.effective?`, effective ${esc(m.effective)}`:""}</td><td class="l mv-org">${esc(m.org)}${mvOrgs(m,cs)}</td><td class="l"><span class="chip nk-p">${esc(m.audience)}</span></td><td class="l mv-hs">${mvCell(m)}</td></tr>`;}).join("")}</tbody></table></div>
       ${list.length>show.length?`<p style="margin-top:12px"><button type="button" class="btn-sm" id="mv-all">Show all ${N(list.length)} moves</button></p>`:""}`:`<p class="note">No moves match.</p>`}
     ${MV_HS==="perm"?`<p class="note">Contact matching turns on once the dashboard is allowed to read and update HubSpot contacts.</p>`:MV_HS==="error"?`<p class="note">HubSpot contacts couldn't be checked just now. Refresh to try again.${/[?&]health=1/.test(location.search)&&MV_DETAIL?` <span style="opacity:.75">(${esc(MV_DETAIL)})</span>`:""}</p>`:""}
     <p class="sec-note">HubSpot contact: a person counts as a contact when HubSpot has the same first and last name at that organization. The same name at a different company shows as a possible match for you to check. One button updates one person: it sets the job title, moves the contact to the new company when the employer changed, and adds a note; for someone leaving a role it adds a note only. Email addresses are never changed.</p>
@@ -775,7 +782,7 @@ function newsCards(c){const a=newsFor(c);if(!a.length)return "";
   return `<div class="acc-news"><h4>In the news (${N(a.length)})</h4><ul class="nw-list">${a.map(n=>`<li class="nw"><div class="nw-h">${kindChip(n.kind,1)}<span class="note" style="margin:0">${fdY(n.date)} · ${esc(n.source)}</span></div>
       <a class="nw-t" href="${esc(n.url)}" target="_blank" rel="noopener">${esc(n.title)}</a><p>${esc(n.summary)}</p></li>`).join("")}</ul>
     <p class="note">Matched on the company's name, so check the story is about the right organization before you post.</p></div>`;}
-R.moves=()=>{newsLoad();mvMatchLoad();
+R.moves=()=>{newsLoad();mvMatchLoad();mvOrgLoad();
   let h=head("Personnel Moves","People in your target audience who changed positions at companies in HubSpot, newest first. A reason to congratulate, reintroduce Boldt or update the contact record.");
   if(!MOVES) return h+`<div class="empty">Loading personnel moves…</div>`;
   const all=ACC?accList().map(accRow):[], A=MOVES.audiences||[], n=a=>MOVES.moves.filter(m=>m.audience===a).length;

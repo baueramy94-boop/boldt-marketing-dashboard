@@ -56,6 +56,28 @@ export default async (req: Request, context: Context) => {
   const done: Record<string, any> = (await store.get("moves-done", { type: "json" }).catch(() => null)) || {};
 
   try {
+    // { op: "orgs", ids: [companyId] } -> { ok, orgs: { <id>: { n, par, pn, kids } } }
+    // Parent and child marks for the organizations on the tab, from the "Parent company" link on the HubSpot company record. Saved 12 hours.
+    if (b.op === "orgs") {
+      const ids: string[] = [...new Set((Array.isArray(b.ids) ? b.ids : []).map(String).filter((x: string) => /^\d{1,20}$/.test(x)))].slice(0, 300) as string[];
+      const saved: any = (await store.get("moves-orgs", { type: "json" }).catch(() => null)) || { at: 0, data: {} };
+      if (Date.now() - saved.at > TTL / 2) { saved.at = Date.now(); saved.data = {}; }
+      const read = async (list: string[], props: string[]) => { const out: any[] = [];
+        for (let i = 0; i < list.length; i += 100) out.push(...((await hs("/crm/v3/objects/companies/batch/read", "POST", { properties: props, inputs: list.slice(i, i + 100).map((id) => ({ id })) })).results || []));
+        return out; };
+      const need = ids.filter((id) => !saved.data[id]);
+      if (need.length) {
+        (await read(need, ["name", "hs_parent_company_id", "hs_num_child_companies"])).forEach((x: any) => { const p = x.properties || {};
+          saved.data[String(x.id)] = { n: String(p.name || "Company record").slice(0, 120), par: String(p.hs_parent_company_id || ""), kids: Number(p.hs_num_child_companies) || 0, pn: "" }; });
+        const pIds = [...new Set(need.map((id) => saved.data[id]?.par).filter(Boolean))] as string[];
+        const pn: Record<string, string> = {}; pIds.forEach((id) => { if (saved.data[id]) pn[id] = saved.data[id].n; });
+        (await read(pIds.filter((id) => !pn[id]), ["name"])).forEach((x: any) => { pn[String(x.id)] = String(x.properties?.name || "Company record").slice(0, 120); });
+        need.forEach((id) => { const o = saved.data[id]; if (o?.par) o.pn = pn[o.par] || ""; });
+        await store.setJSON("moves-orgs", saved).catch(() => {});
+      }
+      const orgs: Record<string, any> = {}; ids.forEach((id) => { if (saved.data[id]) orgs[id] = saved.data[id]; });
+      return json({ ok: true, ready: true, orgs });
+    }
     if (b.op === "match") {
       const people: any[] = Array.isArray(b.people) ? b.people.slice(0, 25) : [];
       const now = Date.now(), matches: Record<string, any> = {}, todo: any[] = [];
