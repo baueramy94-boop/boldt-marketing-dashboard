@@ -74,7 +74,7 @@ CSS_P = r""":host{all:initial;display:block;width:1200px;height:1200px;font-fami
 :host{--navy:#033D51;--deep:#022B3A;--y:#EBBC4E;--light:#F2F4F5}
 *{box-sizing:border-box;margin:0;padding:0}
 .ad{position:relative;width:1200px;height:1200px;overflow:hidden;color:#fff;background:var(--deep)}
-.ad em{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-weight:400;color:var(--y);letter-spacing:-.005em;font-variant-numeric:lining-nums;font-feature-settings:'lnum' 1}
+.ad em{font-style:normal;font-weight:700;color:var(--y)}
 .lg{position:absolute;top:110px;left:92px;width:280px}
 .hd h1{font-weight:400;line-height:1.16;letter-spacing:-.005em}
 .ph{position:absolute;background-size:cover;background-repeat:no-repeat}
