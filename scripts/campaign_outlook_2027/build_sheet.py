@@ -48,7 +48,7 @@ def main():
                      "Download" if a["id"] != "RT-2" else "Learn more", utm(a, "a"), utm(a, "b"), SRC[a["src"]], a["why"]])
     ws, r0 = sheet(wb, "LinkedIn ads", ["Ad", "Kind", "Angle", "Image file", "On-image headline", "Intro text A", "Chars", "Intro text B", "Chars", "Headline A", "Chars", "Headline B", "Chars", "Button", "URL, campaign A", "URL, campaign B", "Source on image", "Why this ad"],
                    rows, [7, 11, 11, 34, 36, 48, 6, 48, 6, 34, 6, 34, 6, 10, 44, 44, 34, 40],
-                   "Campaign A uses headline A on every ad; campaign B uses headline B. Same images, same budget. Intro text A and B are two ad variations inside each campaign. The image files are in the ads ZIP on the review page.")
+                   "Campaign A uses headline A on every ad; campaign B uses headline B. Same images, split evenly. Intro text A and B are two ad variations inside each campaign. The image files are in the ads ZIP on the review page.")
     # ---------- document ad
     sheet(wb, "Document ad", ["Setting", "Value"], [[k, strip(v)] for k, v in DOC], [22, 110])
     # ---------- emails
@@ -64,24 +64,6 @@ def main():
     gx = lambda L, i: L[i] if i < len(L) else None
     rows = [[gx(G["keywords"], i), gx(G["negatives"], i), gx(G["headlines"], i), len(G["headlines"][i]) if i < len(G["headlines"]) else None, gx(G["descriptions"], i), len(G["descriptions"][i]) if i < len(G["descriptions"]) else None] for i in range(n)]
     sheet(wb, "Google search", ["Keyword (phrase)", "Negative keyword", "Headline (30 max)", "Chars", "Description (90 max)", "Chars"], rows, [40, 20, 30, 7, 80, 7], G["where"])
-    # ---------- budget with formulas
-    ws = wb.create_sheet("Budget"); ws.cell(1, 1, "Proposed 2027 outlook budget ($). Yellow cells are inputs: change any month and the totals update. 2026 outlook spend was $24,891 (LinkedIn, Windsor.ai).").font = F(italic=True, color="616266")
-    hdr = ["Line"] + C.MONTHS + ["Year"]
-    for j, h in enumerate(hdr, 1):
-        c = ws.cell(3, j, h); c.font = F(bold=True, color="FFFFFF"); c.fill = HFILL
-    r = 4
-    for k, v in C.BUDGET.items():
-        ws.cell(r, 1, k).font = F()
-        for j, x in enumerate(v, 2):
-            c = ws.cell(r, j, x); c.font = F(color="0000FF"); c.fill = INPUT; c.number_format = '$#,##0'
-        c = ws.cell(r, 14, f"=SUM(B{r}:M{r})"); c.font = F(bold=True); c.number_format = '$#,##0'; r += 1
-    ws.cell(r, 1, "Total").font = F(bold=True)
-    for j in range(2, 15):
-        L = get_column_letter(j); c = ws.cell(r, j, f"=SUM({L}4:{L}{r - 1})"); c.font = F(bold=True); c.number_format = '$#,##0'; c.border = Border(top=Side(style="medium", color=NAVY))
-    ws.cell(r + 2, 1, "2026 outlook spend").font = F(); c = ws.cell(r + 2, 14, 24891); c.font = F(color="0000FF"); c.number_format = '$#,##0'
-    ws.cell(r + 3, 1, "Change from 2026").font = F(); c = ws.cell(r + 3, 14, f"=N{r}-N{r + 2}"); c.font = F(); c.number_format = '$#,##0;($#,##0);-'
-    ws.column_dimensions["A"].width = 32
-    for j in range(2, 15): ws.column_dimensions[get_column_letter(j)].width = 10
     # ---------- KPIs
     sheet(wb, "Targets", ["Measure", "2026 outlook", "2027 target", "2027 actual (fill in monthly)"], [list(k) + [None] for k in C.KPIS], [52, 18, 18, 26])
     # ---------- checklist

@@ -17,10 +17,10 @@ SPEND26 = [("Image ads", 6523, 32), ("Document ad", 13859, 11), ("Message ads", 
 FINDINGS = [
  ("Image ads did the work.",
   "303,384 impressions, 5,135 clicks, 1.69% CTR and $1.27 per click. They earned 32 of the 44 LinkedIn conversions at $204 each, on 26% of the spend.",
-  "Image ads are the core of 2027: 13 ads and 48% of the budget."),
- ("One document ad took 56% of the budget.",
+  "Image ads are the core of 2027: 13 ads, running all year."),
+ ("One document ad took 56% of the spend.",
   "The gated outlook document ran to cold audiences: $13,859, 16,706 impressions, 0.26% CTR, 11 conversions. It also produced all 13 named outlook leads in HubSpot, with titles such as VP of real estate, CFO and chief facilities officer.",
-  "Keep the format for its lead quality, run it to warm audiences only, and cap it at $7,500."),
+  "Keep the format for its lead quality and run it to warm audiences only."),
  ("Message ads produced nothing.",
   "$3,491 for 1,736 sends, 13 clicks and no conversions in January and February.",
   "No message ads in 2027."),
@@ -60,10 +60,10 @@ CHANNELS = [
 
 # ---------------------------------------------------------------- tests
 TESTS = [
- ("Headline A against headline B", "Two awareness campaigns with the same 11 images and the same budget. A uses each ad's finding as the headline. B uses \"Get the 2027 Healthcare Real Estate Outlook for your team\" on every ad, close to the 2026 headline.", "Call a winner at 10,000 impressions per ad. Move the budget to the winner and keep testing new A headlines."),
+ ("Headline A against headline B", "Two awareness campaigns with the same 11 images, split evenly. A uses each ad's finding as the headline. B uses \"Get the 2027 Healthcare Real Estate Outlook for your team\" on every ad, close to the 2026 headline.", "Call a winner at 10,000 impressions per ad. Pause the losing headline and keep testing new A headlines."),
  ("Angle", "Demand (O-01, O-02), supply (O-03, O-04, O-10), cost (O-05, O-06), capital (O-07, O-08), policy (O-09) and priorities (O-11).", "Compare CTR and cost per conversion by angle monthly. Retire the weakest two ads at the first refresh."),
  ("Question on the image", "O-10 is the only ad with a question on the image. 2026 had too few question impressions to judge.", "Directional until it passes 10,000 impressions."),
- ("Document ad against image retargeting", "Both run to the same warm audience. The document ad asks for the form inside LinkedIn. RT-1 sends people to the landing page form.", "Compare cost per named lead after 60 days and shift the retargeting budget to the cheaper one."),
+ ("Document ad against image retargeting", "Both run to the same warm audience. The document ad asks for the form inside LinkedIn. RT-1 sends people to the landing page form.", "Compare cost per named lead after 60 days and give more delivery to the cheaper one."),
 ]
 
 # ---------------------------------------------------------------- budget (proposal, same total as 2026)
@@ -79,12 +79,6 @@ BUDGET = {
 KPIS = [
  ("Image ad CTR", "1.69%", "1.8% or higher"),
  ("Image ad cost per click", "$1.27", "$1.40 or less"),
- ("LinkedIn conversions (MQL CAPI), all outlook ads", "44", "55"),
- ("Cost per LinkedIn conversion, image ads", "$204", "$180 or less"),
- ("Named leads from outlook forms (LinkedIn and landing page)", "13", "40"),
- ("Cost per named lead, document ad", "About $1,066", "$500 or less"),
- ("Landing page visit to form fill", "No form in 2026", "3%"),
- ("Outlook spend", "$24,891", "$24,900"),
 ]
 
 # ---------------------------------------------------------------- calendar
@@ -95,11 +89,11 @@ CALENDAR = [
  ("Jan 19 to Feb 16", "Organic", "Organic posts 2 to 6, one each Tuesday."),
  ("Jan 26", "Retargeting", "Document ad and retargeting image ads start once the warm audience passes 300 members. Sales follow-up 2."),
  ("Feb 9", "Email", "Email 2 to contacts who have not downloaded."),
- ("Feb 23", "Test read", "First read of headline A against B. Move budget if a winner has 10,000 impressions per ad."),
+ ("Feb 23", "Test read", "First read of headline A against B. Pause the losing headline if a winner has 10,000 impressions per ad."),
  ("Mar 9", "Email", "Email 3 to everyone who downloaded."),
  ("Apr 13", "Refresh", "Retire the two weakest awareness ads by CTR and cost per conversion. Compare document ad and RT-1 cost per lead."),
  ("Jul 13", "Midyear", "Midyear review in the monthly report. Drop or rewrite any ad whose figure has been replaced by newer data."),
- ("Oct 5", "Second push", "Awareness budget up for October, as in 2026."),
+ ("Oct 5", "Second push", "Heavier awareness delivery in October, as in 2026."),
  ("Dec 14", "Close", "Year-end results go into the 2028 outlook campaign."),
 ]
 
@@ -186,7 +180,6 @@ NAMING = [
 
 OPEN_ITEMS = [
  "Send the final designed PDF. The document ad, landing page form and emails link to it.",
- "Approve the budget split ($24,900, the same as 2026) or give a different total.",
  "Chris White to approve or rewrite the two sales follow-up emails. They go out under his name.",
  "Confirm the three photos outside Boldt Real Estate's own developments can run in ads: Bay Area Medical Center (exterior and atrium) and the Advocate exam room. The Baptist Medical Group building is a Boldt Real Estate project.",
  "Confirm the landing page address (/lp-2027-healthcare-real-estate-outlook/) and build it in HubSpot from the HTML file.",
