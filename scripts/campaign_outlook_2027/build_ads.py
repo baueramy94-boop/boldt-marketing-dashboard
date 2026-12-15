@@ -4,6 +4,7 @@ import html, hashlib, json, os, re
 from ad_copy import ADS, SRC, LP
 import classic
 from classic import ADS_P, CSS_P
+import dataled
 
 OUT = os.path.join(os.path.dirname(__file__), "site")
 E = html.escape
@@ -124,6 +125,9 @@ CSS = r""":host{all:initial;display:block;width:1200px;height:1200px;font-family
 """
 
 
+CSS = dataled.CSS_D  # refreshed look (Dec 15, 2026); the older white-and-yellow CSS above is kept for reference only
+
+
 def foot(a, light=False):
     return f'<div class="foot"><span class="cta">{E(a["cta"])} &rarr;</span><span class="src mock">{E(SRC[a["src"]])}</span></div>'
 
@@ -139,6 +143,7 @@ def hb(text, fit, mn, checkh=1):
 def markup(a):
     if a["id"].startswith("P-"):
         return classic.markup_p(a)
+    return dataled.markup_d(a)
     L = a["layout"]
     if L == "hbars":
         n = len(a["bars"]); bh = 110 if n <= 2 else (58 if n <= 3 else 40)
@@ -247,7 +252,7 @@ def page():
 <main><section class="group" id="classic"><div class="gh"><h2>2026-style ads</h2><p>The layouts and voice of the 2026 outlook ads, refreshed with Boldt's newer look: Archivo type, a bold key phrase in yellow, navy backgrounds, yellow rules and white pill buttons. 2027 numbers. Headline A is the 2026 headline updated: "View Our 2027 Healthcare Real Estate Outlook." Every ad asks for the download.</p>
   <div class="links"><a href="landing-page.html" target="_blank" rel="noopener">Landing page</a></div></div>
   <div class="grid">{"".join(card(a) for a in ADS_P)}</div></section>
-<section class="group" id="awareness"><div class="gh"><h2>Data-led ads</h2><p>Single-image ads for cold healthcare audiences, in the newer Boldt look. Headline A states a finding from the outlook. Headline B is the same on every ad and names the outlook, like the 2026 ads did, so the two campaigns test one thing.</p>
+<section class="group" id="awareness"><div class="gh"><h2>Data-led ads</h2><p>Single-image ads for cold healthcare audiences, in the same refreshed look as the 2026-style set: navy fields, one bold yellow key phrase, yellow seams and white pill buttons, with a chart, figure or photo layout per message. Headline A states a finding from the outlook. Headline B is the same on every ad and names the outlook, like the 2026 ads did, so the two campaigns test one thing.</p>
   <div class="links"><a href="landing-page.html" target="_blank" rel="noopener">Landing page</a></div></div>
   <div class="grid">{"".join(card(a) for a in aw)}</div></section>
 <section class="group" id="retargeting"><div class="gh"><h2>Retargeting ads</h2><p>Shown only to people who engaged with the awareness ads or visited the landing page, and to the target account list. Direct asks run here only.</p></div>
