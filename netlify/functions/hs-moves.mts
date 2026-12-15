@@ -61,22 +61,36 @@ export default async (req: Request, context: Context) => {
       const now = Date.now(), matches: Record<string, any> = {}, todo: any[] = [];
       people.forEach((p) => { const k = String(p.k || ""); if (!k) return; const c = cache[k]; if (c && now - c.at < TTL && !b.fresh) matches[k] = c.m; else todo.push({ k, name: String(p.name || ""), org: String(p.org || "") }); });
       // HubSpot allows five "or" groups in one search, so five people are looked up at a time.
+      let skipped = 0;
       for (let i = 0; i < todo.length; i += 5) {
         const chunk = todo.slice(i, i + 5).map((p) => ({ ...p, ...nameParts(p.name) })).filter((p) => p.first && p.last);
         if (!chunk.length) continue;
-        const d = await hs("/crm/v3/objects/contacts/search", "POST", { limit: 100, properties: ["firstname", "lastname", "jobtitle", "company"],
-          filterGroups: chunk.map((p) => ({ filters: [{ propertyName: "firstname", operator: "EQ", value: p.first }, { propertyName: "lastname", operator: "EQ", value: p.last }] })) });
-        chunk.forEach((p) => {
+        const find = (ps: any[]) => hs("/crm/v3/objects/contacts/search", "POST", { limit: 100, properties: ["firstname", "lastname", "jobtitle", "company"],
+          filterGroups: ps.map((p) => ({ filters: [{ propertyName: "firstname", operator: "EQ", value: p.first }, { propertyName: "lastname", operator: "EQ", value: p.last }] })) });
+        // If HubSpot turns down a group of five, look each person up alone so one name can't hold up the rest.
+        const d: any = { results: [] }; let checked = chunk;
+        try { d.results = (await find(chunk)).results || []; }
+        catch (e: any) {
+          if (e?.status === 401 || e?.status === 403 || e?.status === 429) throw e;
+          console.log(`hs-moves match group failed, trying one at a time: ${String(e?.message || e).slice(0, 240)}`);
+          checked = [];
+          for (const p of chunk) {
+            try { d.results.push(...((await find([p])).results || [])); checked.push(p); }
+            catch (e2: any) { if (e2?.status === 401 || e2?.status === 403 || e2?.status === 429) throw e2; skipped++; console.log(`hs-moves match skipped one person: ${String(e2?.message || e2).slice(0, 240)}`); }
+          }
+        }
+        checked.forEach((p) => {
           const hits = (d.results || []).filter((c: any) => String(c.properties?.firstname || "").trim().toLowerCase() === p.first.toLowerCase() && String(c.properties?.lastname || "").trim().toLowerCase() === p.last.toLowerCase())
             .map((c: any) => ({ id: String(c.id), name: `${c.properties.firstname || ""} ${c.properties.lastname || ""}`.trim(), title: c.properties.jobtitle || "", company: c.properties.company || "" }));
           const same = hits.filter((c: any) => sameOrg(c.company, p.org));
           const m = same.length ? { status: "contact", contacts: same.slice(0, 2) } : hits.length ? { status: "possible", contacts: hits.slice(0, 3) } : { status: "none", contacts: [] };
           matches[p.k] = m; cache[p.k] = { at: now, m };
         });
+        // Saved after every group, so a retry picks up where the last attempt stopped.
+        await store.setJSON("moves-match", cache).catch(() => {});
       }
-      if (todo.length) await store.setJSON("moves-match", cache);
       const mine: Record<string, any> = {}; people.forEach((p) => { if (done[p.k]) mine[p.k] = done[p.k]; });
-      return json({ ok: true, ready: true, matches, done: mine });
+      return json({ ok: true, ready: true, matches, done: mine, skipped });
     }
 
     if (b.op === "update") {
