@@ -81,26 +81,26 @@ CSS_P = r""":host{all:initial;display:block;width:1200px;height:1200px;font-fami
 .vline{position:absolute;left:92px;display:flex;align-items:stretch;gap:30px}
 .vline i{width:6px;background:var(--y)}
 .vline span{font-size:34px;font-weight:600;line-height:1.3;max-width:640px;padding:6px 0}
-/* A: navy panel left, photo strip right */
+/* A: navy panel left, photo strip right; text centered in the panel */
 .pa{background:linear-gradient(160deg,#022B3A 0%,#033D51 100%)}
 .pa .ph{left:870px;right:0;top:0;bottom:0}
 .pa .ph::before{content:"";position:absolute;left:0;top:0;bottom:0;width:12px;background:var(--y)}
-.pa .hd{position:absolute;left:92px;width:730px;top:320px;height:410px}
-.pa h1{font-size:66px}
-.pa .vline{top:770px}
-/* B: deep navy top, photo band bottom with a yellow seam */
-.pb{background:var(--deep)}
-.pb .ph{left:0;right:0;top:700px;bottom:0}
+.col{position:absolute;left:92px;top:236px;bottom:96px;display:flex;flex-direction:column;justify-content:center}
+.col .vline,.col .btn,.col .sub{position:static}
+.pa .col{width:720px}
+.pa h1{font-size:80px;line-height:1.14}
+.pa .col .vline{margin-top:60px}
+/* B: deep navy text block, photo band fills the rest under a yellow seam */
+.pb{background:var(--deep);display:flex;flex-direction:column}
+.pb .top{flex:0 0 auto;display:flex;flex-direction:column;padding:236px 92px 80px}
+.pb .ph{position:relative;flex:1 1 auto}
 .pb .ph::before{content:"";position:absolute;left:0;right:0;top:0;height:12px;background:var(--y)}
-.pb .hd{position:absolute;left:92px;right:92px;top:250px;height:260px}
 .pb h1{font-size:84px;font-weight:500;line-height:1.1}
-.pb .vline{top:540px}
-.pb.pill .hd,.pb.wide .hd{top:240px;height:300px}
-.pb.pill h1,.pb.wide h1{font-weight:400;font-size:70px}
-.pb.pill .hd{height:270px}
+.pb .top .vline{position:static;margin-top:48px}
+.pb.pill h1,.pb.wide h1{font-weight:400;font-size:76px;line-height:1.12}
 .btn{position:absolute;left:92px;background:#fff;color:var(--navy);border-radius:999px;display:flex;align-items:center;justify-content:center;font-weight:700;white-space:nowrap}
-.pb.pill .btn{top:560px;height:100px;padding:0 60px;font-size:36px}
-.pb.wide .btn{top:575px;right:92px;height:96px;font-size:32px}
+.pb .top .btn{position:static;align-self:flex-start;margin-top:52px;padding:30px 60px;font-size:36px;line-height:1}
+.pb.wide .top .btn{align-self:stretch;font-size:34px}
 /* C: navy gradient, three pages */
 .pc{background:radial-gradient(120% 90% at 30% 10%,#0B5470 0%,#033D51 45%,#022B3A 100%)}
 .tx{position:absolute;left:92px;right:80px;top:226px;display:flex;flex-direction:column}
@@ -110,7 +110,7 @@ CSS_P = r""":host{all:initial;display:block;width:1200px;height:1200px;font-fami
 .tx .dl{position:static;margin-top:32px;font-size:34px;font-weight:700;display:flex;gap:16px;align-items:center}
 .tx .dl::before{content:"";width:56px;height:6px;background:var(--y)}
 .sub{position:absolute;left:92px;right:80px;font-size:48px;font-weight:300;line-height:1.22}
-.pages{position:absolute;left:92px;right:92px;top:670px;height:470px;display:grid;grid-template-columns:repeat(3,1fr);gap:46px}
+.pages{position:absolute;left:92px;right:92px;top:640px;height:500px;display:grid;grid-template-columns:repeat(3,1fr);gap:46px}
 .pages>div{box-shadow:0 18px 40px rgba(0,0,0,.45)}
 /* D: magazine on light gray (navy type), or on navy */
 .pd{background:linear-gradient(180deg,#F7F8F9 0%,#F2F4F5 45%,#DCDDE0 100%);color:var(--navy)}
@@ -120,14 +120,14 @@ CSS_P = r""":host{all:initial;display:block;width:1200px;height:1200px;font-fami
 .mag{position:absolute;left:200px;top:670px;width:860px;height:500px}
 .spread{position:absolute;left:0;top:60px;width:600px;height:400px;display:grid;grid-template-columns:1fr 1fr;transform:rotate(-17deg) skewX(8deg);transform-origin:50% 50%;box-shadow:0 26px 50px rgba(0,0,0,.35)}
 .mag .cv{position:absolute;left:500px;top:10px;width:310px;height:420px;transform:rotate(-6deg);box-shadow:0 26px 50px rgba(0,0,0,.4)}
-/* F: photo with a navy wash on the left, yellow button */
+/* F: photo with a navy wash on the left, yellow button; text centered in the panel */
 .pf .ph{inset:0}
 .pf .shade{position:absolute;left:0;top:0;bottom:0;width:860px;background:linear-gradient(180deg,rgba(2,43,58,.88),rgba(2,43,58,.93))}
 .pf .shade::after{content:"";position:absolute;right:0;top:0;bottom:0;width:12px;background:var(--y)}
-.pf .hd{position:absolute;left:92px;width:700px;top:320px;height:200px}
-.pf h1{font-size:70px;line-height:1.1}
-.pf .sub{top:540px;width:660px;font-size:42px}
-.pf .btn{top:760px;width:520px;height:104px;border-radius:0;background:var(--y);color:var(--deep);font-size:36px;font-weight:700}
+.pf .col{width:690px}
+.pf h1{font-size:78px;line-height:1.1}
+.pf .col .sub{font-size:42px;margin-top:32px}
+.pf .col .btn{align-self:flex-start;margin-top:60px;padding:32px 64px;border-radius:0;background:var(--y);color:var(--deep);font-size:36px;line-height:1}
 /* mock pages (drawn from the outlook's content) */
 .cover{position:relative;overflow:hidden;background:linear-gradient(180deg,#033D51 0%,#022B3A 100%);color:#fff;border-top:6px solid #EBBC4E}
 .cover .cimg{position:absolute;left:0;right:0;bottom:0;height:52%;background-size:cover;background-position:center 60%}
@@ -169,12 +169,12 @@ def markup_p(a):
     logo = '<img class="lg" src="live/img/logo_white.png" alt="Boldt">'
     ph = f'<div class="ph" style="background-image:url(live/img/{a.get("photo", "")});background-position:{a.get("pos", "center")}"></div>' if a.get("photo") else ""
     if base == "pa":
-        body = f'{ph}{logo}<div class="hd"><h1 data-fit="64" data-min="48">{a["h1"]}</h1></div><div class="vline cta"><i></i><span>{E(a["cta"])}</span></div>'
+        body = f'{ph}{logo}<div class="col"><div class="hd"><h1 data-fit="80" data-min="54" data-fit-h="0">{a["h1"]}</h1></div><div class="vline cta"><i></i><span>{E(a["cta"])}</span></div></div>'
     elif base == "pb":
         if "pill" in L or "wide" in L:
-            body = f'{logo}<div class="hd"><h1 data-fit="68" data-min="46">{a["h1"]}</h1></div><span class="btn cta">{E(a["cta"])}</span>{ph}'
+            body = f'{logo}<div class="top"><div class="hd"><h1 data-fit="76" data-min="50" data-fit-h="0">{a["h1"]}</h1></div><span class="btn cta">{E(a["cta"])}</span></div>{ph}'
         else:
-            body = f'{logo}<div class="hd"><h1 data-fit="82" data-min="56">{a["h1"]}</h1></div><div class="vline cta"><i></i><span>{E(a["cta"])}</span></div>{ph}'
+            body = f'{logo}<div class="top"><div class="hd"><h1 data-fit="84" data-min="56" data-fit-h="0">{a["h1"]}</h1></div><div class="vline cta"><i></i><span>{E(a["cta"])}</span></div></div>{ph}'
     elif base == "pc":
         pages = f'<div class="pages mock">{cover("live/img/bamc_ext.jpg")}{page_a()}{page_b()}</div>'
         body = f'{logo}<div class="tx"><div class="hd"><h1 data-fit="84" data-min="60" data-fit-h="0">{a["h1"]}</h1></div><p class="sub">{E(a["sub"])}</p><span class="dl cta">{E(a["cta"])}</span></div>{pages}'
@@ -183,7 +183,7 @@ def markup_p(a):
         mag = f'<div class="mag mock"><div class="spread">{page_a()}{page_b()}</div>{cover("live/img/bamc_ext.jpg")}</div>'
         body = f'{lg}<div class="tx"><div class="hd"><h1 data-fit="84" data-min="60" data-fit-h="0">{a["h1"]}</h1></div><p class="sub">{E(a["sub"])}</p><span class="dl cta">{E(a["cta"])}</span></div>{mag}'
     elif base == "pf":
-        body = f'{ph}<div class="shade"></div>{logo}<div class="hd"><h1 data-fit="66" data-min="48">{a["h1"]}</h1></div><p class="sub">{E(a["sub"])}</p><span class="btn cta">{E(a["cta"])}</span>'
+        body = f'{ph}<div class="shade"></div>{logo}<div class="col"><div class="hd"><h1 data-fit="78" data-min="52" data-fit-h="0">{a["h1"]}</h1></div><p class="sub">{E(a["sub"])}</p><span class="btn cta">{E(a["cta"])}</span></div>'
     else:
         raise ValueError(L)
     return f'<div class="ad {L}" id="ad-{a["id"]}">{body}</div>'
