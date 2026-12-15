@@ -1,7 +1,11 @@
 """Campaign plan page: plan.html (self-contained)."""
 import html, os
 import content as C
-from ad_copy import ADS, SRC
+from ad_copy import ADS as ADS_O, SRC
+from classic import ADS_P
+import re
+ADS = ADS_P + ADS_O
+strip = lambda h: re.sub(r"<[^>]+>", " ", h).replace("  ", " ").strip()
 from build_lp import FONT, LOGO_W, IMG
 from build_ads import fname
 from doc_ad import DOC
@@ -104,7 +108,7 @@ def page():
     cal = "".join(f"<tr><td class='n'><b>{E(a)}</b></td><td><b>{E(b)}</b></td><td>{E(c)}</td></tr>" for a, b, c in C.CALENDAR)
     ads = ""
     for a in ADS:
-        ads += (f'<div class="adrow"><img src="ads/{fname(a)}.png" alt=""><div><h3>{a["id"]}: {E(a["h1"])}</h3><dl>'
+        ads += (f'<div class="adrow"><img src="ads/{fname(a)}.png" alt=""><div><h3>{a["id"]}: {E(strip(a["h1"]))}</h3><dl>'
                 f'<dt>Angle</dt><dd>{E(a["angle"])}, {E(a["kind"])}</dd><dt>Headline A</dt><dd>{E(a["head_a"])}</dd><dt>Headline B</dt><dd>{E(a["head_b"])}</dd>'
                 f'<dt>Why</dt><dd>{E(a["why"])}</dd></dl></div></div>')
     doc = "".join(f'<tr><td><b>{E(k)}</b></td><td>{v}</td></tr>' for k, v in DOC)
@@ -122,7 +126,7 @@ def page():
 <nav class="toc"><div class="in"><a href="#summary">Summary</a><a href="#y2026">What 2026 showed</a><a href="#audience">Audience</a><a href="#channels">Channels</a><a href="#ads">LinkedIn ads</a><a href="#tests">Tests</a><a href="#kpis">Targets</a><a href="#calendar">Calendar</a><a href="#email">Email</a><a href="#sales">Sales</a><a href="#tracking">Tracking</a><a href="#open">Open items</a></div></nav>
 <main>
 <section id="summary"><h2>Summary</h2><p class="lede">The 2027 campaign keeps what worked in 2026 (single-image LinkedIn ads with a market reading, running all year) and fixes what didn't: clicks went to a page with no form, one document ad took over half the spend, and headlines were never tested.</p>
- <div class="kpis"><div><b>10</b><span>LinkedIn image ads: 8 awareness, 2 retargeting</span></div><div><b>4</b><span>Channels: LinkedIn ads, landing page, HubSpot email and sales follow-up</span></div><div><b>2</b><span>Headline versions tested on every awareness ad</span></div><div><b>Jan 12</b><span>Target launch, with a second push in October</span></div></div>
+ <div class="kpis"><div><b>18</b><span>LinkedIn image ads: two awareness sets of 8 and 2 retargeting</span></div><div><b>4</b><span>Channels: LinkedIn ads, landing page, HubSpot email and sales follow-up</span></div><div><b>2</b><span>Headline versions tested on every awareness ad</span></div><div><b>Jan 12</b><span>Target launch, with a second push in October</span></div></div>
  <p class="note">Also in the campaign: the document ad (the designed PDF Boldt provides), a landing page with a form, three HubSpot emails and two sales emails for Chris White.</p></section>
 <section id="y2026"><h2>What the 2026 outlook campaign showed</h2><p class="lede">{money(Y["spend"])} on LinkedIn across the year: {Y["impr"]:,} impressions, {Y["clicks"]:,} clicks and {Y["conv"]} LinkedIn conversions. Each finding below sets a decision for 2027.</p>
  <div class="find">{find}</div>
@@ -132,7 +136,7 @@ def page():
  <p class="note">{E(C.DATA_NOTE)}</p></section>
 <section id="audience"><h2>Audience</h2><p class="lede">Real estate, facilities, construction, finance and strategy leaders at health systems. In October 2026, 38% of healthcare LinkedIn impressions reached clinical titles, so clinical functions are excluded.</p><div class="tw"><table>{aud}</table></div></section>
 <section id="channels"><h2>Channels</h2><div class="tw"><table><thead><tr><th>Channel</th><th>Job</th><th>Assets</th><th>Audience</th><th>Timing</th></tr></thead><tbody>{ch}</tbody></table></div></section>
-<section id="ads"><h2>LinkedIn ads</h2><p class="lede">Review, edit and approve each ad on the <a href="ads.html">ads review page</a>. Every awareness ad sends people to the landing page.</p>{ads}
+<section id="ads"><h2>LinkedIn ads</h2><p class="lede">Review, edit and approve each ad on the <a href="ads.html">ads review page</a>. Two awareness sets: P-01 to P-08 in the look and voice of the 2026 outlook ads, and O-01 to O-08 in the newer data-led look. Every awareness ad sends people to the landing page to download the outlook.</p>{ads}
  <h3 style="font-size:26px;margin:26px 0 8px">Document ad</h3><div class="tw"><table>{doc}</table></div></section>
 <section id="tests"><h2>Tests</h2><p class="lede">A finding needs 10,000 impressions and at least two ads. Anything smaller is reported as directional.</p><div class="tw"><table><thead><tr><th>Test</th><th>Setup</th><th>How it's called</th></tr></thead><tbody>{tests}</tbody></table></div></section>
 <section id="kpis"><h2>Targets</h2><div class="tw"><table><thead><tr><th>Measure</th><th>2026 outlook</th><th>2027 target</th></tr></thead><tbody>{kp}</tbody></table></div><p class="note">Reported monthly in the dashboard's paid media and creative pages.</p></section>

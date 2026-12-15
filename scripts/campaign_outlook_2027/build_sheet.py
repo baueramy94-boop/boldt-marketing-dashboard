@@ -5,7 +5,9 @@ from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
 from openpyxl.worksheet.datavalidation import DataValidation
 from openpyxl.utils import get_column_letter
 import content as C
-from ad_copy import ADS, SRC
+from ad_copy import ADS as ADS_O, SRC
+from classic import ADS_P
+ADS = ADS_P + ADS_O
 from doc_ad import DOC
 from build_ads import fname
 
@@ -41,9 +43,9 @@ def main():
     # ---------- ads
     rows = []
     for a in ADS:
-        img = a["h1"]
+        img = re.sub(r"<[^>]+>", " ", a["h1"]).replace("  ", " ").strip()
         dest = C.LP + ("#download" if a["id"] != "RT-2" else "")
-        rows.append([a["id"], "Awareness" if a["kind"] == "awareness" else "Retargeting", a["angle"], fname(a) + ".png", img,
+        rows.append([a["id"], ("2026 style" if a["id"].startswith("P-") else "Awareness") if a["kind"] == "awareness" else "Retargeting", a["angle"], fname(a) + ".png", img,
                      a["intro_a"], len(a["intro_a"]), a["intro_b"], len(a["intro_b"]), a["head_a"], len(a["head_a"]), a["head_b"], len(a["head_b"]),
                      "Download" if a["id"] != "RT-2" else "Learn more", utm(a, "a"), utm(a, "b"), SRC[a["src"]], a["why"]])
     ws, r0 = sheet(wb, "LinkedIn ads", ["Ad", "Kind", "Angle", "Image file", "On-image headline", "Intro text A", "Chars", "Intro text B", "Chars", "Headline A", "Chars", "Headline B", "Chars", "Button", "URL, campaign A", "URL, campaign B", "Source on image", "Why this ad"],

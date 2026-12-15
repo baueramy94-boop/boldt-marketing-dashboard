@@ -133,7 +133,8 @@ function bind(E,saved){segsOf(E).forEach(function(seg){
   /* ---------------------------------------------------------------- live ads */
   var FONTS = (document.fonts && document.fonts.load ? Promise.all([
     document.fonts.load("400 40px 'Playfair Display'"), document.fonts.load("italic 400 40px 'Playfair Display'"),
-    document.fonts.load('400 40px Archivo'), document.fonts.load('800 40px Archivo'), document.fonts.load('italic 400 40px Archivo')
+    document.fonts.load('400 40px Archivo'), document.fonts.load('800 40px Archivo'), document.fonts.load('italic 400 40px Archivo'),
+    document.fonts.load('300 40px Montserrat'), document.fonts.load('700 40px Montserrat'), document.fonts.load('italic 500 40px Montserrat')
   ]).then(function () { return document.fonts.ready; }) : Promise.resolve()).catch(function () {});
   function imagesReady(ad) {
     return Promise.all([].map.call(ad.querySelectorAll('img'), function (i) {

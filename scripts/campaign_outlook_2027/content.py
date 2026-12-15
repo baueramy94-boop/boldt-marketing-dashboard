@@ -48,7 +48,7 @@ AUDIENCE = [
 
 # ---------------------------------------------------------------- channel plan
 CHANNELS = [
- ("LinkedIn image ads, awareness", "Downloads", "8 single-image ads (O-01 to O-08)", "Awareness (cold) and target accounts", 12000, "Jan 12 to Dec 31, push in Jan to Mar and Oct"),
+ ("LinkedIn image ads, awareness", "Downloads", "Two sets of 8 single-image ads: 2026 style (P-01 to P-08) and data-led (O-01 to O-08)", "Awareness (cold) and target accounts", 12000, "Jan 12 to Dec 31, push in Jan to Mar and Oct"),
  ("LinkedIn document ad", "Named leads", "The designed outlook PDF with a lead form", "Retargeting (warm)", 7500, "Jan 26 to Dec 31"),
  ("LinkedIn image ads, retargeting", "Form fills and conversations", "RT-1 (download) and RT-2 (talk with our team)", "Retargeting (warm)", 3000, "Jan 26 to Dec 31"),
  ("Landing page", "Converts every click", "Summary, three charts, form for the PDF", "All channels", 0, "Live by Jan 8"),
@@ -59,6 +59,7 @@ CHANNELS = [
 # ---------------------------------------------------------------- tests
 TESTS = [
  ("Headline A against headline B", "Two awareness campaigns with the same 8 images, split evenly. A uses each ad's finding as the headline. B uses \"Get the 2027 Healthcare Real Estate Outlook for your team\" on every ad, close to the 2026 headline.", "Call a winner at 10,000 impressions per ad. Pause the losing headline and keep testing new A headlines."),
+ ("2026 style against data-led", "Run the 2026-style set (P-01 to P-08) and the data-led set (O-01 to O-08) as separate campaigns to the same audience, split evenly. Same landing page and download offer.", "Compare CTR and cost per download at 10,000 impressions per ad. Keep the stronger set and move its best ads into the next refresh."),
  ("Angle", "Demand (O-01), supply (O-02, O-03, O-06), cost (O-04), capital (O-05), Boldt Real Estate (O-07) and priorities (O-08).", "Compare CTR and cost per conversion by angle monthly. Retire the weakest two ads at the first refresh."),
  ("Question on the image", "O-06 is the only ad with a question on the image. 2026 had too few question impressions to judge.", "Directional until it passes 10,000 impressions."),
  ("Document ad against image retargeting", "Both run to the same warm audience. The document ad asks for the form inside LinkedIn. RT-1 sends people to the landing page form.", "Compare cost per named lead after 60 days and give more delivery to the cheaper one."),

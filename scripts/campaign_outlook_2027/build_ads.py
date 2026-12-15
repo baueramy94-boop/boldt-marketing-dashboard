@@ -1,7 +1,9 @@
 """Builds the 2027 Outlook LinkedIn ads: ad markup (templates), ad CSS, and the review page ads.html.
 PNG rendering is done by render_pngs.py from the same templates."""
-import html, hashlib, json, os
+import html, hashlib, json, os, re
 from ad_copy import ADS, SRC, LP
+import classic
+from classic import ADS_P, CSS_P
 
 OUT = os.path.join(os.path.dirname(__file__), "site")
 E = html.escape
@@ -135,6 +137,8 @@ def hb(text, fit, mn, checkh=1):
 
 
 def markup(a):
+    if a["id"].startswith("P-"):
+        return classic.markup_p(a)
     L = a["layout"]
     if L == "hbars":
         n = len(a["bars"]); bh = 110 if n <= 2 else (58 if n <= 3 else 40)
@@ -190,11 +194,17 @@ def markup(a):
 
 
 def fname(a):
+    if a["id"].startswith("P-"):
+        return f'Outlook-2027_LI-Classic-{a["id"].split("-")[1]}-{a["slug"]}_1200x1200'
     return f'Outlook-2027_LI-{"Ad" if a["kind"] == "awareness" else "Retarget"}-{a["id"].split("-")[1]}-{a["slug"]}_1200x1200'
 
 
+def dirkey(a):
+    return "P" if a["id"].startswith("P-") else "O"
+
+
 def base(a):
-    return hashlib.md5((markup(a) + CSS).encode()).hexdigest()[:10]
+    return hashlib.md5((markup(a) + (CSS_P if dirkey(a) == "P" else CSS)).encode()).hexdigest()[:10]
 
 
 PAGE_CSS = open(os.path.join(os.path.dirname(__file__), "page.css")).read()
@@ -202,12 +212,12 @@ PAGE_CSS = open(os.path.join(os.path.dirname(__file__), "page.css")).read()
 
 def card(a):
     fid = fname(a); kind = "Awareness" if a["kind"] == "awareness" else "Retargeting"
-    alt = E(a["h1"])
+    alt = E(re.sub(r"<[^>]+>", "", a["h1"]))
     dest = "Landing page form" if a["kind"] == "awareness" else ("Landing page form" if a["id"] == "RT-1" else "Landing page, contact section")
     btn = "Download" if a["id"] != "RT-2" else "Learn more"
-    return f'''<article class="ad" data-id="{a["id"]}" data-dir="O" data-ad="{a["id"].replace('-', '')}" data-dirname="2027 Outlook" data-kind="{a["kind"]}" data-label="{a["id"]} · {E(a["angle"])}" data-file="{fid}" data-png="ads/{fid}.png" data-base="{base(a)}">
+    return f'''<article class="ad" data-id="{a["id"]}" data-dir="{dirkey(a)}" data-ad="{a["id"].replace('-', '')}" data-dirname="{"2026 style" if dirkey(a) == "P" else "Data-led"}" data-kind="{a["kind"]}" data-label="{a["id"]} · {E(a["angle"])}" data-file="{fid}" data-png="ads/{fid}.png" data-base="{base(a)}">
   <div class="shot" title="Click to enlarge"><img src="ads/{fid}.png" alt="{alt}" loading="lazy"><div class="live" hidden></div></div>
-  <div class="meta"><span class="tag">{a["id"]} · {E(a["angle"])} · {kind}</span>
+  <div class="meta"><span class="tag">{a["id"]} · {E(a["angle"])} · {"2026 style" if dirkey(a) == "P" else kind}</span>
     <p class="why"><b>Why this ad:</b> {E(a["why"])}</p>
     <dl><dt>Intro text</dt><dd><span class="v">A</span><span data-c="intro_a">{E(a["intro_a"])}</span><span class="cc" hidden></span></dd><dd><span class="v">B</span><span data-c="intro_b">{E(a["intro_b"])}</span><span class="cc" hidden></span></dd>
     <dt>Headline</dt><dd><span class="v">A</span><span data-c="head_a">{E(a["head_a"])}</span><span class="cc" hidden></span></dd><dd><span class="v">B</span><span data-c="head_b">{E(a["head_b"])}</span><span class="cc" hidden></span></dd>
@@ -223,18 +233,21 @@ def card(a):
 
 def page():
     aw = [a for a in ADS if a["kind"] == "awareness"]; rt = [a for a in ADS if a["kind"] == "retargeting"]
-    tpls = "".join(f'<template id="t-O-{a["id"].replace("-", "")}">{markup(a)}</template>' for a in ADS)
+    tpls = "".join(f'<template id="t-{dirkey(a)}-{a["id"].replace("-", "")}">{markup(a)}</template>' for a in ADS_P + ADS)
     return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>2027 Healthcare Real Estate Outlook: LinkedIn ads</title>
 <link rel="stylesheet" href="live/fonts.css">
 <style>{PAGE_CSS}</style></head>
 <body data-review-key="outlook-2027" data-review-api="/api/campaigns" data-edit-api="/api/campaign-edit">
-<header class="top"><div class="in"><a href="/index.html#campaigns">&larr; Campaigns</a><div><h1>2027 Healthcare Real Estate Outlook &middot; LinkedIn ads</h1><p>Eight awareness ads and two retargeting ads, all built to drive downloads of the outlook. Each card shows why the ad is in the set. Click any intro text or headline to edit it, or type a change under an ad and AI updates the wording. Changes save for everyone.</p></div></div></header>
+<header class="top"><div class="in"><a href="/index.html#campaigns">&larr; Campaigns</a><div><h1>2027 Healthcare Real Estate Outlook &middot; LinkedIn ads</h1><p>Two awareness sets (a 2026-style set and a data-led set) and two retargeting ads, all built to drive downloads of the outlook. Each card shows why the ad is in the set. Click any intro text or headline to edit it, or type a change under an ad and AI updates the wording. Changes save for everyone.</p></div></div></header>
 <div class="rbar"><div class="in"><label>Your name <input id="rvName" type="text" autocomplete="name" placeholder="Reviewer name"></label>
 <span class="cnt"><span><b id="cOk">0</b> approved</span><span><b id="cCh">0</b> need changes</span><span><b id="cP">0</b> not reviewed</span><span><b id="cRm">0</b> removed</span></span>
-<span class="jump"><a href="#awareness">Awareness</a><a href="#retargeting">Retargeting</a><a href="#document">Document ad</a><a href="plan.html" target="_blank" rel="noopener">Campaign plan</a></span>
+<span class="jump"><a href="#classic">2026 style</a><a href="#awareness">Data-led</a><a href="#retargeting">Retargeting</a><a href="#document">Document ad</a><a href="plan.html" target="_blank" rel="noopener">Campaign plan</a></span>
 <button type="button" class="tbtn" id="dlAll">Download all ads (ZIP)</button><span class="sync" id="sync" aria-live="polite"></span></div></div>
-<main><section class="group" id="awareness"><div class="gh"><h2>Awareness ads</h2><p>Single-image ads for cold healthcare audiences. Headline A states a finding from the outlook. Headline B is the same on every ad and names the outlook, like the 2026 ads did, so the two campaigns test one thing.</p>
+<main><section class="group" id="classic"><div class="gh"><h2>2026-style ads</h2><p>The look and voice of the 2026 outlook ads (Montserrat, bold key phrase, white logo top left, photo bands and outline buttons), with 2027 numbers. Headline A is the 2026 headline updated: "View Our 2027 Healthcare Real Estate Outlook." Every ad asks for the download.</p>
+  <div class="links"><a href="landing-page.html" target="_blank" rel="noopener">Landing page</a></div></div>
+  <div class="grid">{"".join(card(a) for a in ADS_P)}</div></section>
+<section class="group" id="awareness"><div class="gh"><h2>Data-led ads</h2><p>Single-image ads for cold healthcare audiences, in the newer Boldt look. Headline A states a finding from the outlook. Headline B is the same on every ad and names the outlook, like the 2026 ads did, so the two campaigns test one thing.</p>
   <div class="links"><a href="landing-page.html" target="_blank" rel="noopener">Landing page</a></div></div>
   <div class="grid">{"".join(card(a) for a in aw)}</div></section>
 <section class="group" id="retargeting"><div class="gh"><h2>Retargeting ads</h2><p>Shown only to people who engaged with the awareness ads or visited the landing page, and to the target account list. Direct asks run here only.</p></div>
@@ -243,6 +256,7 @@ def page():
   <div class="doc">{DOC_HTML}</div></section></main>
 <div id="zoom" hidden><div class="zin"></div></div>
 <script type="text/plain" data-adcss="O">{CSS}</script>
+<script type="text/plain" data-adcss="P">{CSS_P}</script>
 {tpls}
 <script src="live/html-to-image.js"></script>
 <script src="live/review.js"></script>
@@ -255,6 +269,7 @@ DOC_HTML = "".join(f'<div class="drow"><b>{E(k)}</b><div>{v}</div></div>' for k,
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
     open(os.path.join(OUT, "ads.html"), "w").write(page())
-    json.dump({a["id"]: {"file": fname(a), "base": base(a), "tpl": markup(a)} for a in ADS}, open(os.path.join(os.path.dirname(__file__), "ads.json"), "w"))
+    json.dump({a["id"]: {"file": fname(a), "base": base(a), "tpl": markup(a), "css": dirkey(a)} for a in ADS_P + ADS}, open(os.path.join(os.path.dirname(__file__), "ads.json"), "w"))
     open(os.path.join(os.path.dirname(__file__), "ad.css"), "w").write(CSS)
-    print("ok", len(ADS))
+    open(os.path.join(os.path.dirname(__file__), "ad_p.css"), "w").write(CSS_P)
+    print("ok", len(ADS) + len(ADS_P))

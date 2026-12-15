@@ -39,6 +39,7 @@ Rules for this campaign:
 - Headlines state a fact or a point of view. Do not turn an awareness ad into a request for a meeting.
 - Healthcare only. Never mention senior living.
 - Keep headlines high level and about real estate (demand, space, supply, capital, cost). The goal of every awareness ad is a download of the outlook. Do not narrow an ad to a single service line or a detailed reimbursement rule.
+- Ads with ids starting "P-" match the 2026 outlook ads: Montserrat light text with one bold key phrase. In those ads <em>...</em> marks the bold phrase (it is set bold, not italic). Keep one bold phrase per headline. Their headline A is "View Our 2027 Healthcare Real Estate Outlook" and their intro text may end with one emoji and an arrow, as in 2026.
 - No semicolons.`;
 
 const GENERAL_RULES = `Campaign: LinkedIn ads from Boldt Real Estate. Use only facts that are already in the ad.`;

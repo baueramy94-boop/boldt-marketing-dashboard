@@ -5,7 +5,7 @@ from playwright.async_api import async_playwright
 HERE = os.path.dirname(os.path.abspath(__file__)); SITE = os.path.join(HERE, "site")
 rv = open(os.path.join(SITE, "live/review.js")).read()
 FIT = rv[rv.index("var SKIP="):rv.index("  /* ---------------------------------------------------------------- wording */")]
-ADS = json.load(open(os.path.join(HERE, "ads.json"))); CSS = open(os.path.join(HERE, "ad.css")).read()
+ADS = json.load(open(os.path.join(HERE, "ads.json"))); CSSM = {"O": open(os.path.join(HERE, "ad.css")).read(), "P": open(os.path.join(HERE, "ad_p.css")).read()}
 only = sys.argv[1:]
 
 HARNESS = """<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="live/fonts.css">
@@ -13,7 +13,7 @@ HARNESS = """<!doctype html><html><head><meta charset="utf-8"><link rel="stylesh
 <script>""" + FIT + """
 window.draw=async function(css,tpl){const host=document.getElementById('host');const root=host.shadowRoot||host.attachShadow({mode:'open'});
  root.innerHTML='';const st=document.createElement('style');st.textContent=css;root.appendChild(st);const w=document.createElement('div');w.innerHTML=tpl;root.appendChild(w.firstChild);
- await Promise.all([document.fonts.load("800 40px Archivo"),document.fonts.load("600 40px Archivo"),document.fonts.load("400 40px Archivo")]);await document.fonts.ready;
+ await Promise.all([document.fonts.load("800 40px Archivo"),document.fonts.load("600 40px Archivo"),document.fonts.load("400 40px Archivo"),document.fonts.load("300 40px Montserrat"),document.fonts.load("700 40px Montserrat"),document.fonts.load("italic 500 40px Montserrat")]);await document.fonts.ready;
  const ad=root.querySelector('.ad');await Promise.all([...ad.querySelectorAll('img')].map(i=>i.complete?0:new Promise(r=>{i.onload=r;i.onerror=r})));
  const bg=[...ad.querySelectorAll('.ph')].map(p=>{const u=(p.style.backgroundImage.match(/url\\("?(.*?)"?\\)/)||[])[1];return u?new Promise(r=>{const i=new Image();i.onload=r;i.onerror=r;i.src=u}):0});await Promise.all(bg);
  fit(ad);
@@ -40,7 +40,7 @@ async def main():
         await pg.goto("http://127.0.0.1:8791/_harness.html")
         for k, a in ADS.items():
             if only and k not in only: continue
-            r = await pg.evaluate("([c,t])=>draw(c,t)", [CSS, a["tpl"]])
+            r = await pg.evaluate("([c,t])=>draw(c,t)", [CSSM[a.get("css", "O")], a["tpl"]])
             await pg.locator("#host").screenshot(path=os.path.join(SITE, "ads", a["file"] + ".png"))
             print(k, [h["size"] + ("" if h["fits"] else " OVERFLOW") for h in r["hb"]], "singles:", r["issues"] or "-", "over:", r["over"] or "-")
         print("errors", errs); await b.close()
