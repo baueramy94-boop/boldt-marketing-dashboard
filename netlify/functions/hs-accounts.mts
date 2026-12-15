@@ -21,6 +21,7 @@ import { getStore } from "@netlify/blobs";
 const API = "https://api.hubapi.com";
 const REPS = [{ id: "128093036", name: "Chris White" }, { id: "86474451", name: "Heidi Lau" }];
 const DAY = 864e5, BUDGET_MS = 7500;
+const RFP_SEED: Record<string, string> = { "15571541797": "rfp", "8827783200": "rfp", "917187127": "proposal" }; // same list as sales-companies.mts
 const TTL = { meet: 60 * 60e3, out: 30 * 60e3, tasks: 15 * 60e3, co: 12 * 3600e3 };
 const TASK_TYPE: Record<string, string> = { CALL: "Call", EMAIL: "Email", TODO: "To-do", MEETING: "Meeting", LINKED_IN: "LinkedIn", LINKED_IN_MESSAGE: "LinkedIn", LINKED_IN_CONNECT: "LinkedIn" };
 const WORKING = new Set(["IN_PROGRESS", "WAITING", "DEFERRED"]);
@@ -119,6 +120,13 @@ export default async (req: Request) => {
     (out?.emails || []).forEach((x: any) => { if (!x.co.length) { un.emails++; return; } x.co.forEach((id: string) => at(id).e.push([dayCT(x.t), x.r])); });
     (tasks?.items || []).forEach((x: any) => { if (!x.t) return; if (!x.co.length) { un.tasks++; return; } x.co.forEach((id: string) => at(id).t.push(x.w ? [dayCT(x.t), x.r, x.ty, "w"] : [dayCT(x.t), x.r, x.ty])); });
     if (!meet || !out || !tasks) partial = partial || !health.length;
+
+    // 4b. Companies with an open RFP or proposal always show, even with no recent activity (see sales-companies.mts).
+    try {
+      const st: any = (await getStore({ name: "sales-companies", consistency: "strong" }).get("status", { type: "json" })) || {};
+      const ids2 = new Set(Object.keys(RFP_SEED)); Object.entries(st).forEach(([id, v]: any) => (v && v.s ? ids2.add(id) : ids2.delete(id)));
+      ids2.forEach((id) => at(id));
+    } catch (e: any) { health.push(`RFP and proposal statuses could not be read (${String(e?.message || e).slice(0, 120)}).`); }
 
     // 5. Company names (saved for 12 hours; only companies not seen before are looked up).
     const coIds = Object.keys(C);

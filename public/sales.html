@@ -453,13 +453,18 @@ th[aria-sort="ascending"] .th-sort,th[aria-sort="descending"] .th-sort{color:var
 tr.acc-nudge>td{background:var(--warn-bg)}tr.acc-nudge>td:first-child{box-shadow:inset 3px 0 0 var(--warn)}
 td.acc-co small .chip{margin-top:4px;font-size:11px}
 .kpi-btn{font:inherit;color:inherit;text-align:left;cursor:pointer;border:1px solid var(--line)}.kpi-btn:hover,.kpi-btn.on{border-color:var(--warn);box-shadow:inset 0 3px 0 var(--warn)}.kpi-btn:focus-visible{outline:2px solid var(--yellow)}
-.nw-chip{border:0;cursor:pointer;font-family:inherit}.nw-chip:hover{filter:brightness(.95)}.nw-chip:focus-visible,.acc-rm:focus-visible{outline:2px solid var(--yellow);outline-offset:2px}
+.nw-open{all:unset;cursor:pointer;display:inline-flex;flex-wrap:wrap;gap:4px}.nw-open:hover .chip{filter:brightness(.94)}.nw-open:focus-visible,.acc-rm:focus-visible{outline:2px solid var(--yellow);outline-offset:2px;border-radius:999px}
+.chip.rf-o{background:var(--navy);color:var(--yellow)}.chip.rf-p{background:var(--good-bg);color:var(--good)}
+.kpi-rfp:hover,.kpi-rfp.on{border-color:var(--navy);box-shadow:inset 0 3px 0 var(--navy)}
+.acc-rfp{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-bottom:14px}
+.acc-add{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}.acc-add input{font:inherit;font-size:13.5px;padding:5px 9px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink);min-width:270px}
+.chip.nk-s{background:var(--navy);color:#fff}.chip.nk-h{background:var(--surface);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--navy)}.chip.nk-p{background:var(--yellow);color:#1B1B1B}
 .acc-rm{all:unset;cursor:pointer;width:24px;height:24px;display:inline-grid;place-items:center;border-radius:6px;color:var(--muted);font-size:17px;line-height:1}.acc-rm:hover{background:var(--bad-bg);color:var(--bad)}
 .acc-news{margin-bottom:14px}.acc-news h4{margin:0 0 6px;font-size:13px}.acc-news .nw{background:var(--surface)}
 .acc-hid{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px;max-width:640px}.acc-hid li{display:flex;justify-content:space-between;gap:12px;align-items:center;font-size:14px}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .nw-list{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:12px}
-.nw{border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:grid;gap:6px;align-content:start}.nw-done{opacity:.6}
+.nw{border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:grid;gap:6px;align-content:start}
 .nw-h,.nw-f{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;justify-content:space-between}.nw-t{font-weight:700;color:var(--ink);text-underline-offset:3px}.nw p{margin:0;font-size:13.5px;color:var(--muted);text-wrap:pretty}.nw-f{font-size:13px;margin-top:2px}
 .acc-t td.l,.acc-t th{white-space:normal}.acc-t td.acc-co{min-width:200px}
 tr.acc-d>td{background:var(--soft);padding:14px 16px;text-align:left;white-space:normal}
@@ -653,7 +658,7 @@ function emailOpen(subject){emailOpen.from=document.activeElement;
   }).catch(()=>{body.innerHTML=`<p class="note">The emails didn't load. Close this and try again.</p>`;});}
 
 /* ---------- Companies: meetings in the past 12 months, recent outreach, what's scheduled (hs-accounts) ---------- */
-let ACC=null, ACC_ERR="", ACC_TRY=0, ACC_WIN=30, ACC_REP="team", ACC_FILTER="all", ACC_SORT="lastMeet", ACC_DIR=-1, ACC_Q="", NEWS=null, NEWS_DONE={}, HIDDEN={}, HIDDEN_OPEN=false, ACC_OPEN=new Set(), ACC_ALL=false;
+let ACC=null, ACC_ERR="", ACC_TRY=0, ACC_WIN=30, ACC_REP="team", ACC_FILTER="all", ACC_SORT="lastMeet", ACC_DIR=-1, ACC_Q="", NEWS=null, STATUS={}, ADD_MSG="", HIDDEN={}, HIDDEN_OPEN=false, ACC_OPEN=new Set(), ACC_ALL=false;
 function accLoad(fresh){accLoad.busy=true;fetch(`/api/hs-accounts${fresh?"?fresh=1":""}`,{cache:"no-store"}).then(r=>r.json()).then(j=>{
     if(j.ready===false){ACC_ERR="This turns on when HubSpot is connected.";} else if(!j.ok){ACC_ERR="Company activity didn't load from HubSpot. Refresh to try again.";} else {ACC=j;ACC_ERR="";}
     if(ACC&&ACC.partial&&ACC_TRY<20){ACC_TRY++;setTimeout(()=>accLoad(),2200);}
@@ -671,11 +676,12 @@ function accRow(c){const ri=ACC_REP==="team"?-1:ACC.reps.findIndex(r=>r.id===ACC
   const lastMeet=held[0]?held[0][0]:"", lastAny=lastOut||c.last||"", touch=[lastMeet,lastAny].sort().pop()||"";
   /* Could use outreach: met in the past 12 months, no meeting, call or 1:1 email inside the chosen window, and no meeting or task ahead. */
   const nudge=held.length>0&&!up.length&&!next.length&&(!touch||touch<since);
-  return {c,m,held,up,cl,em,t,due,next,lastOut,lastAny,touch,nudge,reps,lastMeet,nextMeet:up[0]?up[0][0]:"",nextTask:next[0]||null};}
+  const rfp=(STATUS[c.id]||{}).s||"";
+  return {c,m,held,up,cl,em,t,due,next,lastOut,lastAny,touch,nudge,rfp,reps,lastMeet,nextMeet:up[0]?up[0][0]:"",nextTask:next[0]||null};}
 const accList=()=>ACC.companies.filter(c=>!HIDDEN[c.id]);
-function accRows(){let rows=accList().map(accRow).filter(r=>r.m.length||r.up.length||r.cl.length||r.em.length||r.t.length);
+function accRows(){let rows=accList().map(accRow).filter(r=>r.rfp||r.m.length||r.up.length||r.cl.length||r.em.length||r.t.length);
   const q=ACC_Q.trim().toLowerCase(); if(q) rows=rows.filter(r=>`${r.c.n} ${r.c.d} ${r.c.loc}`.toLowerCase().includes(q));
-  const F={all:()=>true,nudge:r=>r.nudge,met:r=>r.held.length>0,sched:r=>r.up.length>0||r.next.length>0,gap:r=>r.held.length>0&&!r.up.length&&!r.next.length,nomeet:r=>!r.held.length&&(r.cl.length||r.em.length)>0,overdue:r=>r.due.length>0,news:r=>newsFor(r.c).length>0,newsopen:r=>newsFor(r.c).some(n=>!NEWS_DONE[n.url])};
+  const F={all:()=>true,pursuit:r=>!!r.rfp,rfp:r=>r.rfp==="rfp",proposal:r=>r.rfp==="proposal",nudge:r=>r.nudge,met:r=>r.held.length>0,sched:r=>r.up.length>0||r.next.length>0,gap:r=>r.held.length>0&&!r.up.length&&!r.next.length,nomeet:r=>!r.held.length&&(r.cl.length||r.em.length)>0,overdue:r=>r.due.length>0,news:r=>newsFor(r.c).length>0,"news-system":r=>newsFor(r.c).some(n=>n.kind==="system"),"news-hospital":r=>newsFor(r.c).some(n=>n.kind==="hospital"),"news-personnel":r=>newsFor(r.c).some(n=>n.kind==="personnel")};
   rows=rows.filter(F[ACC_FILTER]||F.all);
   /* Column sort. Text and numbers sort both ways; rows with no value for the column always sit at the bottom. */
   const V={name:r=>r.c.n.toLowerCase(),held:r=>r.held.length,lastMeet:r=>r.lastMeet,nextMeet:r=>r.nextMeet,calls:r=>r.cl.length,emails:r=>r.em.length,lastOut:r=>r.lastAny,nextTask:r=>r.nextTask?r.nextTask[0]:r.due.length?"0":"",news:r=>{const a=newsFor(r.c);return a.length?a[0].date:"";},rep:r=>r.reps.map(i=>ACC.reps[i].name).join(", ")};
@@ -683,25 +689,32 @@ function accRows(){let rows=accList().map(accRow).filter(r=>r.m.length||r.up.len
   return rows.sort((a,b)=>{const x=v(a),y=v(b);if(empty(x)!==empty(y))return empty(x)?1:-1;const c=typeof x==="number"?x-y:String(x).localeCompare(String(y));return (c*ACC_DIR)||a.c.n.localeCompare(b.c.n);});}
 /* ---------- News on tracked companies: health system news and executive moves from the weekly R&D briefing, matched by company name ---------- */
 const coreName=n=>String(n).toLowerCase().replace(/&/g," and ").replace(/[^a-z0-9' ]+/g," ").replace(/\b(the|inc|llc|corp|corporation|company|co|of|and)\b/g," ").replace(/\s+/g," ").trim();
+/* Three story types: personnel (people moves, awards, speaking), hospital (one hospital, campus or building) and system-wide (the whole health system). */
+const NEWS_KIND={personnel:["Personnel news","nk-p"],hospital:["Hospital news","nk-h"],system:["System-wide news","nk-s"]};
+function newsKind(sec,it){const sc=String(it.scope||"").toLowerCase();if(NEWS_KIND[sc])return sc;if(sec==="people")return "personnel";const t=String(it.title||"").toLowerCase();
+  if(/\b(ceo|cfo|coo|cmo|cno|president|chief [a-z]+ officer|named|appoints?|appointed|retires?|retiring|steps down|resigns?|promoted|honored|award)\b/.test(t)&&!/\b(opens?|plans?|builds?|facility|hospital|campus)\b/.test(t))return "personnel";
+  if(sec==="industry")return "system";
+  return /\b(hospital|medical center|campus|clinic|tower|pavilion|facility|building|surgery center|asc|emergency department|opens?|opened|tops out|breaks ground|bed)\b/.test(t)?"hospital":"system";}
+const RFP={rfp:["Open RFP","rf-o"],proposal:["Proposal submitted","rf-p"]};
+const rfpChip=s=>RFP[s]?`<span class="chip ${RFP[s][1]}">${RFP[s][0]}</span>`:"";
+const kindChip=(k,n)=>`<span class="chip ${NEWS_KIND[k][1]}">${NEWS_KIND[k][0]}${n>1?` (${n})`:""}</span>`;
 function newsLoad(){if(newsLoad.on)return;newsLoad.on=true;
   fetch("data/rnd/index.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(ix=>Promise.all(((ix&&ix.weeks)||[]).slice(0,6).map(w=>fetch(`data/rnd/${w.file}`).then(r=>r.ok?r.json():null).catch(()=>null)))).then(ws=>{
     const seen=new Set(), out=[];
-    (ws||[]).filter(Boolean).forEach(w=>[["people",w.execMoves],["system",w.healthSystems],["system",w.industry]].forEach(([kind,areas])=>(areas||[]).forEach(a=>(a.items||[]).forEach(it=>{
-      if(!it.url||seen.has(it.url))return;seen.add(it.url);out.push({kind,area:a.area||"",title:it.title||"",source:it.source||"",url:it.url,date:it.date||w.weekOf,summary:it.summary||"",text:coreName(`${it.title} ${it.summary}`)});}))));
+    (ws||[]).filter(Boolean).forEach(w=>[["people",w.execMoves],["system",w.healthSystems],["industry",w.industry]].forEach(([sec,areas])=>(areas||[]).forEach(a=>(a.items||[]).forEach(it=>{
+      if(!it.url||seen.has(it.url))return;seen.add(it.url);out.push({kind:newsKind(sec,it),area:a.area||"",title:it.title||"",source:it.source||"",url:it.url,date:it.date||w.weekOf,summary:it.summary||"",text:coreName(`${it.title} ${it.summary}`)});}))));
     NEWS=out.sort((a,b)=>b.date.localeCompare(a.date));
   }).catch(()=>{NEWS=[];}).then(()=>{if(S&&current()==="companies"&&document.activeElement.id!=="acc-q")render(true);});
-  fetch("/api/sales-companies",{cache:"no-store"}).then(r=>r.json()).then(j=>{if(j.ok){HIDDEN=j.hidden||{};if(S&&current()==="companies"&&document.activeElement.id!=="acc-q")render(true);}}).catch(()=>{});
-  fetch("/api/sales-news",{cache:"no-store"}).then(r=>r.json()).then(j=>{if(j.ok){NEWS_DONE=j.done||{};if(S&&current()==="companies"&&document.activeElement.id!=="acc-q")render(true);}}).catch(()=>{});}
+  fetch("/api/sales-companies",{cache:"no-store"}).then(r=>r.json()).then(j=>{if(j.ok){HIDDEN=j.hidden||{};STATUS=j.status||{};if(S&&current()==="companies"&&document.activeElement.id!=="acc-q")render(true);}}).catch(()=>{});
+}
 function newsFor(c){if(!NEWS)return [];if(c._news)return c._news;const k=coreName(c.n);
   /* whole-name match only, and never on a one-word generic name */
   const ok=k.length>=5&&!/^(health|healthcare|medical|hospital|clinic|care|children's health|community health)$/.test(k);
   const re=ok?new RegExp(`(^| )${k.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")}( |$)`):null;
   return c._news=re?NEWS.filter(n=>re.test(n.text)):[];}
 function newsCards(c){const a=newsFor(c);if(!a.length)return "";
-  return `<div class="acc-news"><h4>In the news (${N(a.length)})</h4><ul class="nw-list">${a.map(n=>{const d=NEWS_DONE[n.url];
-    return `<li class="nw${d?" nw-done":""}"><div class="nw-h"><span class="chip ${n.kind==="people"?"warn":""}">${n.kind==="people"?"People news":"System news"}</span><span class="note" style="margin:0">${fdY(n.date)} · ${esc(n.source)}</span></div>
-      <a class="nw-t" href="${esc(n.url)}" target="_blank" rel="noopener">${esc(n.title)}</a><p>${esc(n.summary)}</p>
-      <div class="nw-f">${d?`<span class="note" style="margin:0">Done by ${esc(d.by)}, ${fdY(String(d.at).slice(0,10))}</span><button type="button" class="btn-sm" data-newsdone="${esc(n.url)}" data-v="0">Undo</button>`:`<button type="button" class="btn-sm" data-newsdone="${esc(n.url)}" data-v="1">Mark commented or congratulated</button>`}</div></li>`;}).join("")}</ul>
+  return `<div class="acc-news"><h4>In the news (${N(a.length)})</h4><ul class="nw-list">${a.map(n=>`<li class="nw"><div class="nw-h">${kindChip(n.kind,1)}<span class="note" style="margin:0">${fdY(n.date)} · ${esc(n.source)}</span></div>
+      <a class="nw-t" href="${esc(n.url)}" target="_blank" rel="noopener">${esc(n.title)}</a><p>${esc(n.summary)}</p></li>`).join("")}</ul>
     <p class="note">Matched on the company's name, so check the story is about the right organization before you post.</p></div>`;}
 R.companies=()=>{
   let h=head("Companies","Every company the team met with in the past 12 months, the calls and 1:1 emails sent to it recently, and what is scheduled next.");
@@ -716,6 +729,7 @@ R.companies=()=>{
     ${kpi("Companies with a meeting scheduled",N(sched.length),`${N(sum(sched.map(r=>r.up.length)))} meetings on the calendar`)}
     ${kpi(`Companies reached, past ${ACC_WIN} days`,N(reached.length),`${N(sum(all.map(r=>r.cl.length)))} calls · ${N(sum(all.map(r=>r.em.length)))} 1:1 emails`)}
     ${kpi("Companies with an open task",N(all.filter(r=>r.t.length).length),`${N(sum(all.map(r=>r.next.length)))} due today or later · ${N(sum(all.map(r=>r.due.length)))} past due`)}
+    <button type="button" class="panel kpi kpi-btn kpi-rfp${ACC_FILTER==="pursuit"?" on":""}" id="acc-pursuit" aria-pressed="${ACC_FILTER==="pursuit"}"><div class="l">Open RFPs and proposals</div><div class="v num">${N(all.filter(r=>r.rfp).length)}</div><div class="d">${N(all.filter(r=>r.rfp==="rfp").length)} open RFP · ${N(all.filter(r=>r.rfp==="proposal").length)} proposal submitted. ${ACC_FILTER==="pursuit"?"Showing these. Select to show all.":"Select to show these."}</div></button>
     <button type="button" class="panel kpi kpi-btn${ACC_FILTER==="nudge"?" on":""}" id="acc-nudge" aria-pressed="${ACC_FILTER==="nudge"}"><div class="l">Could use outreach</div><div class="v num">${N(nudge.length)}</div><div class="d">Met in the past 12 months, no contact in ${ACC_WIN} days, nothing scheduled. ${ACC_FILTER==="nudge"?"Showing these. Select to show all.":"Select to show these."}</div></button></div>`;
   /* meetings held by month, past 12 months */
   const yms=[];{let y=+ACC.today.slice(0,4),mo=+ACC.today.slice(5,7);for(let i=0;i<12;i++){yms.unshift(`${y}-${String(mo).padStart(2,"0")}`);mo--;if(!mo){mo=12;y--;}}}
@@ -723,29 +737,32 @@ R.companies=()=>{
   h+=`<div class="panel"><h3>Company meetings held by month, past 12 months</h3><p class="sub">Meetings linked to a company in HubSpot, by rep</p>${legend(ser)}${gbars({labels:yms.map(ym=>MS[+ym.slice(5,7)-1]),series:ser,totals:yms.map((_,i)=>sum(ser.map(x=>x.values[i]))),h:200})}<p class="note">${MONTHS_LONG[+ACC.today.slice(5,7)-1]} is month to date.</p></div>`;
   const rows=accRows(), show=ACC_ALL?rows:rows.slice(0,50);
   const opt=(v,l,cur)=>`<option value="${v}" ${cur===v?"selected":""}>${l}</option>`;
-  h+=`<div class="panel"><h3>Companies (${N(rows.length)})</h3><p class="sub">Select a column heading to sort by it. Select + to see each meeting, call, email, open task and news story for a company. Select × to take a company off this tab. Company names open the record in HubSpot.</p>
+  h+=`<div class="panel"><h3>Companies (${N(rows.length)})</h3><p class="sub">Select a column heading to sort by it. Select + to see each meeting, call, email, open task and news story for a company, and to mark an open RFP or a submitted proposal. Select × to take a company off this tab. Company names open the record in HubSpot.</p>
     <div class="acc-tools"><input type="search" id="acc-q" placeholder="Find a company" value="${esc(ACC_Q)}" aria-label="Find a company">
-      <label class="sel">Show <select id="acc-filter">${opt("all","All companies",ACC_FILTER)}${opt("nudge","Could use outreach",ACC_FILTER)}${opt("newsopen","In the news, not yet acted on",ACC_FILTER)}${opt("news","In the news, all",ACC_FILTER)}${opt("met","Met in the past 12 months",ACC_FILTER)}${opt("sched","Something scheduled",ACC_FILTER)}${opt("gap","Met, nothing scheduled",ACC_FILTER)}${opt("nomeet",`Outreach in the past ${ACC_WIN} days, no meeting yet`,ACC_FILTER)}${opt("overdue","Has a task past due",ACC_FILTER)}</select></label></div>`;
+      <label class="sel">Show <select id="acc-filter">${opt("all","All companies",ACC_FILTER)}${opt("pursuit","Open RFP or proposal",ACC_FILTER)}${opt("rfp","Open RFP",ACC_FILTER)}${opt("proposal","Proposal submitted",ACC_FILTER)}${opt("nudge","Could use outreach",ACC_FILTER)}${opt("news","In the news",ACC_FILTER)}${opt("news-system","System-wide news",ACC_FILTER)}${opt("news-hospital","Hospital news",ACC_FILTER)}${opt("news-personnel","Personnel news",ACC_FILTER)}${opt("met","Met in the past 12 months",ACC_FILTER)}${opt("sched","Something scheduled",ACC_FILTER)}${opt("gap","Met, nothing scheduled",ACC_FILTER)}${opt("nomeet",`Outreach in the past ${ACC_WIN} days, no meeting yet`,ACC_FILTER)}${opt("overdue","Has a task past due",ACC_FILTER)}</select></label></div>`;
   const li=(a,fn)=>a.length?`<ul>${a.map(fn).join("")}</ul>`:`<p class="note" style="margin:0">None.</p>`;
   const body=show.map(r=>{const c=r.c, open=ACC_OPEN.has(c.id), nt=r.nextTask;
-    let tr=`<tr class="${r.nudge?"acc-nudge":""}"><td class="l acc-co"><button type="button" class="acc-x" data-accopen="${esc(c.id)}" aria-expanded="${open}" aria-label="${open?"Hide":"Show"} detail for ${esc(c.n)}">${open?"−":"+"}</button><span>${coName(c.n,c.id)}${c.loc?`<small>${esc(c.loc)}</small>`:""}${r.nudge?`<small><span class="chip warn">Could use outreach</span></small>${r.touch?`<small style="white-space:nowrap">Last contact ${ago(r.touch)}</small>`:""}`:""}</span></td>
+    let tr=`<tr class="${r.nudge?"acc-nudge":""}"><td class="l acc-co"><button type="button" class="acc-x" data-accopen="${esc(c.id)}" aria-expanded="${open}" aria-label="${open?"Hide":"Show"} detail for ${esc(c.n)}">${open?"−":"+"}</button><span>${coName(c.n,c.id)}${c.loc?`<small>${esc(c.loc)}</small>`:""}${r.rfp?`<small>${rfpChip(r.rfp)}</small>`:""}${r.nudge?`<small><span class="chip warn">Could use outreach</span></small>${r.touch?`<small style="white-space:nowrap">Last contact ${ago(r.touch)}</small>`:""}`:""}</span></td>
       <td>${N(r.held.length)}</td><td class="l">${r.lastMeet?`${fdY(r.lastMeet)} <span class="note" style="margin:0">${ago(r.lastMeet)}</span>`:"–"}</td>
       <td class="l">${r.nextMeet?`<span class="chip good">${fdY(r.nextMeet)}</span>`:"–"}</td>
       <td>${N(r.cl.length)}</td><td>${N(r.em.length)}</td>
       <td class="l">${r.lastOut?`${fdY(r.lastOut)} <span class="note" style="margin:0">${ago(r.lastOut)}</span>`:c.last?`${fdY(c.last)} <span class="note" style="margin:0">last contact</span>`:"–"}</td>
       <td class="l">${nt?`${esc(nt[2])}, ${fdY(nt[0])}`:r.due.length?"":"–"}${r.next.length>1?` <span class="note" style="margin:0">+${r.next.length-1} more</span>`:""}${r.due.length?` <span class="chip warn">${N(r.due.length)} past due</span>`:""}</td>
-      <td class="l">${(()=>{const a=newsFor(c), o=a.filter(n=>!NEWS_DONE[n.url]).length;return a.length?`<button type="button" class="chip nw-chip ${o?"warn":""}" data-accnews="${esc(c.id)}" title="${esc(a[0].title)}">${o?plw(o,"story").replace("storys","stories"):"Done"}</button>`:"–";})()}</td>
+      <td class="l">${(()=>{const a=newsFor(c);if(!a.length)return "–";const ks=["system","hospital","personnel"].filter(k=>a.some(n=>n.kind===k));
+        return `<button type="button" class="nw-open" data-accnews="${esc(c.id)}" title="${esc(a[0].title)}" aria-label="${plw(a.length,"news stor").replace("stors","stories").replace("stor","story")} for ${esc(c.n)}">${ks.map(k=>kindChip(k,a.filter(n=>n.kind===k).length)).join("")}</button>`;})()}</td>
       <td class="l">${r.reps.map(rn).join(", ")}</td>
       <td><button type="button" class="acc-rm" data-accrm="${esc(c.id)}" data-n="${esc(c.n)}" aria-label="Remove ${esc(c.n)} from this table" title="Remove from this table">×</button></td></tr>`;
-    if(open) tr+=`<tr class="acc-d"><td colspan="11">${newsCards(c)}<div class="acc-cols">
+    if(open) tr+=`<tr class="acc-d"><td colspan="11"><div class="acc-rfp"><label class="sel">RFP or proposal <select data-accstatus="${esc(c.id)}"><option value="" ${!r.rfp?"selected":""}>None</option><option value="rfp" ${r.rfp==="rfp"?"selected":""}>Open RFP</option><option value="proposal" ${r.rfp==="proposal"?"selected":""}>Proposal submitted</option></select></label>${r.rfp&&STATUS[c.id]?`<span class="note" style="margin:0">Set by ${esc(STATUS[c.id].by||"someone")}, ${fdY(String(STATUS[c.id].at).slice(0,10))}</span>`:""}</div>${newsCards(c)}<div class="acc-cols">
       <div><h4>Meetings, past 12 months (${N(r.m.length)})</h4>${li(r.m,x=>`<li><b>${fdY(x[0])}</b><span>${rn(x[1])}${x[2]==="ns"?" · no-show":""}</span></li>`)}</div>
       <div><h4>Calls and 1:1 emails, past ${ACC_WIN} days (${N(r.cl.length+r.em.length)})</h4>${li([...r.cl.map(x=>[x[0],x[1],"Call"]),...r.em.map(x=>[x[0],x[1],"1:1 email"])].sort((a,b)=>b[0].localeCompare(a[0])).slice(0,25),x=>`<li><b>${fdY(x[0])}</b><span>${x[2]} · ${rn(x[1])}</span></li>`)}${r.cl.length+r.em.length>25?`<p class="note">Showing the 25 most recent.</p>`:""}</div>
       <div><h4>Scheduled (${N(r.up.length+r.t.length)})</h4>${li([...r.up.map(x=>[x[0],x[1],"Meeting",""]),...r.t.map(x=>[x[0],x[1],`${x[2]} task`,x[3]==="w"?"in progress or waiting":x[0]<ACC.today?"past due":""])].sort((a,b)=>a[0].localeCompare(b[0])),x=>`<li><b>${fdY(x[0])}</b><span>${esc(x[2])} · ${rn(x[1])}${x[3]?` · ${x[3]}`:""}</span></li>`)}</div></div></td></tr>`;
     return tr;}).join("");
   h+=rows.length?`<div class="tbl-wrap"><table class="acc-t"><thead><tr>${[["name","Company",1],["held","Meetings, 12 months",0],["lastMeet","Last meeting",1],["nextMeet","Next meeting",1],["calls",`Calls, ${ACC_WIN} days`,0],["emails",`1:1 emails, ${ACC_WIN} days`,0],["lastOut","Last outreach",1],["nextTask","Next task",1],["news","News",1],["rep","Rep",1]].map(([k,l,left])=>`<th class="${left?"l":""}" aria-sort="${ACC_SORT===k?(ACC_DIR>0?"ascending":"descending"):"none"}"><button type="button" class="th-sort" data-accsort="${k}">${l}<span aria-hidden="true">${ACC_SORT===k?(ACC_DIR>0?" ▲":" ▼"):""}</span></button></th>`).join("")}<th><span class="sr-only">Remove</span></th></tr></thead><tbody>${body}</tbody></table></div>${rows.length>show.length?`<p style="margin-top:12px"><button type="button" class="btn-sm" id="acc-all">Show all ${N(rows.length)} companies</button></p>`:""}`:`<p class="note">No companies match.</p>`;
+  h+=`<div class="acc-add"><label class="sel">Mark a company that isn't listed <input type="text" id="acc-add-id" placeholder="Paste its HubSpot company link" aria-label="HubSpot company link"></label>
+    <label class="sel">as <select id="acc-add-s"><option value="rfp">Open RFP</option><option value="proposal">Proposal submitted</option></select></label><button type="button" class="btn-sm" id="acc-add-go">Add</button>${ADD_MSG?`<span class="note" style="margin:0" role="status">${esc(ADD_MSG)}</span>`:""}</div>`;
   const hid=Object.entries(HIDDEN).sort((a,b)=>String(a[1].n).localeCompare(String(b[1].n)));
   if(hid.length) h+=`<p style="margin-top:14px"><button type="button" class="btn-sm" id="acc-hid" aria-expanded="${HIDDEN_OPEN}">${HIDDEN_OPEN?"Hide":"Show"} removed companies (${N(hid.length)})</button></p>${HIDDEN_OPEN?`<ul class="acc-hid">${hid.map(([id,x])=>`<li><span><b>${esc(x.n||"Company")}</b> <span class="note" style="margin:0">removed by ${esc(x.by||"someone")}, ${fdY(String(x.at).slice(0,10))}</span></span><button type="button" class="btn-sm" data-accrestore="${esc(id)}">Put back</button></li>`).join("")}</ul>`:""}`;
-  h+=`</div><p class="sec-note">Meetings count by start date and leave out canceled meetings; held leaves out no-shows. Calls leave out inbound and canceled calls. Emails are 1:1 emails the rep sent. Open tasks are tasks not marked completed that were due in the past 30 days or are due later. Last outreach looks back 90 days; older dates come from the company's last contact date in HubSpot. An activity linked to more than one company counts for each. News comes from the weekly R&D briefing and is matched on the company's name. A removed company is left out of every number on this tab for everyone, until someone puts it back. Could use outreach marks a company the team met in the past 12 months that has had no meeting, call or 1:1 email in the past ${ACC_WIN} days and has no meeting or task ahead.</p>`;
+  h+=`</div><p class="sec-note">Meetings count by start date and leave out canceled meetings; held leaves out no-shows. Calls leave out inbound and canceled calls. Emails are 1:1 emails the rep sent. Open tasks are tasks not marked completed that were due in the past 30 days or are due later. Last outreach looks back 90 days; older dates come from the company's last contact date in HubSpot. An activity linked to more than one company counts for each. News comes from the weekly R&D briefing and is matched on the company's name. Each story is labeled system-wide (the whole health system), hospital (one hospital, campus or building) or personnel (people). A company marked Open RFP or Proposal submitted always shows here, even with no recent activity; the mark is set on this tab, not read from HubSpot. A removed company is left out of every number on this tab for everyone, until someone puts it back. Could use outreach marks a company the team met in the past 12 months that has had no meeting, call or 1:1 email in the past ${ACC_WIN} days and has no meeting or task ahead.</p>`;
   if(ACC.partial) h+=`<p class="note" aria-live="polite">Still loading from HubSpot. This fills in on its own.</p>`;
   if(HEALTH&&ACC.health&&ACC.health.length) h+=`<div class="panel"><h3>Data health, Companies tab (Amy only)</h3><ul>${ACC.health.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`;
   return h;};
@@ -760,10 +777,15 @@ function accWire(){const rr=()=>render(true);
   document.querySelectorAll("[data-accrm]").forEach(b=>b.addEventListener("click",()=>{b.disabled=true;ACC_OPEN.delete(b.dataset.accrm);hidePost(b.dataset.accrm,b.dataset.n,true);}));
   document.querySelectorAll("[data-accrestore]").forEach(b=>b.addEventListener("click",()=>{b.disabled=true;hidePost(b.dataset.accrestore,"",false);}));
   document.querySelectorAll("[data-accnews]").forEach(b=>b.addEventListener("click",()=>{const id=b.dataset.accnews;ACC_OPEN.has(id)?ACC_OPEN.delete(id):ACC_OPEN.add(id);rr();const n=document.querySelector(`[data-accnews="${id}"]`);if(n)n.focus();}));
+  const setStatus=(id,status)=>fetch("/api/sales-companies",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({id,status})}).then(r=>r.json()).then(j=>{if(!j.ok)throw 0;STATUS=j.status||{};return true;}).catch(()=>false);
+  document.querySelectorAll("[data-accstatus]").forEach(x=>x.addEventListener("change",()=>{x.disabled=true;setStatus(x.dataset.accstatus,x.value).then(rr);}));
+  const ps=document.getElementById("acc-pursuit"); if(ps)ps.addEventListener("click",()=>{ACC_FILTER=ACC_FILTER==="pursuit"?"all":"pursuit";ACC_ALL=false;rr();});
+  const ag=document.getElementById("acc-add-go"); if(ag)ag.addEventListener("click",()=>{const v=document.getElementById("acc-add-id").value.trim(), m=v.match(/record\/0-2\/(\d+)/)||v.match(/^(\d{5,20})$/);
+    if(!m){ADD_MSG="Paste the company's HubSpot link, for example https://app.hubspot.com/contacts/4587932/record/0-2/123.";rr();return;}
+    ag.disabled=true;setStatus(m[1],document.getElementById("acc-add-s").value).then(ok=>{ADD_MSG=ok?(ACC.companies.some(c=>c.id===m[1])?"Marked.":"Marked. The company appears here in a moment."):"That didn't save. Try again.";if(ok&&!ACC.companies.some(c=>c.id===m[1]))accLoad(true);rr();});});
   const hb=document.getElementById("acc-hid"); if(hb)hb.addEventListener("click",()=>{HIDDEN_OPEN=!HIDDEN_OPEN;rr();});
   const ng=document.getElementById("acc-nudge");
   if(ng)ng.addEventListener("click",()=>{ACC_FILTER=ACC_FILTER==="nudge"?"all":"nudge";ACC_ALL=false;rr();});
-  document.querySelectorAll("[data-newsdone]").forEach(b=>b.addEventListener("click",()=>{b.disabled=true;fetch("/api/sales-news",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({url:b.dataset.newsdone,done:b.dataset.v==="1"})}).then(r=>r.json()).then(j=>{if(j.ok)NEWS_DONE=j.done||{};}).catch(()=>{}).then(rr);}));
   if(al)al.addEventListener("click",()=>{ACC_ALL=true;rr();});
   if(q)q.addEventListener("input",()=>{ACC_Q=q.value;const pos=q.selectionStart;rr();const n=document.getElementById("acc-q");if(n){n.focus();n.setSelectionRange(pos,pos);}});}
 

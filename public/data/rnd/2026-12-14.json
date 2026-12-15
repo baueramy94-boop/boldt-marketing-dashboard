@@ -113,7 +113,8 @@
      "url": "https://www.beckersasc.com/new-asc-development/nyu-langone-continues-outpatient-expansion-with-162k-square-foot-facility/",
      "date": "2026-12-11",
      "summary": "NYU Langone opened a 162,000 square foot ambulatory care center in Manhasset, N.Y., with eight operating rooms, 42 pre- and postoperative bays and more than 70 exam rooms. It offers cardiology, gastroenterology, orthopedics, pulmonary medicine and radiology. The system runs more than 170 outpatient locations across Long Island.",
-     "takeaway": "Large ambulatory buildings now combine surgery, imaging and specialty clinics under one roof. Planning that mix, and how to fund it, is the kind of project Boldt develops."
+     "takeaway": "Large ambulatory buildings now combine surgery, imaging and specialty clinics under one roof. Planning that mix, and how to fund it, is the kind of project Boldt develops.",
+     "scope": "hospital"
     },
     {
      "title": "Broward Health tops out new medical office building in Fort Lauderdale",
@@ -121,7 +122,8 @@
      "url": "https://southfloridahospitalnews.com/2026/12/10/broward-health-medical-center-raises-the-final-beam-on-its-new-medical-office-building-with-topping-out-ceremony-in-fort-lauderdale/",
      "date": "2026-12-10",
      "summary": "Broward Health placed the final beam on an eight-story, 188,000 square foot medical office building across from Broward Health Medical Center, with 129 exam rooms that can expand to 237. A seven-story garage with nearly 700 spaces is part of the project. Completion is expected in 2027, with Concord Healthcare Development and Remedy Medical Properties as partners.",
-     "takeaway": "This is a hospital-adjacent medical office building delivered with development partners. It is a useful example for systems deciding whether to build on campus and how to share the cost."
+     "takeaway": "This is a hospital-adjacent medical office building delivered with development partners. It is a useful example for systems deciding whether to build on campus and how to share the cost.",
+     "scope": "hospital"
     }
    ]
   },
@@ -134,7 +136,8 @@
      "url": "https://businessobserverfl.com/news/2026/dec/12/healthcare-giant-plans-polk-hospital/",
      "date": "2026-12-12",
      "summary": "AdventHealth plans a 120-bed hospital, expandable to 320 beds, on its 42-acre Winter Haven, Fla., campus, with construction starting in early 2027 and completion expected in 2029. The plan includes five operating rooms, a cardiac catheterization lab and a four-story, 80,000 square foot medical office building. In October the system also bought a 43,100 square foot medical office building in Davenport.",
-     "takeaway": "AdventHealth is pairing a new hospital with on-campus medical office space and buying existing buildings nearby. That mix of build and buy is a common question for systems entering a growing market."
+     "takeaway": "AdventHealth is pairing a new hospital with on-campus medical office space and buying existing buildings nearby. That mix of build and buy is a common question for systems entering a growing market.",
+     "scope": "hospital"
     }
    ]
   },
@@ -147,7 +150,8 @@
      "url": "https://www.beckersasc.com/anesthesia/how-this-health-system-slashed-anesthesia-costs-by-71/",
      "date": "2026-12-11",
      "summary": "Meritus Health cut anesthesia operating costs more than 71% by replacing locum staffing with a managed partnership and hired its full CRNA team in 47 days.",
-     "takeaway": "Anesthesia coverage is one of the limits on how fast surgery centers fill. Systems planning ASCs will want a staffing plan before they size the building."
+     "takeaway": "Anesthesia coverage is one of the limits on how fast surgery centers fill. Systems planning ASCs will want a staffing plan before they size the building.",
+     "scope": "system"
     }
    ]
   }
@@ -161,7 +165,8 @@
      "source": "Becker's Hospital Review",
      "url": "https://www.beckershospitalreview.com/hospital-executive-moves/10-recent-hospital-health-system-ceo-moves-21/",
      "date": "2026-12-09",
-     "summary": "Dartmouth Health president and CEO Joanne Conroy, MD, will retire in summer 2027. Matthew Eagens was named CEO of Sutter Solano Medical Center, Nate Mabry, RN, CEO of Providence Little Company of Mary Medical Centers, and Justin Coury CEO of TriStar Centennial Medical Center in Nashville. Jason Ross now leads UT Health Carthage and UT Health Henderson."
+     "summary": "Dartmouth Health president and CEO Joanne Conroy, MD, will retire in summer 2027. Matthew Eagens was named CEO of Sutter Solano Medical Center, Nate Mabry, RN, CEO of Providence Little Company of Mary Medical Centers, and Justin Coury CEO of TriStar Centennial Medical Center in Nashville. Jason Ross now leads UT Health Carthage and UT Health Henderson.",
+     "scope": "personnel"
     },
     {
      "title": "6 recent hospital, health system CEO exits",
@@ -169,7 +174,8 @@
      "url": "https://www.beckershospitalreview.com/hospital-executive-moves/5-recent-hospital-health-system-ceo-exits-3/",
      "date": "2026-12-10",
      "summary": "Care New England named Lisa Colombo, DNP, RN, its CEO, effective Feb. 22. UC Davis Health named Will Cook, previously of Vail Health, as CEO. Christina Mathis left Medical City Healthcare to become president of Ascension Seton Williamson.",
-     "takeaway": "New system CEOs often review strategy and capital plans in their first year, which makes the first months a good time to share Boldt's outpatient and financing content."
+     "takeaway": "New system CEOs often review strategy and capital plans in their first year, which makes the first months a good time to share Boldt's outpatient and financing content.",
+     "scope": "personnel"
     }
    ]
   },
@@ -182,7 +188,8 @@
      "url": "https://www.beckershospitalreview.com/hospital-executive-moves/44-recent-hospital-health-system-executive-moves-2-2/",
      "date": "2026-12-11",
      "summary": "Legacy Health named Andrew Tokar CFO. Adventist HealthCare named Kevin Cargill CFO and Costin Jordache chief strategy officer. Troy Hammett, central region CFO at CommonSpirit Health, is stepping down Jan. 15.",
-     "takeaway": "CFOs and strategy chiefs own the decision on how outpatient buildings get funded. New leaders in these roles are worth adding to LinkedIn targeting and outreach lists."
+     "takeaway": "CFOs and strategy chiefs own the decision on how outpatient buildings get funded. New leaders in these roles are worth adding to LinkedIn targeting and outreach lists.",
+     "scope": "personnel"
     }
    ]
   }
