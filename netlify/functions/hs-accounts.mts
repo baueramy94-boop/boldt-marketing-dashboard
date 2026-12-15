@@ -21,7 +21,7 @@ import { getStore } from "@netlify/blobs";
 const API = "https://api.hubapi.com";
 const REPS = [{ id: "128093036", name: "Chris White" }, { id: "86474451", name: "Heidi Lau" }];
 const DAY = 864e5, BUDGET_MS = 7500;
-const RFP_SEED: Record<string, string> = { "15571541797": "rfp", "8827783200": "rfp", "917187127": "proposal" }; // same list as sales-companies.mts
+const RFP_SEED: Record<string, string> = { "15571541797": "rfp", "8827783200": "rfp", "917187127": "proposal", "40788658193": "proposal" }; // same list as sales-companies.mts
 const TTL = { meet: 60 * 60e3, out: 30 * 60e3, tasks: 15 * 60e3, co: 12 * 3600e3 };
 const TASK_TYPE: Record<string, string> = { CALL: "Call", EMAIL: "Email", TODO: "To-do", MEETING: "Meeting", LINKED_IN: "LinkedIn", LINKED_IN_MESSAGE: "LinkedIn", LINKED_IN_CONNECT: "LinkedIn" };
 const WORKING = new Set(["IN_PROGRESS", "WAITING", "DEFERRED"]);

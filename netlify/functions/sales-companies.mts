@@ -13,7 +13,7 @@ import { getStore } from "@netlify/blobs";
 
 // Starting statuses Amy gave on Dec 15, 2026, by HubSpot company id. Anything saved on the tab replaces these.
 // Keep this list in step with the copy in hs-accounts.mts.
-const SEED: Record<string, string> = { "15571541797": "rfp", "8827783200": "rfp", "917187127": "proposal" };
+const SEED: Record<string, string> = { "15571541797": "rfp", "8827783200": "rfp", "917187127": "proposal", "40788658193": "proposal" };
 const SEED_AT = "2026-12-15T18:00:00.000Z";
 
 const json = (o: unknown, status = 200) =>
