@@ -51,11 +51,9 @@ CHANNELS = [
  ("LinkedIn image ads, awareness", "Reach and first clicks", "11 single-image ads (O-01 to O-11)", "Awareness (cold) and target accounts", 12000, "Jan 12 to Dec 31, push in Jan to Mar and Oct"),
  ("LinkedIn document ad", "Named leads", "The designed outlook PDF with a lead form", "Retargeting (warm)", 7500, "Jan 26 to Dec 31"),
  ("LinkedIn image ads, retargeting", "Form fills and conversations", "RT-1 (download) and RT-2 (talk with our team)", "Retargeting (warm)", 3000, "Jan 26 to Dec 31"),
- ("Google search", "Catch people searching for an outlook", "One ad group in the healthcare development campaign", "Search terms listed in the plan", 2400, "Jan 12 to Dec 31"),
  ("Landing page", "Converts every click", "Summary, three charts, form for the PDF", "All channels", 0, "Live by Jan 8"),
  ("HubSpot email", "Reach known contacts", "Three emails", "Email list", 0, "Jan 12, Feb 9, Mar 9"),
  ("Sales follow-up", "Turn readers into conversations", "Two emails for Chris White to approve", "2026 outlook leads and engaged accounts", 0, "Jan 13 and Jan 27"),
- ("LinkedIn organic", "Extend reach at no cost", "Six company page posts, one per section", "Followers, shared by the sales team", 0, "Weekly, Jan 12 to Feb 16"),
 ]
 
 # ---------------------------------------------------------------- tests
@@ -72,7 +70,6 @@ BUDGET = {
  "LinkedIn image ads, awareness": [1800, 2000, 1500, 1000, 700, 700, 600, 600, 700, 1400, 700, 300],
  "LinkedIn document ad": [400, 1000, 1000, 800, 600, 600, 500, 500, 500, 800, 500, 300],
  "LinkedIn image ads, retargeting": [150, 350, 350, 300, 250, 250, 200, 200, 200, 350, 250, 150],
- "Google search": [200] * 12,
 }
 
 # ---------------------------------------------------------------- KPIs
@@ -84,9 +81,8 @@ KPIS = [
 # ---------------------------------------------------------------- calendar
 CALENDAR = [
  ("Dec 15 to Jan 8", "Build", "Final designed PDF from Boldt. Landing page built in HubSpot from the HTML, form connected, PDF in File Manager. LinkedIn campaigns, lead form and audiences set up. Emails built and tested. UTMs checked."),
- ("Jan 12", "Launch", "Awareness campaigns A and B go live. Email 1 sends at 9:30 a.m. CT. Organic post 1. Google ad group live."),
+ ("Jan 12", "Launch", "Awareness campaigns A and B go live. Email 1 sends at 9:30 a.m. CT."),
  ("Jan 13", "Sales", "Chris White sends follow-up 1 to the 13 people who downloaded the 2026 outlook and to the most engaged accounts."),
- ("Jan 19 to Feb 16", "Organic", "Organic posts 2 to 6, one each Tuesday."),
  ("Jan 26", "Retargeting", "Document ad and retargeting image ads start once the warm audience passes 300 members. Sales follow-up 2."),
  ("Feb 9", "Email", "Email 2 to contacts who have not downloaded."),
  ("Feb 23", "Test read", "First read of headline A against B. Pause the losing headline if a winner has 10,000 impressions per ad."),
@@ -146,35 +142,13 @@ SALES = [
         "Chris"]),
 ]
 
-POSTS = [
- ("Jan 12", "Launch", "Our 2027 Healthcare Real Estate Outlook is out.\n\nOutpatient demand is strong and medical space is tight. Vacancy in medical outpatient buildings fell to 9.7% in Q3 2026, and developers completed 264,000 sq. ft. in the quarter, against a 10-year average of 2 million to 3 million.\n\nThe outlook follows the chain of decisions from demand and space to capital, delivery and policy, and ends with four priorities for 2027.\n\nDownload it: [link]", "O-04"),
- ("Jan 19", "Demand", "A 10-year forecast puts outpatient growth at 20% and inpatient at 7%. Population growth alone would lift both about 14%.\n\nThe growth is uneven. Cardiovascular leads at 29%, then neurosciences at 27% and behavioral health at 22%. Orthopedics and women's health grow in outpatient settings while their inpatient volumes decline.\n\nSection 1 of our 2027 outlook: [link]", "O-02"),
- ("Jan 26", "Capital", "Investors put $14.8 billion into medical outpatient buildings over the trailing four quarters, up 58%. The average cap rate rose 12 basis points to 7.15%.\n\nStrong sales don't make any one health system project cheaper to finance. The Fed held at 3.75% to 4.00% on October 28, and two members voted for another increase.\n\nSection 2 compares the capital paths open to health systems: [link]", "O-08"),
- ("Feb 2", "Delivery", "Contractor bid prices are forecast to rise 3.1% to 4.2% in 2027, slower than 2026 and above the 2% to 3% that was normal before 2020. Shortages of electricians, mechanical contractors and pipefitters are part of the reason.\n\nA late site decision delays entitlements. Deferred procurement exposes the budget to price increases and long lead times.\n\nSection 3 lists what to settle early: [link]", "O-06"),
- ("Feb 9", "Policy", "On November 4, CMS finalized its 2027 outpatient and ASC rule. 637 services leave the inpatient-only list and 619 procedures join the ASC covered list. Payment rises 2.3%.\n\nOne legal analysis found all ten of the most frequently performed ASC procedures will be paid less in 2027 than in 2026. Case mix decides what a facility earns.\n\nSection 4 of the outlook: [link]", "O-09"),
- ("Feb 16", "Priorities", "Four priorities for health systems planning outpatient projects in 2027:\n\nStart with service-line economics. Compare every space option. Choose the capital structure deliberately. Bring delivery expertise forward.\n\nEach works best when clinical leadership, finance, strategy, facilities and operations agree on success before development begins. The outlook lists the questions and who belongs at the table: [link]", "O-11"),
-]
-
-GOOGLE = dict(
- where="New ad group \"2027 Healthcare Real Estate Outlook\" in the existing healthcare development search campaign. Final URL: the landing page.",
- keywords=["\"healthcare real estate outlook\"", "\"healthcare real estate outlook 2027\"", "\"medical office building outlook\"", "\"mob market outlook\"", "\"medical outpatient building market 2027\"", "\"healthcare real estate trends 2027\"", "\"outpatient real estate trends\"", "\"healthcare construction outlook 2027\""],
- negatives=["jobs", "salary", "career", "for lease", "for sale", "listing", "software", "course", "certification", "practice start up", "senior living", "apartment"],
- headlines=["2027 Healthcare RE Outlook", "MOB Vacancy Fell to 9.7%", "Outpatient Volumes Up 20%", "Medicare 2027 Rule Explained", "Bid Prices Up 3.1% to 4.2%", "Four Priorities for 2027", "Free Outlook Download", "Market Data Through Q3 2026", "Lease, Convert or Build?", "For Health System Leaders", "Boldt Real Estate Outlook", "Capital, Cost and Policy"],
- descriptions=["Outpatient demand, MOB supply, capital, bid prices and Medicare's 2027 rule in one read.",
-               "MOB vacancy is 9.7% and new supply is far below average. See what it means for 2027.",
-               "Four priorities for health systems planning outpatient projects in 2027. Download the PDF.",
-               "Market data through Q3 2026 and policy through Nov. 16, 2026, with 11 cited sources."],
-)
-
 NAMING = [
  ("LinkedIn campaign group", "Awareness | Healthcare | 2027 Healthcare Real Estate Outlook"),
  ("LinkedIn campaigns", "2027 HRE Outlook | Static | Headline A and 2027 HRE Outlook | Static | Headline B"),
  ("LinkedIn retargeting group", "Retargeting | Healthcare | 2027 Healthcare Real Estate Outlook, with campaigns Document Ad | Lead Gen and Static | Retargeting"),
- ("HubSpot campaign", "2027 Healthcare Real Estate Outlook (add the landing page, form, emails, LinkedIn ads and social posts)"),
+ ("HubSpot campaign", "2027 Healthcare Real Estate Outlook (add the landing page, form, emails and LinkedIn ads)"),
  ("UTM: LinkedIn ads", "utm_source=linkedin&utm_medium=paid_social&utm_campaign=2027-hre-outlook&utm_content=<ad id>-<a or b>"),
  ("UTM: email", "utm_source=hubspot&utm_medium=email&utm_campaign=2027-hre-outlook&utm_content=e1, e2, e3"),
- ("UTM: organic", "utm_source=linkedin&utm_medium=social&utm_campaign=2027-hre-outlook&utm_content=post1 to post6"),
- ("UTM: Google", "utm_source=google&utm_medium=cpc&utm_campaign=2027-hre-outlook"),
  ("Dashboard", "Names include \"Healthcare\", so the Campaign Map files them under Healthcare. Check the Campaign Map tab after the first daily update."),
 ]
 

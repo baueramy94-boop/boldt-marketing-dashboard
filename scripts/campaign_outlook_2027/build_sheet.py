@@ -57,28 +57,20 @@ def main():
     sheet(wb, "Emails", ["Email", "Send", "List", "Subject A", "Subject B", "Preview text", "Body", "Button", "Button URL"], rows, [22, 22, 30, 34, 34, 40, 70, 24, 44])
     rows = [[e["n"], e["send"], e["to"], e["subj"], "\n".join(e["body"]), "Draft for Chris White to approve"] for e in C.SALES]
     sheet(wb, "Sales emails", ["Email", "Send", "To", "Subject", "Body", "Status"], rows, [18, 18, 36, 26, 70, 26])
-    rows = [[f"Post {i + 1}", d, t, img, b, f"{C.LP}?utm_source=linkedin&utm_medium=social&utm_campaign=2027-hre-outlook&utm_content=post{i + 1}"] for i, (d, t, b, img) in enumerate(C.POSTS)]
-    sheet(wb, "Organic posts", ["Post", "Date", "Topic", "Image (ad, button line removed)", "Text", "Link"], rows, [8, 9, 11, 16, 80, 44])
-    # ---------- google
-    G = C.GOOGLE; n = max(len(G["keywords"]), len(G["negatives"]), len(G["headlines"]), len(G["descriptions"]))
-    gx = lambda L, i: L[i] if i < len(L) else None
-    rows = [[gx(G["keywords"], i), gx(G["negatives"], i), gx(G["headlines"], i), len(G["headlines"][i]) if i < len(G["headlines"]) else None, gx(G["descriptions"], i), len(G["descriptions"][i]) if i < len(G["descriptions"]) else None] for i in range(n)]
-    sheet(wb, "Google search", ["Keyword (phrase)", "Negative keyword", "Headline (30 max)", "Chars", "Description (90 max)", "Chars"], rows, [40, 20, 30, 7, 80, 7], G["where"])
     # ---------- KPIs
     sheet(wb, "Targets", ["Measure", "2026 outlook", "2027 target", "2027 actual (fill in monthly)"], [list(k) + [None] for k in C.KPIS], [52, 18, 18, 26])
     # ---------- checklist
     tasks = [("Send the final designed outlook PDF", "Amy", "2026-12-30"), ("Upload the PDF to HubSpot File Manager", "Amy", "2027-01-05"),
              ("Build the landing page in HubSpot from landing-page.html and connect the download form", "Amy", "2027-01-06"),
-             ("Create the HubSpot campaign and add the page, form, emails and social posts", "Amy", "2027-01-06"),
+             ("Create the HubSpot campaign and add the page, form, emails and LinkedIn ads", "Amy", "2027-01-06"),
              ("Build LinkedIn campaign group, campaigns A and B, and upload the 11 awareness ads", "Amy", "2027-01-07"),
              ("Build the retargeting campaign group, document ad and lead form, and RT-1 and RT-2", "Amy", "2027-01-07"),
              ("Build matched audiences: site and landing page visitors, ad engagers, target accounts", "Amy", "2027-01-07"),
              ("Connect the LinkedIn lead form to HubSpot", "Amy", "2027-01-07"),
              ("Build and test emails 1 to 3 in HubSpot", "Amy", "2027-01-08"),
              ("Chris White approves sales follow-ups 1 and 2", "Chris White", "2027-01-08"),
-             ("Add the Google ad group with keywords, negatives and the responsive search ad", "Amy", "2027-01-08"),
              ("Check every UTM link and the form thank-you page", "Amy", "2027-01-08"),
-             ("Launch: campaigns A and B live, email 1, organic post 1", "Amy", "2027-01-12"),
+             ("Launch: campaigns A and B live, email 1", "Amy", "2027-01-12"),
              ("Check the Campaign Map tab files the new campaigns under Healthcare", "Amy", "2027-01-13"),
              ("Turn on retargeting once the warm audience passes 300", "Amy", "2027-01-26"),
              ("First headline A against B read", "Analytics", "2027-02-23")]

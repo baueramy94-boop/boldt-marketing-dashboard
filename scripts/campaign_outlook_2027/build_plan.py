@@ -110,13 +110,6 @@ def page():
     doc = "".join(f'<tr><td><b>{E(k)}</b></td><td>{v}</td></tr>' for k, v in DOC)
     emails = "".join(f'<div class="card"><h3>{E(e["n"])}</h3><p class="m">{E(e["send"])} · {E(e["to"])}</p><p class="sb">Subject A: {E(e["subj_a"])}</p><p class="sb">Subject B: {E(e["subj_b"])}</p><p class="m">Preview text: {E(e["pre"])}</p><div class="body">{E(chr(10).join(e["body"]))}</div></div>' for e in C.EMAILS)
     sales = "".join(f'<div class="card"><span class="approve">Draft for Chris White to approve</span><h3>{E(e["n"])}</h3><p class="m">{E(e["send"])} · {E(e["to"])}</p><p class="sb">Subject: {E(e["subj"])}</p><div class="body">{E(chr(10).join(e["body"]))}</div></div>' for e in C.SALES)
-    posts = "".join(f'<div class="card"><h3>Post {i + 1}: {E(t)}</h3><p class="m">{E(d)} · Image: ad {E(img)} with the button line removed</p><div class="body">{E(b)}</div></div>' for i, (d, t, b, img) in enumerate(C.POSTS))
-    G = C.GOOGLE
-    google = (f'<p>{E(G["where"])}</p><p class="sb" style="font-weight:700;color:var(--navy)">Keywords (phrase match)</p><div class="kw">{"".join(f"<span>{E(k)}</span>" for k in G["keywords"])}</div>'
-              f'<p class="sb" style="font-weight:700;color:var(--navy);margin-top:14px">Negative keywords</p><div class="kw">{"".join(f"<span>{E(k)}</span>" for k in G["negatives"])}</div>'
-              f'<div class="grid2" style="margin-top:18px"><div><p class="sb" style="font-weight:700;color:var(--navy)">Headlines (30 characters max)</p><table>{"".join(f"<tr><td>{E(h)}</td><td class=n>{len(h)}</td></tr>" for h in G["headlines"])}</table></div>'
-              f'<div><p class="sb" style="font-weight:700;color:var(--navy)">Descriptions (90 characters max)</p><table>{"".join(f"<tr><td>{E(h)}</td><td class=n>{len(h)}</td></tr>" for h in G["descriptions"])}</table></div></div>'
-              f'<p class="note">Google Ads conversions are left out of dashboard reporting, so this ad group is judged on landing page sessions in Factors and form fills in HubSpot.</p>')
     naming = "".join(f"<tr><td><b>{E(a)}</b></td><td>{E(b)}</td></tr>" for a, b in C.NAMING)
     opens = "".join(f"<li>{E(x)}</li>" for x in C.OPEN_ITEMS)
     srcs = "".join(f'<li><a href="{E(u)}" target="_blank" rel="noopener">{E(t)}</a></li>' for t, u in C.SOURCES)
@@ -126,11 +119,11 @@ def page():
 <header class="top"><div class="in"><div><img src="{LOGO_W}" alt="Boldt"><h1>2027 Healthcare Real Estate Outlook: campaign plan</h1>
 <p>A multichannel campaign for the 2027 outlook, built from how the 2026 outlook performed. Healthcare only. Prepared December 15, 2026. Target launch {E(C.LAUNCH)}.</p></div>
 <a class="back" href="/index.html#campaigns">&larr; Campaigns</a></div></header>
-<nav class="toc"><div class="in"><a href="#summary">Summary</a><a href="#y2026">What 2026 showed</a><a href="#audience">Audience</a><a href="#channels">Channels</a><a href="#ads">LinkedIn ads</a><a href="#tests">Tests</a><a href="#kpis">Targets</a><a href="#calendar">Calendar</a><a href="#email">Email</a><a href="#sales">Sales</a><a href="#organic">Organic</a><a href="#google">Google</a><a href="#tracking">Tracking</a><a href="#open">Open items</a></div></nav>
+<nav class="toc"><div class="in"><a href="#summary">Summary</a><a href="#y2026">What 2026 showed</a><a href="#audience">Audience</a><a href="#channels">Channels</a><a href="#ads">LinkedIn ads</a><a href="#tests">Tests</a><a href="#kpis">Targets</a><a href="#calendar">Calendar</a><a href="#email">Email</a><a href="#sales">Sales</a><a href="#tracking">Tracking</a><a href="#open">Open items</a></div></nav>
 <main>
 <section id="summary"><h2>Summary</h2><p class="lede">The 2027 campaign keeps what worked in 2026 (single-image LinkedIn ads with a market reading, running all year) and fixes what didn't: clicks went to a page with no form, one document ad took over half the spend, and headlines were never tested.</p>
- <div class="kpis"><div><b>13</b><span>LinkedIn image ads: 11 awareness, 2 retargeting</span></div><div><b>6</b><span>Channels: LinkedIn, landing page, email, sales, organic and Google</span></div><div><b>2</b><span>Headline versions tested on every awareness ad</span></div><div><b>Jan 12</b><span>Target launch, with a second push in October</span></div></div>
- <p class="note">Also in the campaign: the document ad (the designed PDF Boldt provides), a landing page with a form, three HubSpot emails, two sales emails for Chris White, six LinkedIn posts and one Google search ad group.</p></section>
+ <div class="kpis"><div><b>13</b><span>LinkedIn image ads: 11 awareness, 2 retargeting</span></div><div><b>4</b><span>Channels: LinkedIn ads, landing page, HubSpot email and sales follow-up</span></div><div><b>2</b><span>Headline versions tested on every awareness ad</span></div><div><b>Jan 12</b><span>Target launch, with a second push in October</span></div></div>
+ <p class="note">Also in the campaign: the document ad (the designed PDF Boldt provides), a landing page with a form, three HubSpot emails and two sales emails for Chris White.</p></section>
 <section id="y2026"><h2>What the 2026 outlook campaign showed</h2><p class="lede">{money(Y["spend"])} on LinkedIn across the year: {Y["impr"]:,} impressions, {Y["clicks"]:,} clicks and {Y["conv"]} LinkedIn conversions. Each finding below sets a decision for 2027.</p>
  <div class="find">{find}</div>
  <div class="charts"><div class="ch"><h3>Image ads earned 32 of 44 conversions on 26% of the spend.</h3><p class="sub">2026 outlook LinkedIn spend and conversions by format</p>{spend_chart()}</div>
@@ -146,11 +139,9 @@ def page():
 <section id="calendar"><h2>Calendar</h2><div class="tw"><table><tbody>{cal}</tbody></table></div></section>
 <section id="email"><h2>HubSpot emails</h2><div class="grid2">{emails}</div></section>
 <section id="sales"><h2>Sales follow-up</h2><p class="lede">Sent by Chris White from his own inbox. The 13 people who downloaded the 2026 outlook through LinkedIn are the first list.</p><div class="grid2">{sales}</div></section>
-<section id="organic"><h2>LinkedIn organic posts</h2><p class="lede">Company page, Tuesdays from launch. Ask the sales team to reshare each one.</p><div class="grid2">{posts}</div></section>
-<section id="google"><h2>Google search</h2>{google}</section>
 <section id="tracking"><h2>Names and tracking</h2><div class="tw"><table>{naming}</table></div></section>
 <section id="open"><h2>Open items</h2><ol class="open">{opens}</ol></section>
-<section><h2>Sources</h2><p class="note" style="margin-top:0">Every figure in the ads, landing page, emails and posts comes from the 2027 outlook. Its sources:</p><ol class="srcs">{srcs}</ol></section>
+<section><h2>Sources</h2><p class="note" style="margin-top:0">Every figure in the ads, landing page and emails comes from the 2027 outlook. Its sources:</p><ol class="srcs">{srcs}</ol></section>
 </main>
 <script>(function(){{document.querySelectorAll('h1,h2,h3,p,li,td,dd').forEach(function(el){{var w=el.lastChild;while(w&&w.nodeType!==3)w=w.lastChild||w.previousSibling;if(!w)return;var t=w.nodeValue,i=t.replace(/\\s+$/,'').lastIndexOf(' ');if(i<1)return;var b=t;w.nodeValue=t.slice(0,i)+'\\u00a0'+t.slice(i+1);if(el.scrollWidth>el.clientWidth+1)w.nodeValue=b;}});}})();</script>
 </body></html>"""
