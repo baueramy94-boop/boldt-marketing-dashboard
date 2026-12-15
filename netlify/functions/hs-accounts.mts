@@ -132,13 +132,22 @@ export default async (req: Request) => {
     const coIds = Object.keys(C);
     const coSaved: any = (await store.get("acc-co", { type: "json" }).catch(() => null)) || { at: 0, data: {} };
     if (fresh || now - coSaved.at > TTL.co) { coSaved.data = {}; coSaved.at = now; }
-    const need = coIds.filter((id) => !coSaved.data[id]);
+    // "par" (the parent company's id) was added later: records saved without it are read again.
+    const need = coIds.filter((id) => !coSaved.data[id] || coSaved.data[id].par === undefined);
+    coSaved.pn = coSaved.pn || {};
     if (need.length && left() > 1500) {
       try {
         for (let i = 0; i < need.length && left() > 800; i += 100) {
-          const d = await hs(`/crm/v3/objects/companies/batch/read`, { properties: ["name", "domain", "city", "state", "notes_last_contacted"], inputs: need.slice(i, i + 100).map((id) => ({ id })) });
+          const d = await hs(`/crm/v3/objects/companies/batch/read`, { properties: ["name", "domain", "city", "state", "notes_last_contacted", "hs_parent_company_id", "hs_num_child_companies"], inputs: need.slice(i, i + 100).map((id) => ({ id })) });
           (d.results || []).forEach((x: any) => { const p = x.properties || {}; const lc = ms(p.notes_last_contacted);
-            coSaved.data[String(x.id)] = { n: String(p.name || p.domain || "Company record").slice(0, 120), d: p.domain || "", loc: [p.city, p.state].filter(Boolean).join(", "), last: lc ? dayCT(lc) : "" }; });
+            coSaved.data[String(x.id)] = { n: String(p.name || p.domain || "Company record").slice(0, 120), d: p.domain || "", loc: [p.city, p.state].filter(Boolean).join(", "), last: lc ? dayCT(lc) : "",
+              par: String(p.hs_parent_company_id || ""), kids: Number(p.hs_num_child_companies) || 0 }; });
+        }
+        // Parent companies that have no activity of their own still need a name for the "Parent:" line.
+        const pNeed = [...new Set(Object.values(coSaved.data).map((c: any) => c.par).filter((id: any) => id && !coSaved.data[id] && !coSaved.pn[id]))] as string[];
+        for (let i = 0; i < pNeed.length && left() > 800; i += 100) {
+          const d = await hs(`/crm/v3/objects/companies/batch/read`, { properties: ["name", "domain"], inputs: pNeed.slice(i, i + 100).map((id) => ({ id })) });
+          (d.results || []).forEach((x: any) => { coSaved.pn[String(x.id)] = String(x.properties?.name || x.properties?.domain || "Company record").slice(0, 120); });
         }
         await store.setJSON("acc-co", coSaved);
       } catch (e: any) { health.push(`Company names could not be read (${String(e?.message || e).slice(0, 150)}).`); }
@@ -147,7 +156,8 @@ export default async (req: Request) => {
     // Boldt's own company record is left out, along with any company whose name hasn't loaded yet.
     const companies = coIds.filter((id) => coSaved.data[id] && !/boldt/i.test(`${coSaved.data[id].n} ${coSaved.data[id].d}`)).map((id) => {
       const c = C[id]; ["m", "up", "c", "e", "t"].forEach((k) => c[k].sort((a: any, b: any) => (k === "up" || k === "t" ? a[0].localeCompare(b[0]) : b[0].localeCompare(a[0]))));
-      return { ...c, ...coSaved.data[id] }; });
+      const co = coSaved.data[id], par = co.par || "";
+      return { ...c, ...co, par, pn: par ? coSaved.data[par]?.n || coSaved.pn[par] || "" : "", kids: co.kids || 0 }; });
 
     if (meet?.truncated) health.push("More meetings than one pull returns; older meetings in the 12 months are missing.");
     if (out?.truncated) health.push("More calls or emails in 90 days than one pull returns; the oldest are missing.");

@@ -452,6 +452,7 @@ td.acc-co{display:flex;align-items:flex-start}td.acc-co small{display:block;colo
 th[aria-sort="ascending"] .th-sort,th[aria-sort="descending"] .th-sort{color:var(--ink)}
 tr.acc-nudge>td{background:var(--warn-bg)}tr.acc-nudge>td:first-child{box-shadow:inset 3px 0 0 var(--warn)}
 td.acc-co small .chip{margin-top:4px;font-size:11px}
+td.acc-co small.fam-of{text-wrap:balance}.chip.fam-p{background:var(--ink);color:var(--surface)}.chip.fam-c{background:transparent;box-shadow:inset 0 0 0 1px var(--line)}
 .kpi-btn{font:inherit;color:inherit;text-align:left;cursor:pointer;border:1px solid var(--line)}.kpi-btn:hover,.kpi-btn.on{border-color:var(--warn);box-shadow:inset 0 3px 0 var(--warn)}.kpi-btn:focus-visible{outline:2px solid var(--yellow)}
 .nw-open{all:unset;cursor:pointer;display:inline-flex;flex-wrap:wrap;gap:4px}.nw-open:hover .chip{filter:brightness(.94)}.nw-open:focus-visible,.acc-rm:focus-visible{outline:2px solid var(--yellow);outline-offset:2px;border-radius:999px}
 .chip.rf-o{background:var(--navy);color:var(--yellow)}.chip.rf-p{background:var(--good-bg);color:var(--good)}
@@ -683,7 +684,7 @@ function accRow(c){const ri=ACC_REP==="team"?-1:ACC.reps.findIndex(r=>r.id===ACC
   return {c,m,held,up,cl,em,t,due,next,lastOut,lastAny,touch,nudge,rfp,reps,lastMeet,nextMeet:up[0]?up[0][0]:"",nextTask:next[0]||null};}
 const accList=()=>ACC.companies.filter(c=>!HIDDEN[c.id]);
 function accRows(){let rows=accList().map(accRow).filter(r=>r.rfp||r.m.length||r.up.length||r.cl.length||r.em.length||r.t.length);
-  const q=ACC_Q.trim().toLowerCase(); if(q) rows=rows.filter(r=>`${r.c.n} ${r.c.d} ${r.c.loc}`.toLowerCase().includes(q));
+  const q=ACC_Q.trim().toLowerCase(); if(q) rows=rows.filter(r=>`${r.c.n} ${r.c.d} ${r.c.loc} ${r.c.pn||""}`.toLowerCase().includes(q));
   const F={all:()=>true,pursuit:r=>!!r.rfp,rfp:r=>r.rfp==="rfp",proposal:r=>r.rfp==="proposal",nudge:r=>r.nudge,met:r=>r.held.length>0,sched:r=>r.up.length>0||r.next.length>0,gap:r=>r.held.length>0&&!r.up.length&&!r.next.length,nomeet:r=>!r.held.length&&(r.cl.length||r.em.length)>0,overdue:r=>r.due.length>0,news:r=>newsFor(r.c).length>0||movesFor(r.c).length>0,"news-system":r=>newsFor(r.c).some(n=>n.kind==="system"),"news-hospital":r=>newsFor(r.c).some(n=>n.kind==="hospital"),"news-personnel":r=>movesFor(r.c).length>0||newsFor(r.c).some(n=>n.kind==="personnel")};
   rows=rows.filter(F[ACC_FILTER]||F.all);
   /* Column sort. Text and numbers sort both ways; rows with no value for the column always sit at the bottom. */
@@ -809,7 +810,7 @@ R.companies=()=>{
       <label class="sel">Show <select id="acc-filter">${opt("all","All companies",ACC_FILTER)}${opt("pursuit","Open RFP or proposal",ACC_FILTER)}${opt("rfp","Open RFP",ACC_FILTER)}${opt("proposal","Proposal submitted",ACC_FILTER)}${opt("nudge","Could use outreach",ACC_FILTER)}${opt("news","In the news",ACC_FILTER)}${opt("news-system","System-wide news",ACC_FILTER)}${opt("news-hospital","Hospital news",ACC_FILTER)}${opt("news-personnel","Personnel moves",ACC_FILTER)}${opt("met","Met in the past 12 months",ACC_FILTER)}${opt("sched","Something scheduled",ACC_FILTER)}${opt("gap","Met, nothing scheduled",ACC_FILTER)}${opt("nomeet",`Outreach in the past ${ACC_WIN} days, no meeting yet`,ACC_FILTER)}${opt("overdue","Has a task past due",ACC_FILTER)}</select></label></div>`;
   const li=(a,fn)=>a.length?`<ul>${a.map(fn).join("")}</ul>`:`<p class="note" style="margin:0">None.</p>`;
   const body=show.map(r=>{const c=r.c, open=ACC_OPEN.has(c.id), nt=r.nextTask;
-    let tr=`<tr class="${r.nudge?"acc-nudge":""}"><td class="l acc-co"><button type="button" class="acc-x" data-accopen="${esc(c.id)}" aria-expanded="${open}" aria-label="${open?"Hide":"Show"} detail for ${esc(c.n)}">${open?"−":"+"}</button><span>${coName(c.n,c.id)}${c.loc?`<small>${esc(c.loc)}</small>`:""}${r.rfp?`<small>${rfpChip(r.rfp)}</small>`:""}${r.nudge?`<small><span class="chip warn">Could use outreach</span></small>${r.touch?`<small style="white-space:nowrap">Last contact ${ago(r.touch)}</small>`:""}`:""}</span></td>
+    let tr=`<tr class="${r.nudge?"acc-nudge":""}"><td class="l acc-co"><button type="button" class="acc-x" data-accopen="${esc(c.id)}" aria-expanded="${open}" aria-label="${open?"Hide":"Show"} detail for ${esc(c.n)}">${open?"−":"+"}</button><span>${coName(c.n,c.id)}${c.loc?`<small>${esc(c.loc)}</small>`:""}${famChips(c)}${r.rfp?`<small>${rfpChip(r.rfp)}</small>`:""}${r.nudge?`<small><span class="chip warn">Could use outreach</span></small>${r.touch?`<small style="white-space:nowrap">Last contact ${ago(r.touch)}</small>`:""}`:""}</span></td>
       <td>${N(r.held.length)}</td><td class="l">${r.lastMeet?`${fdY(r.lastMeet)} <span class="note" style="margin:0">${ago(r.lastMeet)}</span>`:"–"}</td>
       <td class="l">${r.nextMeet?`<span class="chip good">${fdY(r.nextMeet)}</span>`:"–"}</td>
       <td>${N(r.cl.length)}</td><td>${N(r.em.length)}</td>
@@ -915,6 +916,9 @@ function ltLoad(fresh){fetch(`/api/hs-leadtasks${fresh?"?fresh=1":""}`).then(r=>
 const ltDur=h=>h==null?"–":h<1?"Under 1 hour":h<48?plw(Math.round(h),"hour"):plw(Math.round(h/24),"day");
 const ltMed=a=>{if(!a.length)return null;const s=[...a].sort((x,y)=>x-y),k=Math.floor(s.length/2);return s.length%2?s[k]:(s[k-1]+s[k])/2;};
 const ltDay=t=>new Intl.DateTimeFormat("en-CA",{timeZone:"America/Chicago",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date(t));
+// Parent and child company marks come from the "Parent company" link on the HubSpot company record.
+const famCut=n=>n.length>44?n.slice(0,42).trim()+"…":n;
+const famChips=c=>(c.kids?`<small><span class="chip fam-p" title="${N(c.kids)} child ${c.kids===1?"company":"companies"} linked in HubSpot">Parent company</span> ${N(c.kids)} child ${c.kids===1?"company":"companies"}</small>`:"")+(c.par?`<small><span class="chip fam-c">Child company</span></small>${c.pn?`<small class="fam-of">Parent: <a class="co-link" href="https://app.hubspot.com/contacts/${HS_PORTAL}/record/0-2/${esc(String(c.par))}" target="_blank" rel="noopener" title="Open ${esc(c.pn)} in HubSpot">${esc(famCut(c.pn))}</a></small>`:""}`:"");
 const coName=(n,id)=>id?`<a class="co-link" href="https://app.hubspot.com/contacts/${HS_PORTAL}/record/0-2/${esc(String(id))}" target="_blank" rel="noopener" title="Open ${esc(n)} in HubSpot"><b>${esc(n)}</b></a>`:`<b>${esc(n)}</b>`;
 function ltBody(){
   const hd=`<h3>MQL follow-up</h3><p class="sub">"Marketing lead #1" tasks assigned to Chris White in HubSpot. Speed to lead is the time from when the task is created to when it's completed or deleted (deleted when the lead isn't relevant).</p>`;
