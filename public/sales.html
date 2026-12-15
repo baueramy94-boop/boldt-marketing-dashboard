@@ -441,6 +441,19 @@ tr.tot td{font-weight:700;border-top:2px solid var(--line)}
 .em-meta{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;padding:9px 12px;background:var(--soft);font-size:13px}.em-meta span{color:var(--muted)}.em-meta .chip{color:var(--ink)}.em-meta .chip.good{color:var(--good)}
 .em-text{padding:12px 14px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;line-height:1.55}
 @media print{.em-modal{display:none}}
+/* Companies tab */
+.acc-tools{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:4px 0 12px}
+.acc-tools input[type=search]{font:inherit;font-size:14px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);min-width:210px}
+.acc-tools input[type=search]:focus,.acc-tools select:focus{outline:2px solid var(--yellow);border-color:var(--gold)}
+.acc-x{all:unset;cursor:pointer;display:inline-grid;place-items:center;width:22px;height:22px;border-radius:6px;border:1px solid var(--line);font-weight:700;line-height:1;margin-right:8px;flex:none}
+.acc-x:focus-visible{outline:2px solid var(--yellow)}
+td.acc-co{display:flex;align-items:flex-start}td.acc-co small{display:block;color:var(--muted);font-weight:400}
+.acc-t td.l,.acc-t th{white-space:normal}.acc-t td.acc-co{min-width:200px}
+tr.acc-d>td{background:var(--soft);padding:14px 16px;text-align:left}
+.acc-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.acc-cols h4{margin:0 0 6px;font-size:13px}
+.acc-cols ul{list-style:none;margin:0;padding:0;display:grid;gap:4px;font-size:13.5px}
+.acc-cols li{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}.acc-cols li b{min-width:92px;font-variant-numeric:tabular-nums}.acc-cols li span{color:var(--muted)}
 .goal-in:focus{outline:2px solid var(--yellow);border-color:var(--gold)}
 .panel>.g-kpi>.kpi{border:1px solid var(--line);border-radius:var(--r);padding:12px 14px}
 .kpi .d .up,.kpi .d .dn{font-weight:700}
@@ -625,6 +638,81 @@ function emailOpen(subject){emailOpen.from=document.activeElement;
     body.innerHTML=`<p class="note" style="margin:0 0 4px">${j.emails.length===1?"The most recent email":`The ${N(j.emails.length)} most recent emails`} sent with this subject line.</p>`+j.emails.map(e=>`<article class="em-one"><div class="em-meta"><b>${esc(rn(e.owner)||"Sales")}</b><span>${fdShort(e.d)}, ${esc(e.d.slice(0,4))}</span>${e.tracked?`<span class="chip ${e.opens?"good":""}">${e.opens?`Opened ${N(e.opens)}×`:"Not opened"}</span>${e.clicks?`<span class="chip good">Clicked</span>`:""}${e.replies?`<span class="chip good">Replied</span>`:""}`:""}</div><div class="em-text">${esc(e.text||"(No text in this email.)")}</div></article>`).join("");
   }).catch(()=>{body.innerHTML=`<p class="note">The emails didn't load. Close this and try again.</p>`;});}
 
+/* ---------- Companies: meetings in the past 12 months, recent outreach, what's scheduled (hs-accounts) ---------- */
+let ACC=null, ACC_ERR="", ACC_TRY=0, ACC_WIN=30, ACC_REP="team", ACC_FILTER="all", ACC_SORT="meeting", ACC_Q="", ACC_OPEN=new Set(), ACC_ALL=false;
+function accLoad(fresh){accLoad.busy=true;fetch(`/api/hs-accounts${fresh?"?fresh=1":""}`,{cache:"no-store"}).then(r=>r.json()).then(j=>{
+    if(j.ready===false){ACC_ERR="This turns on when HubSpot is connected.";} else if(!j.ok){ACC_ERR="Company activity didn't load from HubSpot. Refresh to try again.";} else {ACC=j;ACC_ERR="";}
+    if(ACC&&ACC.partial&&ACC_TRY<20){ACC_TRY++;setTimeout(()=>accLoad(),2200);}
+  }).catch(()=>{if(!ACC)ACC_ERR="Company activity didn't load. Refresh to try again.";}).then(()=>{accLoad.busy=false;if(S&&current()==="companies"&&document.activeElement.id!=="acc-q")render(true);});}
+const dAdd=(iso,n)=>{const d=new Date(iso+"T12:00:00Z");d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10);};
+const fdY=iso=>!iso?"":iso.slice(0,4)===ACC.today.slice(0,4)?fdShort(iso):`${fdShort(iso)}, ${iso.slice(0,4)}`;
+const daysAgo=iso=>Math.round((Date.parse(ACC.today)-Date.parse(iso))/864e5);
+const ago=iso=>{const n=daysAgo(iso);return n===0?"today":n===1?"yesterday":n>0?`${N(n)} days ago`:n===-1?"tomorrow":`in ${N(-n)} days`;};
+// One company, cut to the chosen rep and outreach window.
+function accRow(c){const ri=ACC_REP==="team"?-1:ACC.reps.findIndex(r=>r.id===ACC_REP), f=a=>ri<0?a:a.filter(x=>x[1]===ri), since=dAdd(ACC.today,-ACC_WIN);
+  const m=f(c.m), held=m.filter(x=>x[2]!=="ns"), up=f(c.up), cl=f(c.c).filter(x=>x[0]>=since), em=f(c.e).filter(x=>x[0]>=since), t=f(c.t);
+  const due=t.filter(x=>x[3]!=="w"&&x[0]<ACC.today), next=t.filter(x=>x[0]>=ACC.today);
+  const lastOut=[f(c.c)[0],f(c.e)[0]].filter(Boolean).map(x=>x[0]).sort().pop()||"";
+  const reps=[...new Set([...m,...up,...cl,...em,...t].map(x=>x[1]))].sort();
+  return {c,m,held,up,cl,em,t,due,next,lastOut,reps,lastMeet:held[0]?held[0][0]:"",nextMeet:up[0]?up[0][0]:"",nextTask:next[0]||null};}
+function accRows(){let rows=ACC.companies.map(accRow).filter(r=>r.m.length||r.up.length||r.cl.length||r.em.length||r.t.length);
+  const q=ACC_Q.trim().toLowerCase(); if(q) rows=rows.filter(r=>`${r.c.n} ${r.c.d} ${r.c.loc}`.toLowerCase().includes(q));
+  const F={all:()=>true,met:r=>r.held.length>0,sched:r=>r.up.length>0||r.next.length>0,gap:r=>r.held.length>0&&!r.up.length&&!r.next.length,nomeet:r=>!r.held.length&&(r.cl.length||r.em.length)>0,overdue:r=>r.due.length>0};
+  rows=rows.filter(F[ACC_FILTER]||F.all);
+  const K={meeting:r=>r.lastMeet||"0",count:r=>String(r.held.length).padStart(4,"0"),outreach:r=>r.lastOut||"0",next:r=>{const d=[r.nextMeet,r.nextTask&&r.nextTask[0]].filter(Boolean).sort()[0];return d?String(99999999-Number(d.replace(/-/g,""))):"0";}};
+  const k=K[ACC_SORT]||K.meeting; return rows.sort((a,b)=>k(b).localeCompare(k(a))||a.c.n.localeCompare(b.c.n));}
+R.companies=()=>{
+  let h=head("Companies","Every company the team met with in the past 12 months, the calls and 1:1 emails sent to it recently, and what is scheduled next.");
+  if(ACC_ERR&&!ACC) return h+`<div class="empty">${esc(ACC_ERR)}</div>`;
+  if(!ACC) return h+`<div class="empty">Loading company meetings and outreach from HubSpot…</div>`;
+  const all=ACC.companies.map(accRow), met=all.filter(r=>r.held.length), rn=i=>first(ACC.reps[i].name);
+  const reached=all.filter(r=>r.cl.length||r.em.length), sched=all.filter(r=>r.up.length), gap=met.filter(r=>!r.up.length&&!r.next.length);
+  h+=`<div class="acc-tools"><div class="seg" role="group" aria-label="Rep">${[["team","Team total"],...ACC.reps.map(r=>[r.id,r.name])].map(([id,n])=>`<button type="button" data-accrep="${esc(id)}" class="${ACC_REP===id?"on":""}">${esc(n)}</button>`).join("")}</div>
+    <div class="seg" role="group" aria-label="Outreach window">${[30,60,90].map(n=>`<button type="button" data-accwin="${n}" class="${ACC_WIN===n?"on":""}">Past ${n} days</button>`).join("")}</div></div>`;
+  h+=`<div class="grid g-kpi">${kpi("Companies met, past 12 months",N(met.length),`${N(sum(met.map(r=>r.held.length)))} meetings held`)}
+    ${kpi("Companies with a meeting scheduled",N(sched.length),`${N(sum(sched.map(r=>r.up.length)))} meetings on the calendar`)}
+    ${kpi(`Companies reached, past ${ACC_WIN} days`,N(reached.length),`${N(sum(all.map(r=>r.cl.length)))} calls · ${N(sum(all.map(r=>r.em.length)))} 1:1 emails`)}
+    ${kpi("Companies with an open task",N(all.filter(r=>r.t.length).length),`${N(sum(all.map(r=>r.next.length)))} due today or later · ${N(sum(all.map(r=>r.due.length)))} past due`)}
+    ${kpi("Met, nothing scheduled",N(gap.length),met.length?`${rate(gap.length,met.length)} of companies met have no meeting or task ahead`:"")}</div>`;
+  /* meetings held by month, past 12 months */
+  const yms=[];{let y=+ACC.today.slice(0,4),mo=+ACC.today.slice(5,7);for(let i=0;i<12;i++){yms.unshift(`${y}-${String(mo).padStart(2,"0")}`);mo--;if(!mo){mo=12;y--;}}}
+  const ser=ACC.reps.map((r,i)=>({name:r.name,color:repColor(i),values:yms.map(ym=>all.reduce((t,row)=>t+row.c.m.filter(x=>x[2]!=="ns"&&x[1]===i&&x[0].startsWith(ym)).length,0))})).filter((x,i)=>ACC_REP==="team"||ACC.reps[i].id===ACC_REP);
+  h+=`<div class="panel"><h3>Company meetings held by month, past 12 months</h3><p class="sub">Meetings linked to a company in HubSpot, by rep</p>${legend(ser)}${gbars({labels:yms.map(ym=>MS[+ym.slice(5,7)-1]),series:ser,totals:yms.map((_,i)=>sum(ser.map(x=>x.values[i]))),h:200})}<p class="note">${MONTHS_LONG[+ACC.today.slice(5,7)-1]} is month to date.</p></div>`;
+  const rows=accRows(), show=ACC_ALL?rows:rows.slice(0,50);
+  const opt=(v,l,cur)=>`<option value="${v}" ${cur===v?"selected":""}>${l}</option>`;
+  h+=`<div class="panel"><h3>Companies (${N(rows.length)})</h3><p class="sub">Select + to see each meeting, call, email and open task for a company. Company names open the record in HubSpot.</p>
+    <div class="acc-tools"><input type="search" id="acc-q" placeholder="Find a company" value="${esc(ACC_Q)}" aria-label="Find a company">
+      <label class="sel">Show <select id="acc-filter">${opt("all","All companies",ACC_FILTER)}${opt("met","Met in the past 12 months",ACC_FILTER)}${opt("sched","Something scheduled",ACC_FILTER)}${opt("gap","Met, nothing scheduled",ACC_FILTER)}${opt("nomeet",`Outreach in the past ${ACC_WIN} days, no meeting yet`,ACC_FILTER)}${opt("overdue","Has a task past due",ACC_FILTER)}</select></label>
+      <label class="sel">Sort by <select id="acc-sort">${opt("meeting","Most recent meeting",ACC_SORT)}${opt("count","Most meetings",ACC_SORT)}${opt("outreach","Most recent outreach",ACC_SORT)}${opt("next","Next scheduled",ACC_SORT)}</select></label></div>`;
+  const li=(a,fn)=>a.length?`<ul>${a.map(fn).join("")}</ul>`:`<p class="note" style="margin:0">None.</p>`;
+  const body=show.map(r=>{const c=r.c, open=ACC_OPEN.has(c.id), nt=r.nextTask;
+    let tr=`<tr><td class="l acc-co"><button type="button" class="acc-x" data-accopen="${esc(c.id)}" aria-expanded="${open}" aria-label="${open?"Hide":"Show"} detail for ${esc(c.n)}">${open?"−":"+"}</button><span>${coName(c.n,c.id)}${c.loc?`<small>${esc(c.loc)}</small>`:""}</span></td>
+      <td>${N(r.held.length)}</td><td class="l">${r.lastMeet?`${fdY(r.lastMeet)} <span class="note" style="margin:0">${ago(r.lastMeet)}</span>`:"–"}</td>
+      <td class="l">${r.nextMeet?`<span class="chip good">${fdY(r.nextMeet)}</span>`:"–"}</td>
+      <td>${N(r.cl.length)}</td><td>${N(r.em.length)}</td>
+      <td class="l">${r.lastOut?`${fdY(r.lastOut)} <span class="note" style="margin:0">${ago(r.lastOut)}</span>`:c.last?`${fdY(c.last)} <span class="note" style="margin:0">last contact</span>`:"–"}</td>
+      <td class="l">${nt?`${esc(nt[2])}, ${fdY(nt[0])}`:r.due.length?"":"–"}${r.next.length>1?` <span class="note" style="margin:0">+${r.next.length-1} more</span>`:""}${r.due.length?` <span class="chip warn">${N(r.due.length)} past due</span>`:""}</td>
+      <td class="l">${r.reps.map(rn).join(", ")}</td></tr>`;
+    if(open) tr+=`<tr class="acc-d"><td colspan="9"><div class="acc-cols">
+      <div><h4>Meetings, past 12 months (${N(r.m.length)})</h4>${li(r.m,x=>`<li><b>${fdY(x[0])}</b><span>${rn(x[1])}${x[2]==="ns"?" · no-show":""}</span></li>`)}</div>
+      <div><h4>Calls and 1:1 emails, past ${ACC_WIN} days (${N(r.cl.length+r.em.length)})</h4>${li([...r.cl.map(x=>[x[0],x[1],"Call"]),...r.em.map(x=>[x[0],x[1],"1:1 email"])].sort((a,b)=>b[0].localeCompare(a[0])).slice(0,25),x=>`<li><b>${fdY(x[0])}</b><span>${x[2]} · ${rn(x[1])}</span></li>`)}${r.cl.length+r.em.length>25?`<p class="note">Showing the 25 most recent.</p>`:""}</div>
+      <div><h4>Scheduled (${N(r.up.length+r.t.length)})</h4>${li([...r.up.map(x=>[x[0],x[1],"Meeting",""]),...r.t.map(x=>[x[0],x[1],`${x[2]} task`,x[3]==="w"?"in progress or waiting":x[0]<ACC.today?"past due":""])].sort((a,b)=>a[0].localeCompare(b[0])),x=>`<li><b>${fdY(x[0])}</b><span>${esc(x[2])} · ${rn(x[1])}${x[3]?` · ${x[3]}`:""}</span></li>`)}</div></div></td></tr>`;
+    return tr;}).join("");
+  h+=rows.length?`<div class="tbl-wrap"><table class="acc-t"><thead><tr><th class="l">Company</th><th>Meetings, 12 months</th><th class="l">Last meeting</th><th class="l">Next meeting</th><th>Calls, ${ACC_WIN} days</th><th>1:1 emails, ${ACC_WIN} days</th><th class="l">Last outreach</th><th class="l">Next task</th><th class="l">Rep</th></tr></thead><tbody>${body}</tbody></table></div>${rows.length>show.length?`<p style="margin-top:12px"><button type="button" class="btn-sm" id="acc-all">Show all ${N(rows.length)} companies</button></p>`:""}`:`<p class="note">No companies match.</p>`;
+  h+=`</div><p class="sec-note">Meetings count by start date and leave out canceled meetings; held leaves out no-shows. Calls leave out inbound and canceled calls. Emails are 1:1 emails the rep sent. Open tasks are tasks not marked completed that were due in the past 30 days or are due later. Last outreach looks back 90 days; older dates come from the company's last contact date in HubSpot. An activity linked to more than one company counts for each.</p>`;
+  if(ACC.partial) h+=`<p class="note" aria-live="polite">Still loading from HubSpot. This fills in on its own.</p>`;
+  if(HEALTH&&ACC.health&&ACC.health.length) h+=`<div class="panel"><h3>Data health, Companies tab (Amy only)</h3><ul>${ACC.health.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`;
+  return h;};
+function accWire(){const rr=()=>render(true);
+  document.querySelectorAll("[data-accrep]").forEach(b=>b.addEventListener("click",()=>{ACC_REP=b.dataset.accrep;rr();}));
+  document.querySelectorAll("[data-accwin]").forEach(b=>b.addEventListener("click",()=>{ACC_WIN=+b.dataset.accwin;rr();}));
+  document.querySelectorAll("[data-accopen]").forEach(b=>b.addEventListener("click",()=>{const id=b.dataset.accopen;ACC_OPEN.has(id)?ACC_OPEN.delete(id):ACC_OPEN.add(id);rr();const n=document.querySelector(`[data-accopen="${id}"]`);if(n)n.focus();}));
+  const f=document.getElementById("acc-filter"), so=document.getElementById("acc-sort"), q=document.getElementById("acc-q"), al=document.getElementById("acc-all");
+  if(f)f.addEventListener("change",()=>{ACC_FILTER=f.value;ACC_ALL=false;rr();});
+  if(so)so.addEventListener("change",()=>{ACC_SORT=so.value;rr();});
+  if(al)al.addEventListener("click",()=>{ACC_ALL=true;rr();});
+  if(q)q.addEventListener("input",()=>{ACC_Q=q.value;const pos=q.selectionStart;rr();const n=document.getElementById("acc-q");if(n){n.focus();n.setSelectionRange(pos,pos);}});}
+
 R.goals=()=>{const m=SEL, mn=mLong(m);
   let h=head("Goals",`Monthly goals by sales rep for ${mn} 2026. Change the month at the top right to set another month.`);
   if(GOALS_ERR&&!GOALS) return h+`<div class="empty">${esc(GOALS_ERR)}</div>`;
@@ -757,7 +845,7 @@ R.recs=()=>{const T=TEXT[SEL]||{}, RC=T.recs||[];
   return h+`<div class="panel"><ol class="recs">${RC.map(r=>`<li><div class="rec-h"><span class="chip ${r.pri==="High"?"bad":r.pri==="Medium"?"warn":""}">${esc(r.pri)}</span><b>${esc(r.title)}</b></div><p>${esc(r.detail)}</p><span class="note">Owner: ${esc(r.owner)}</span></li>`).join("")}</ol></div>`;};
 
 /* ---------- shell ---------- */
-const PAGES=()=>[["summary","Summary"],["activity","Activity"],["emails","1:1 Emails"],["speed","Speed To Lead"],["tasks","All Tasks"],...(SHOW_PIPELINE?[["pipeline","Pipeline"]]:[]),["goals","Goals"],...(TXT_MONTHS.length?[["recs","Recommendations"]]:[])];
+const PAGES=()=>[["summary","Summary"],["activity","Activity"],["emails","1:1 Emails"],["companies","Companies"],["speed","Speed To Lead"],["tasks","All Tasks"],...(SHOW_PIPELINE?[["pipeline","Pipeline"]]:[]),["goals","Goals"],...(TXT_MONTHS.length?[["recs","Recommendations"]]:[])];
 const asOfLabel=()=>new Intl.DateTimeFormat("en-US",{timeZone:"America/Chicago",month:"short",day:"numeric",hour:"numeric",minute:"2-digit"}).format(new Date(S.asOf))+" CT";
 function current(){const h=(location.hash||"").slice(1).split("/")[0];return PAGES().some(p=>p[0]===h)?h:"summary";}
 function render(keep){
@@ -767,10 +855,11 @@ function render(keep){
   const pg=current(), y=scrollY;
   if(keep&&document.activeElement&&document.activeElement.classList&&document.activeElement.classList.contains("goal-in")&&pg==="goals"&&!render.force)return;
   document.getElementById("tabs").innerHTML=PAGES().map(([id,n])=>`<a href="#${id}" ${id===pg?'aria-current="page"':''}>${n}</a>`).join("");
-  let html=has(SEL)||pg==="speed"?R[pg]():`<div class="empty">Loading ${mLong(SEL)} from HubSpot…</div>`;
+  let html=has(SEL)||pg==="speed"||pg==="companies"?R[pg]():`<div class="empty">Loading ${mLong(SEL)} from HubSpot…</div>`;
   if(S.partial) html+=`<p class="note" aria-live="polite">Still loading the rest of the year from HubSpot. This fills in on its own.</p>`;
   if(HEALTH&&S.health&&S.health.length) html+=`<div class="panel"><h3>Data health (Amy only)</h3><ul>${S.health.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`;
   v.innerHTML=html;
+  if(pg==="companies")accWire();
   document.querySelectorAll("[data-goalrep]").forEach(b=>b.addEventListener("click",()=>{GOALREP=b.dataset.goalrep;render.force=true;render(true);render.force=false;}));
   document.querySelectorAll("[data-subj]").forEach(b=>b.addEventListener("click",()=>emailOpen(b.dataset.subj)));
   document.querySelectorAll("[data-sumrep]").forEach(b=>b.addEventListener("click",()=>{SUMREP=b.dataset.sumrep;render(true);}));
@@ -781,7 +870,7 @@ function render(keep){
   const t=document.querySelector('.tabs a[aria-current="page"]'); if(t&&t.scrollIntoView) t.scrollIntoView({block:"nearest",inline:"nearest"});
 }
 const HEALTH=/health=1/.test(location.search+location.hash);
-addEventListener("hashchange",()=>{render();scrollTo(0,0);});
+addEventListener("hashchange",()=>{if(current()==="companies"&&!ACC&&!accLoad.busy)accLoad();render();scrollTo(0,0);});
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>render(true));
 function picker(){if(document.getElementById("mpick")||!S)return;const sel=document.createElement("select");sel.id="mpick";sel.className="month-pick";sel.setAttribute("aria-label","Report month");
   sel.innerHTML=[...S.months].reverse().map(m=>`<option value="${m}" ${m===SEL?"selected":""}>${mLong(m)} ${m.slice(0,4)}${isCur(m)?" (so far)":""}</option>`).join("");
@@ -798,6 +887,6 @@ function load(fresh){fetch(`/api/hs-sales${fresh?"?fresh=1":""}`,{cache:"no-stor
   }).catch(()=>{if(!S)ERR="Sales activity didn't load. Refresh to try again.";}).then(()=>render(true));}
 document.getElementById("foot").textContent="Source: HubSpot (calls, 1:1 emails, meetings and tasks owned by the healthcare sales team). Numbers are live and update as activity is logged.";
 fetch("data/sales-index.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{TXT_MONTHS=(j&&j.months)||[];if(S){loadText(SEL);render(true);}}).catch(()=>{});
-load(); ltLoad(); loadGoals();
+load(); ltLoad(); loadGoals(); if(current()==="companies")accLoad();
 })();
 </script>
