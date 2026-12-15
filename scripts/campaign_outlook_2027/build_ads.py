@@ -34,7 +34,7 @@ CSS = r""":host{all:initial;display:block;width:1200px;height:1200px;font-family
 .rw.on .b{background:var(--navy)}
 .rw .b i{position:absolute;top:0;bottom:0;right:0;background:repeating-linear-gradient(135deg,#E4E6E9 0 10px,#D2D5D9 10px 20px)}
 .rw.on .b i{background:repeating-linear-gradient(135deg,#5E8193 0 10px,#033D51 10px 20px)}
-.rw .v{position:absolute;top:50%;transform:translateY(-50%);font-size:30px;font-weight:800;font-stretch:85%;color:var(--gray);white-space:nowrap;padding-left:14px}
+.rw .v{position:absolute;top:50%;transform:translateY(-50%);font-size:var(--vf,30px);font-weight:800;font-stretch:85%;color:var(--gray);white-space:nowrap;padding-left:14px}
 .rw.on .v{color:var(--navy)}
 .rw.on .l{color:var(--navy);font-weight:800}
 /* ---------- vertical bars */
@@ -114,7 +114,7 @@ CSS = r""":host{all:initial;display:block;width:1200px;height:1200px;font-family
 .proof p{position:absolute;left:88px;right:88px;top:520px;font-size:34px;line-height:1.3;color:#D5E0E4}
 .stats{position:absolute;left:88px;right:88px;bottom:220px;display:grid;grid-template-columns:repeat(3,1fr);gap:44px}
 .stats div{border-top:6px solid var(--y);padding-top:26px}
-.stats b{display:block;font-size:112px;font-weight:800;font-stretch:72%;line-height:.92;color:#fff}
+.stats b{display:block;font-size:100px;font-weight:800;font-stretch:72%;line-height:.92;color:#fff}
 .stats span{display:block;font-size:24px;color:#C9D6DC;margin-top:16px;line-height:1.2}
 .proof .cta{color:#fff}
 .proof .src{color:#9FB3BD}
@@ -137,12 +137,12 @@ def hb(text, fit, mn, checkh=1):
 def markup(a):
     L = a["layout"]
     if L == "hbars":
-        n = len(a["bars"]); bh = 58 if n <= 3 else 40
+        n = len(a["bars"]); bh = 110 if n <= 2 else (58 if n <= 3 else 40)
         rows = ""
         for bar in a["bars"]:
             lab, v, txt, on = bar[:4]; lo = bar[4] if len(bar) > 4 else None; w = v / a["vmax"] * 100
             hatch = f'<i style="left:{lo / v * 100:.2f}%"></i>' if lo else ""
-            rows += (f'<div class="rw{" on" if on else ""}"><span class="l">{E(lab)}</span><div class="t" style="--bh:{bh}px"><div class="b" style="width:{w:.2f}%">{hatch}</div>'
+            rows += (f'<div class="rw{" on" if on else ""}"><span class="l">{E(lab)}</span><div class="t" style="--bh:{bh}px;--vf:{60 if n <= 2 else 30}px"><div class="b" style="width:{w:.2f}%">{hatch}</div>'
                      f'<span class="v" style="left:{w:.2f}%">{E(txt)}</span></div></div>')
         body = (f'<div class="edge"></div><span class="lab">{LABEL}</span>{logo(0)}{hb(a["h1"], 92, 56)}'
                 f'<div class="chart mock"><div class="capt">{E(a["cap"])}</div><div class="rws">{rows}</div></div>{foot(a)}')
@@ -229,7 +229,7 @@ def page():
 <link rel="stylesheet" href="live/fonts.css">
 <style>{PAGE_CSS}</style></head>
 <body data-review-key="outlook-2027" data-review-api="/api/campaigns" data-edit-api="/api/campaign-edit">
-<header class="top"><div class="in"><a href="/index.html#campaigns">&larr; Campaigns</a><div><h1>2027 Healthcare Real Estate Outlook &middot; LinkedIn ads</h1><p>Eleven awareness ads and two retargeting ads. Each card shows why the ad is in the set. Click any intro text or headline to edit it, or type a change under an ad and AI updates the wording. Changes save for everyone.</p></div></div></header>
+<header class="top"><div class="in"><a href="/index.html#campaigns">&larr; Campaigns</a><div><h1>2027 Healthcare Real Estate Outlook &middot; LinkedIn ads</h1><p>Eight awareness ads and two retargeting ads, all built to drive downloads of the outlook. Each card shows why the ad is in the set. Click any intro text or headline to edit it, or type a change under an ad and AI updates the wording. Changes save for everyone.</p></div></div></header>
 <div class="rbar"><div class="in"><label>Your name <input id="rvName" type="text" autocomplete="name" placeholder="Reviewer name"></label>
 <span class="cnt"><span><b id="cOk">0</b> approved</span><span><b id="cCh">0</b> need changes</span><span><b id="cP">0</b> not reviewed</span><span><b id="cRm">0</b> removed</span></span>
 <span class="jump"><a href="#awareness">Awareness</a><a href="#retargeting">Retargeting</a><a href="#document">Document ad</a><a href="plan.html" target="_blank" rel="noopener">Campaign plan</a></span>

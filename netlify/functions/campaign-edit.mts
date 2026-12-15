@@ -38,6 +38,7 @@ Rules for this campaign:
 - Never change a number, date or source. Never add a figure that is not in the list above.
 - Headlines state a fact or a point of view. Do not turn an awareness ad into a request for a meeting.
 - Healthcare only. Never mention senior living.
+- Keep headlines high level and about real estate (demand, space, supply, capital, cost). The goal of every awareness ad is a download of the outlook. Do not narrow an ad to a single service line or a detailed reimbursement rule.
 - No semicolons.`;
 
 const GENERAL_RULES = `Campaign: LinkedIn ads from Boldt Real Estate. Use only facts that are already in the ad.`;
