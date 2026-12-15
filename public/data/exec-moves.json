@@ -1,0 +1,906 @@
+{
+ "asOf": "2026-12-15",
+ "through": "2026-12-11",
+ "from": "2026-10-10",
+ "source": "Becker's Hospital Review",
+ "url": "https://www.beckershospitalreview.com/hospital-executive-moves/48-recent-hospital-health-system-executive-moves-2-2/",
+ "audiences": [
+  "Executive leadership",
+  "Finance",
+  "Strategy and growth",
+  "Real estate and ambulatory"
+ ],
+ "moves": [
+  {
+   "name": "Ethan Permenter",
+   "role": "executive vice president and president, behavioral health division",
+   "org": "Universal Health Services, King of Prussia, Pennsylvania",
+   "action": "promoted",
+   "date": "2026-12-11",
+   "audience": "Executive leadership"
+  },
+  {
+   "name": "Jason Ross",
+   "role": "CEO",
+   "org": "UT Health Carthage and UT Health Henderson, UT Health East Texas",
+   "action": "named",
+   "date": "2026-12-11",
+   "audience": "Executive leadership"
+  },
+  {
+   "name": "Brandon Rauls",
+   "role": "COO",
+   "org": "USA Health University Hospital, Mobile, Alabama",
+   "action": "named",
+   "date": "2026-12-11",
+   "audience": "Executive leadership"
+  },
+  {
+   "name": "Katrina Brown",
+   "role": "COO",
+   "org": "USA Health Providence Hospital, Mobile, Alabama",
+   "action": "promoted",
+   "date": "2026-12-11",
+   "audience": "Executive leadership"
+  },
+  {
+   "name": "Justin Coury",
+   "role": "CEO",
+   "org": "TriStar Centennial Medical Center, Nashville, HCA Healthcare",
+   "action": "named",
+   "date": "2026-12-11",
+   "audience": "Executive leadership"
+  },
+  {
+   "name": "Dan Landesberg",
+   "role": "president and COO",
+   "org": "Sinai Hospital and Grace Medical Center, LifeBridge Health, Baltimore",
+   "action": "named",
+   "date": "2026-12-11",
+   "audience": "Executive leadership"
+  },
+  {
+   "name": "Cherelle Montanye",
+   "role": "chief executive",
+   "org": "PeaceHealth Southwest Medical Center and PeaceHealth Vancouver Region, Washington",
+   "action": "retiring",
+   "date": "2026-12-11",
+   "audience": "Executive leadership"
+  },
+  {
+   "name": "Tanner Goodrich",
+   "role": "COO",
+   "org": "MercyOne North Iowa and Northeast Iowa, MercyOne, Des Moines",
+   "action": "expanded role",
+   "date": "2026-12-11",
+   "audience": "Executive leadership"
+  },
+  {
+   "name": "Bruce White",
+   "role": "president and CEO",
+   "org": "Knox Community Hospital, Mount Vernon, Ohio",
+   "action": "stepping down",
+   "effective": "after the pending Kettering Health transaction closes",
+   "date": "2026-12-11",
+   "audience": "Executive leadership"
+  },
+  {
+   "name": "Cindy Russo",
+   "role": "COO, named to succeed the CEO",
+   "org": "Knox Community Hospital, Mount Vernon, Ohio",
+   "action": "named",
+   "date": "2026-12-11",
+   "audience": "Executive leadership"
+  },
+  {
+   "name": "Mena Yaft",
+   "role": "COO",
+   "org": "Kaiser Permanente Colorado",
+   "action": "named",
+   "date": "2026-12-11",
+   "audience": "Executive leadership"
+  },
+  {
+   "name": "Nikki Hendren",
+   "role": "CEO",
+   "org": "Harrison County Community Hospital, Bethany, Missouri",
+   "action": "appointed",
+   "date": "2026-12-11",
+   "audience": "Executive leadership"
+  },
+  {
+   "name": "Troy Hammett",
+   "role": "Central region CFO and senior operations leader",
+   "org": "CommonSpirit Health, Chicago",
+   "action": "stepping down",
+   "effective": "Jan. 15",
+   "date": "2026-12-11",
+   "audience": "Finance"
+  },
+  {
+   "name": "Thu Phan",
+   "role": "president",
+   "org": "Wellstar Columbia County Medical Center, Wellstar Health System, Georgia",
+   "action": "joined",
+   "date": "2026-12-04",
+   "audience": "Executive leadership"
+  },
+  {
+   "name": "Michael Rulffes",
+   "role": "president",
+   "org": "United Memorial Medical Center, Batavia, New York, Rochester Regional Health",
+   "action": "named",
+   "date": "2026-12-04",
+   "audience": "Executive leadership"
+  },
+  {
+   "name": "Alberto Cruz",
+   "role": "COO",
+   "org": "TriStar Southern Hills Medical Center, Nashville, HCA Healthcare",
+   "action": "named",
+   "date": "2026-12-04",
+   "audience": "Executive leadership"
+  },
+  {
+   "name": "Justin LeMoine",
+   "role": "COO",
+   "org": "St. David's Surgical Hospital, Austin, Texas, St. David's HealthCare",
+   "action": "named",
+   "date": "2026-12-04",
+   "audience": "Executive leadership"
+  },
+  {
+   "name": "Bret Hoffman",
+   "role": "chief strategy officer, North Market",
+   "org": "Palm Beach Health Network, Tenet Healthcare",
+   "action": "joined",
+   "date": "2026-12-04",
+   "audience": "Strategy and growth"
+  },
+  {
+   "name": "Tri Tang",
+   "role": "president",
+   "org": "Novant Health Huntersville Medical Center, North Carolina",
+   "action": "named",
+   "date": "2026-12-04",
+   "audience": "Executive leadership"
+  },
+  {
+   "name": "Andrew Tokar",
+   "role": "CFO",
+   "org": "Legacy Health, Portland, Oregon",
+   "action": "named",
+   "date": "2026-12-04",
+   "audience": "Finance"
+  },
+  {
+   "name": "Denise Brooks-Williams",
+   "role": "senior adviser to the CEO (had been executive vice president and COO)",
+   "org": "Henry Ford Health, Detroit",
+   "action": "changed roles",
+   "date": "2026-12-04",
+   "audience": "Executive leadership"
+  },
+  {
+   "name": "Justin Hale",
+   "role": "CFO",
+   "org": "Great River Health System, West Burlington, Iowa",
+   "action": "named",
+   "date": "2026-12-04",
+   "audience": "Finance"
+  },
+  {
+   "name": "Adan Torres",
+   "role": "CFO, Missouri and Kansas market",
+   "org": "Freeman Health System, Joplin, Missouri",
+   "action": "named",
+   "date": "2026-12-04",
+   "audience": "Finance"
+  },
+  {
+   "name": "Troy Christensen",
+   "role": "Northwest Arkansas market CFO",
+   "org": "Freeman Health System, Joplin, Missouri",
+   "action": "named",
+   "date": "2026-12-04",
+   "audience": "Finance"
+  },
+  {
+   "name": "Annette Jobe",
+   "role": "CFO",
+   "org": "Decatur County Memorial Hospital, Greensburg, Indiana",
+   "action": "named",
+   "date": "2026-12-04",
+   "audience": "Finance"
+  },
+  {
+   "name": "Joanne Conroy",
+   "role": "president and CEO",
+   "org": "Dartmouth Health, Lebanon, New Hampshire",
+   "action": "retiring",
+   "effective": "summer 2027",
+   "date": "2026-12-04",
+   "audience": "Executive leadership"
+  },
+  {
+   "name": "Manu Nair",
+   "role": "chief business development officer (new role)",
+   "org": "City of Hope, Duarte, California",
+   "action": "named",
+   "date": "2026-12-04",
+   "audience": "Strategy and growth"
+  },
+  {
+   "name": "Lisa Colombo",
+   "role": "president and CEO",
+   "org": "Care New England Health System, Providence, Rhode Island",
+   "action": "named",
+   "date": "2026-12-04",
+   "audience": "Executive leadership"
+  },
+  {
+   "name": "Scott Goodin",
+   "role": "CFO and senior vice president (had been interim CFO)",
+   "org": "Beaufort Memorial Hospital, South Carolina",
+   "action": "named",
+   "date": "2026-12-04",
+   "audience": "Finance"
+  },
+  {
+   "name": "Nifty Gosney",
+   "role": "vice president of finance, medical group joint ventures",
+   "org": "Baylor Scott & White Health, Dallas",
+   "action": "named",
+   "date": "2026-12-04",
+   "audience": "Finance"
+  },
+  {
+   "name": "Rodney Reider",
+   "role": "president",
+   "org": "Aurora Medical Center-Oshkosh and Aurora Medical Center-Fond du Lac, Advocate Health, Wisconsin",
+   "action": "named",
+   "date": "2026-12-04",
+   "audience": "Executive leadership"
+  },
+  {
+   "name": "Jeff Dossett",
+   "role": "president",
+   "org": "Alton Memorial Hospital, Illinois, BJC HealthCare",
+   "action": "named",
+   "date": "2026-12-04",
+   "audience": "Executive leadership"
+  },
+  {
+   "name": "Charleen Scott",
+   "role": "vice president of finance operations",
+   "org": "Adena Health System, Chillicothe, Ohio",
+   "action": "named",
+   "date": "2026-12-04",
+   "audience": "Finance"
+  },
+  {
+   "name": "Jessica Matheny",
+   "role": "president",
+   "org": "Adena Fairfield Medical Center, Lancaster, Ohio, Adena Health System",
+   "action": "named",
+   "date": "2026-12-04",
+   "audience": "Executive leadership"
+  },
+  {
+   "name": "Ann Marie Creed",
+   "role": "president",
+   "org": "University of Michigan Health-Sparrow Lansing",
+   "action": "stepped down",
+   "date": "2026-11-25",
+   "audience": "Executive leadership"
+  },
+  {
+   "name": "Connie O'Malley",
+   "role": "interim president",
+   "org": "University of Michigan Health-Sparrow Lansing",
+   "action": "named",
+   "date": "2026-11-25",
+   "audience": "Executive leadership"
+  },
+  {
+   "name": "Caitlin Pearce",
+   "role": "COO",
+   "org": "Methodist Hospital Texsan, San Antonio, Methodist Healthcare",
+   "action": "named",
+   "effective": "Dec. 7",
+   "date": "2026-11-25",
+   "audience": "Executive leadership"
+  },
+  {
+   "name": "Aaron Coley",
+   "role": "CFO",
+   "org": "MemorialCare, Fountain Valley, California",
+   "action": "named",
+   "date": "2026-11-25",
+   "audience": "Finance"
+  },
+  {
+   "name": "Erin Smith",
+   "role": "CEO",
+   "org": "Jefferson Community Health & Life, Fairbury, Nebraska",
+   "action": "appointed",
+   "date": "2026-11-25",
+   "audience": "Executive leadership"
+  },
+  {
+   "name": "Jeremy Rogers",
+   "role": "president",
+   "org": "FMOL Health St. Francis, Monroe, Louisiana, Franciscan Missionaries of Our Lady Health System",
+   "action": "named",
+   "date": "2026-11-25",
+   "audience": "Executive leadership"
+  },
+  {
+   "name": "Scott Bracci",
+   "role": "COO",
+   "org": "Cheshire Medical Center, Keene, New Hampshire, Dartmouth Health",
+   "action": "named",
+   "date": "2026-11-25",
+   "audience": "Executive leadership"
+  },
+  {
+   "name": "Tracy Langley",
+   "role": "COO",
+   "org": "Atrium Health University City, Charlotte, North Carolina",
+   "action": "appointed",
+   "date": "2026-11-25",
+   "audience": "Executive leadership"
+  },
+  {
+   "name": "Kevin Cargill",
+   "role": "senior vice president and CFO, now also second-in-command",
+   "org": "Adventist HealthCare, Gaithersburg, Maryland",
+   "action": "expanded role",
+   "date": "2026-11-25",
+   "audience": "Finance"
+  },
+  {
+   "name": "Costin Jordache",
+   "role": "senior vice president and chief strategy officer",
+   "org": "Adventist HealthCare, Gaithersburg, Maryland",
+   "action": "named",
+   "date": "2026-11-25",
+   "audience": "Strategy and growth"
+  },
+  {
+   "name": "John Davidson",
+   "role": "COO",
+   "org": "AdventHealth Castle Rock, Colorado",
+   "action": "named",
+   "date": "2026-11-25",
+   "audience": "Executive leadership"
+  },
+  {
+   "name": "Thomas Jackiewicz",
+   "role": "CEO",
+   "org": "Yale New Haven Health, Connecticut",
+   "action": "named",
+   "date": "2026-11-20",
+   "audience": "Executive leadership"
+  },
+  {
+   "name": "Tiffany Haynes",
+   "role": "president and CEO",
+   "org": "Weeks Medical Center, Lancaster, New Hampshire, North Country Healthcare",
+   "action": "named",
+   "date": "2026-11-20",
+   "audience": "Executive leadership"
+  },
+  {
+   "name": "Joseph Lhota",
+   "role": "executive vice president and CFO",
+   "org": "NYU Langone Health, New York City",
+   "action": "retiring",
+   "effective": "end of fiscal 2027",
+   "date": "2026-11-20",
+   "audience": "Finance"
+  },
+  {
+   "name": "Andrew Rubin",
+   "role": "interim CFO",
+   "org": "NYU Langone Health, New York City",
+   "action": "named",
+   "date": "2026-11-20",
+   "audience": "Finance"
+  },
+  {
+   "name": "Thomas Whalen",
+   "role": "CFO",
+   "org": "Mount Auburn Hospital, Cambridge, Massachusetts, Beth Israel Lahey Health",
+   "action": "named",
+   "date": "2026-11-20",
+   "audience": "Finance"
+  },
+  {
+   "name": "Mona Miliner",
+   "role": "president",
+   "org": "Mercy Fitzgerald Hospital and Saint Francis Hospital, Trinity Health Mid-Atlantic",
+   "action": "named",
+   "date": "2026-11-20",
+   "audience": "Executive leadership"
+  },
+  {
+   "name": "Monica Calcines",
+   "role": "vice president, ambulatory and service lines",
+   "org": "Holy Cross Medical Group, Holy Cross Health, Fort Lauderdale, Florida",
+   "action": "named",
+   "date": "2026-11-20",
+   "audience": "Real estate and ambulatory"
+  },
+  {
+   "name": "Sherry Jones",
+   "role": "CFO",
+   "org": "Crestwood Medical Center, Huntsville, Alabama",
+   "action": "retired",
+   "date": "2026-11-20",
+   "audience": "Finance"
+  },
+  {
+   "name": "Rachael McKinney",
+   "role": "COO",
+   "org": "Allina Health, Minneapolis",
+   "action": "named",
+   "effective": "Jan. 1, 2027",
+   "date": "2026-11-20",
+   "audience": "Executive leadership"
+  },
+  {
+   "name": "Scott Marquette",
+   "role": "president, acute care operations",
+   "org": "Trinity Health Livonia, Michigan",
+   "action": "named",
+   "effective": "Jan. 4",
+   "date": "2026-11-13",
+   "audience": "Executive leadership"
+  },
+  {
+   "name": "John Worden",
+   "role": "CEO, St. Francis Campus in Topeka",
+   "org": "The University of Kansas Health System",
+   "action": "named",
+   "effective": "Jan. 1",
+   "date": "2026-11-13",
+   "audience": "Executive leadership"
+  },
+  {
+   "name": "Bob Copple",
+   "role": "interim CEO, Great Bend Campus",
+   "org": "The University of Kansas Health System",
+   "action": "named",
+   "date": "2026-11-13",
+   "audience": "Executive leadership"
+  },
+  {
+   "name": "Gloria Solis",
+   "role": "interim COO, St. Francis Campus in Topeka",
+   "org": "The University of Kansas Health System",
+   "action": "named",
+   "date": "2026-11-13",
+   "audience": "Executive leadership"
+  },
+  {
+   "name": "Mary Giordano",
+   "role": "senior vice president and chief strategy officer",
+   "org": "Sharp HealthCare, San Diego",
+   "action": "named",
+   "date": "2026-11-13",
+   "audience": "Strategy and growth"
+  },
+  {
+   "name": "Kadero Ellison",
+   "role": "COO",
+   "org": "Riverside Community Hospital, California, HCA Healthcare",
+   "action": "named",
+   "date": "2026-11-13",
+   "audience": "Executive leadership"
+  },
+  {
+   "name": "Carl Armato",
+   "role": "president and CEO",
+   "org": "Novant Health, Winston-Salem, North Carolina",
+   "action": "retiring",
+   "effective": "Dec. 31",
+   "date": "2026-11-13",
+   "audience": "Executive leadership"
+  },
+  {
+   "name": "John Gizdic",
+   "role": "president and interim CEO (had been executive vice president and COO)",
+   "org": "Novant Health, Winston-Salem, North Carolina",
+   "action": "named",
+   "effective": "Jan. 1, 2027",
+   "date": "2026-11-13",
+   "audience": "Executive leadership"
+  },
+  {
+   "name": "Ivan Acosta",
+   "role": "chief growth officer (new role)",
+   "org": "NYC Health + Hospitals/Bellevue, New York City",
+   "action": "named",
+   "date": "2026-11-13",
+   "audience": "Strategy and growth"
+  },
+  {
+   "name": "Matthew Callstrom",
+   "role": "president and CEO",
+   "org": "Mayo Clinic, Rochester, Minnesota",
+   "action": "named",
+   "effective": "Jan. 1, 2027",
+   "date": "2026-11-13",
+   "audience": "Executive leadership"
+  },
+  {
+   "name": "Elliott Brown",
+   "role": "executive vice president and CFO (had been interim)",
+   "org": "Lifepoint Health, Brentwood, Tennessee",
+   "action": "named",
+   "date": "2026-11-13",
+   "audience": "Finance"
+  },
+  {
+   "name": "Rodney Reider",
+   "role": "CEO and market president",
+   "org": "Conemaugh Health System, Johnstown, Pennsylvania",
+   "action": "stepping down",
+   "date": "2026-11-13",
+   "audience": "Executive leadership"
+  },
+  {
+   "name": "Stan Korducki",
+   "role": "president",
+   "org": "Wood County Hospital, Bowling Green, Ohio",
+   "action": "retiring",
+   "effective": "Dec. 31",
+   "date": "2026-11-06",
+   "audience": "Executive leadership"
+  },
+  {
+   "name": "Tom Bialorucki",
+   "role": "COO, named to succeed the president",
+   "org": "Wood County Hospital, Bowling Green, Ohio",
+   "action": "named",
+   "effective": "Jan. 1",
+   "date": "2026-11-06",
+   "audience": "Executive leadership"
+  },
+  {
+   "name": "Nathan Barbo",
+   "role": "COO",
+   "org": "UVA Health University Medical Center, Charlottesville, Virginia",
+   "action": "appointed",
+   "date": "2026-11-06",
+   "audience": "Executive leadership"
+  },
+  {
+   "name": "Chad Whelan",
+   "role": "CEO",
+   "org": "Tucson Medical Center, Arizona, TMC Health",
+   "action": "named",
+   "date": "2026-11-06",
+   "audience": "Executive leadership"
+  },
+  {
+   "name": "David McCready",
+   "role": "president and CEO",
+   "org": "Southcoast Health, New Bedford, Massachusetts",
+   "action": "stepped down",
+   "effective": "Oct. 30",
+   "date": "2026-11-06",
+   "audience": "Executive leadership"
+  },
+  {
+   "name": "Stephen Canessa",
+   "role": "interim president and CEO",
+   "org": "Southcoast Health, New Bedford, Massachusetts",
+   "action": "named",
+   "date": "2026-11-06",
+   "audience": "Executive leadership"
+  },
+  {
+   "name": "Brian Whitfield",
+   "role": "CEO",
+   "org": "McCurtain Memorial Hospital, Idabel, Oklahoma",
+   "action": "resigned",
+   "date": "2026-11-06",
+   "audience": "Executive leadership"
+  },
+  {
+   "name": "Oscar Betancourt",
+   "role": "senior vice president and CEO",
+   "org": "Jackson South Medical Center, Miami, Jackson Health System",
+   "action": "appointed",
+   "date": "2026-11-06",
+   "audience": "Executive leadership"
+  },
+  {
+   "name": "Ryan McNeely",
+   "role": "chief ambulatory officer",
+   "org": "Hendricks Regional Health, Danville, Indiana",
+   "action": "promoted",
+   "date": "2026-11-06",
+   "audience": "Real estate and ambulatory"
+  },
+  {
+   "name": "Samantha Bingman",
+   "role": "CFO, College Station region",
+   "org": "Baylor Scott & White Health, Dallas",
+   "action": "named",
+   "date": "2026-11-06",
+   "audience": "Finance"
+  },
+  {
+   "name": "Steven Ivy",
+   "role": "CFO for five hospitals",
+   "org": "BayCare Health System, Clearwater, Florida",
+   "action": "named",
+   "date": "2026-11-06",
+   "audience": "Finance"
+  },
+  {
+   "name": "Ned Resch",
+   "role": "CEO, Northern Colorado (left Regional West Health Services)",
+   "org": "Banner Health",
+   "action": "named",
+   "date": "2026-11-06",
+   "audience": "Executive leadership"
+  },
+  {
+   "name": "Daniel Pickett III",
+   "role": "president and CEO",
+   "org": "Albany Med Health System, New York",
+   "action": "terminated",
+   "date": "2026-11-06",
+   "audience": "Executive leadership"
+  },
+  {
+   "name": "Matthew Jones",
+   "role": "acting CEO",
+   "org": "Albany Med Health System, New York",
+   "action": "named",
+   "date": "2026-11-06",
+   "audience": "Executive leadership"
+  },
+  {
+   "name": "Darin Roark",
+   "role": "president and COO",
+   "org": "Wentworth-Douglass Hospital, Dover, New Hampshire",
+   "action": "exited",
+   "date": "2026-10-30",
+   "audience": "Executive leadership"
+  },
+  {
+   "name": "Lijah Lokenauth",
+   "role": "executive vice president and CFO",
+   "org": "Tampa General Hospital",
+   "action": "promoted",
+   "date": "2026-10-30",
+   "audience": "Finance"
+  },
+  {
+   "name": "Jason Schwan",
+   "role": "CFO",
+   "org": "St. David's Medical Center, Austin, Texas, St. David's HealthCare",
+   "action": "named",
+   "date": "2026-10-30",
+   "audience": "Finance"
+  },
+  {
+   "name": "Christina Morales",
+   "role": "senior vice president and CFO",
+   "org": "MetroHealth System, Cleveland",
+   "action": "named",
+   "date": "2026-10-30",
+   "audience": "Finance"
+  },
+  {
+   "name": "David Shimp",
+   "role": "president and CEO",
+   "org": "Methodist Healthcare, San Antonio",
+   "action": "named",
+   "date": "2026-10-30",
+   "audience": "Executive leadership"
+  },
+  {
+   "name": "David Russell",
+   "role": "interim CFO, and chief strategy officer",
+   "org": "Emory Healthcare, Atlanta",
+   "action": "named",
+   "date": "2026-10-30",
+   "audience": "Strategy and growth"
+  },
+  {
+   "name": "Andrea Gwyn",
+   "role": "president, Wilmington Campus",
+   "org": "ChristianaCare, Wilmington, Delaware",
+   "action": "named",
+   "date": "2026-10-30",
+   "audience": "Executive leadership"
+  },
+  {
+   "name": "Kevin McNeil",
+   "role": "CFO",
+   "org": "Anna Jaques Hospital, Newburyport, Massachusetts, Beth Israel Lahey Health",
+   "action": "promoted",
+   "date": "2026-10-30",
+   "audience": "Finance"
+  },
+  {
+   "name": "Rayna Bittel",
+   "role": "CEO",
+   "org": "William Newton Hospital, Winfield, Kansas",
+   "action": "named",
+   "date": "2026-10-23",
+   "audience": "Executive leadership"
+  },
+  {
+   "name": "Mandy Teeter",
+   "role": "president",
+   "org": "Unity Hospital, Rochester, New York, Rochester Regional Health",
+   "action": "named",
+   "date": "2026-10-23",
+   "audience": "Executive leadership"
+  },
+  {
+   "name": "Daniel Bateman",
+   "role": "COO",
+   "org": "Randolph Health, Asheboro, North Carolina",
+   "action": "named",
+   "date": "2026-10-23",
+   "audience": "Executive leadership"
+  },
+  {
+   "name": "Rosanna Morris",
+   "role": "president and CEO",
+   "org": "Premier Health, Dayton, Ohio",
+   "action": "appointed",
+   "effective": "first quarter of 2027",
+   "date": "2026-10-23",
+   "audience": "Executive leadership"
+  },
+  {
+   "name": "Leslie Simmons",
+   "role": "executive vice president and COO",
+   "org": "LifeBridge Health, Baltimore",
+   "action": "retiring",
+   "effective": "July 1, 2027",
+   "date": "2026-10-23",
+   "audience": "Executive leadership"
+  },
+  {
+   "name": "Dawn Ahner",
+   "role": "CFO",
+   "org": "Denver Health",
+   "action": "named",
+   "date": "2026-10-23",
+   "audience": "Finance"
+  },
+  {
+   "name": "Marc Cadieux",
+   "role": "executive vice president and CFO",
+   "org": "Cook Children's Health Care System, Fort Worth, Texas",
+   "action": "named",
+   "date": "2026-10-23",
+   "audience": "Finance"
+  },
+  {
+   "name": "Thomas Scott",
+   "role": "president and COO",
+   "org": "Baystate Medical Center, Springfield, Massachusetts, Baystate Health",
+   "action": "named",
+   "date": "2026-10-23",
+   "audience": "Executive leadership"
+  },
+  {
+   "name": "David Huffstutler",
+   "role": "president and CEO",
+   "org": "St. David's HealthCare, Austin, Texas",
+   "action": "retiring",
+   "effective": "March 2027",
+   "date": "2026-10-16",
+   "audience": "Executive leadership"
+  },
+  {
+   "name": "Maggie Hudson",
+   "role": "CEO",
+   "org": "Santiam Hospital & Clinics, Stayton, Oregon",
+   "action": "stepping down",
+   "date": "2026-10-16",
+   "audience": "Executive leadership"
+  },
+  {
+   "name": "Chuck Prosper",
+   "role": "chief executive, Northwest region",
+   "org": "PeaceHealth, Vancouver, Washington",
+   "action": "retiring",
+   "effective": "end of 2026",
+   "date": "2026-10-16",
+   "audience": "Executive leadership"
+  },
+  {
+   "name": "Tony Torres",
+   "role": "COO",
+   "org": "Northwest Texas Healthcare System, Amarillo",
+   "action": "named",
+   "date": "2026-10-16",
+   "audience": "Executive leadership"
+  },
+  {
+   "name": "Kurt Kissinger",
+   "role": "administrative chief of staff and chief strategy officer",
+   "org": "Mount Nittany Health, State College, Pennsylvania",
+   "action": "named",
+   "date": "2026-10-16",
+   "audience": "Strategy and growth"
+  },
+  {
+   "name": "Ben Melson Sr.",
+   "role": "executive vice president and CFO",
+   "org": "Memorial Hermann Health System, Houston",
+   "action": "named",
+   "date": "2026-10-16",
+   "audience": "Finance"
+  },
+  {
+   "name": "Lance Beus",
+   "role": "president and CEO",
+   "org": "McLaren Port Huron, Michigan, McLaren Health Care",
+   "action": "named",
+   "date": "2026-10-16",
+   "audience": "Executive leadership"
+  },
+  {
+   "name": "Raj Chand",
+   "role": "president",
+   "org": "Inova Loudoun Hospital, Leesburg, Virginia, Inova Health System",
+   "action": "named",
+   "date": "2026-10-16",
+   "audience": "Executive leadership"
+  },
+  {
+   "name": "Chase Christianson",
+   "role": "CEO",
+   "org": "HCA Houston Healthcare Kingwood",
+   "action": "named",
+   "date": "2026-10-16",
+   "audience": "Executive leadership"
+  },
+  {
+   "name": "Jeffrey Liebman",
+   "role": "CEO",
+   "org": "CharterCARE Health of Rhode Island",
+   "action": "retiring",
+   "effective": "Nov. 1",
+   "date": "2026-10-16",
+   "audience": "Executive leadership"
+  },
+  {
+   "name": "Matthew Schnur",
+   "role": "president and CEO",
+   "org": "Butler Memorial Hospital and Clarion Hospital, WVU Medicine, Pennsylvania",
+   "action": "appointed",
+   "date": "2026-10-16",
+   "audience": "Executive leadership"
+  },
+  {
+   "name": "Mike Harvey",
+   "role": "interim CEO",
+   "org": "Bothwell Regional Health Center, Sedalia, Missouri",
+   "action": "appointed",
+   "date": "2026-10-16",
+   "audience": "Executive leadership"
+  },
+  {
+   "name": "Megan Gray",
+   "role": "president and COO",
+   "org": "Anna Jaques Hospital, Newburyport, Massachusetts",
+   "action": "named",
+   "date": "2026-10-16",
+   "audience": "Executive leadership"
+  }
+ ]
+}
