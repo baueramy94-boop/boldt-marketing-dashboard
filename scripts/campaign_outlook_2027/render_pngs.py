@@ -13,7 +13,7 @@ HARNESS = """<!doctype html><html><head><meta charset="utf-8"><link rel="stylesh
 <script>""" + FIT + """
 window.draw=async function(css,tpl){const host=document.getElementById('host');const root=host.shadowRoot||host.attachShadow({mode:'open'});
  root.innerHTML='';const st=document.createElement('style');st.textContent=css;root.appendChild(st);const w=document.createElement('div');w.innerHTML=tpl;root.appendChild(w.firstChild);
- await Promise.all([document.fonts.load("800 40px Archivo"),document.fonts.load("600 40px Archivo"),document.fonts.load("400 40px Archivo"),document.fonts.load("300 40px Montserrat"),document.fonts.load("700 40px Montserrat"),document.fonts.load("italic 500 40px Montserrat")]);await document.fonts.ready;
+ await Promise.all([document.fonts.load("800 40px Archivo"),document.fonts.load("600 40px Archivo"),document.fonts.load("400 40px Archivo"),document.fonts.load("300 40px Montserrat"),document.fonts.load("700 40px Montserrat"),document.fonts.load("italic 500 40px Montserrat"),document.fonts.load("italic 400 40px 'Playfair Display'"),document.fonts.load("300 40px Archivo")]);await document.fonts.ready;
  const ad=root.querySelector('.ad');await Promise.all([...ad.querySelectorAll('img')].map(i=>i.complete?0:new Promise(r=>{i.onload=r;i.onerror=r})));
  const bg=[...ad.querySelectorAll('.ph')].map(p=>{const u=(p.style.backgroundImage.match(/url\\("?(.*?)"?\\)/)||[])[1];return u?new Promise(r=>{const i=new Image();i.onload=r;i.onerror=r;i.src=u}):0});await Promise.all(bg);
  fit(ad);

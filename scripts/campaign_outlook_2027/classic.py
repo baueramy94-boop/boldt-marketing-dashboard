@@ -70,66 +70,70 @@ ADS_P = [
 for a in ADS_P:
     a.setdefault("head_a", HEAD_A); a["kind"] = "awareness"; a["src"] = "outlook"
 
-CSS_P = r""":host{all:initial;display:block;width:1200px;height:1200px;font-family:'Montserrat',sans-serif}
+CSS_P = r""":host{all:initial;display:block;width:1200px;height:1200px;font-family:'Archivo',sans-serif}
+:host{--navy:#033D51;--deep:#022B3A;--y:#EBBC4E;--light:#F2F4F5}
 *{box-sizing:border-box;margin:0;padding:0}
-.ad{position:relative;width:1200px;height:1200px;overflow:hidden;color:#fff;background:#000}
-.ad em{font-style:normal;font-weight:700}
-.lg{position:absolute;top:118px;left:92px;width:300px}
-.hd h1{font-weight:300;line-height:1.2;letter-spacing:.005em}
+.ad{position:relative;width:1200px;height:1200px;overflow:hidden;color:#fff;background:var(--deep)}
+.ad em{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-weight:400;color:var(--y);letter-spacing:-.005em;font-variant-numeric:lining-nums;font-feature-settings:'lnum' 1}
+.lg{position:absolute;top:110px;left:92px;width:280px}
+.hd h1{font-weight:400;line-height:1.16;letter-spacing:-.005em}
 .ph{position:absolute;background-size:cover;background-repeat:no-repeat}
-.vline{position:absolute;left:92px;display:flex;align-items:stretch;gap:34px}
-.vline i{width:3px;background:#fff;opacity:.9}
-.vline span{font-size:36px;font-weight:400;line-height:1.3;max-width:640px;padding:6px 0}
-/* A: gradient panel left, photo strip right */
-.pa{background:linear-gradient(160deg,#0b1a20 0%,#0d2a35 55%,#103746 100%)}
+.vline{position:absolute;left:92px;display:flex;align-items:stretch;gap:30px}
+.vline i{width:6px;background:var(--y)}
+.vline span{font-size:34px;font-weight:600;line-height:1.3;max-width:640px;padding:6px 0}
+/* A: navy panel left, photo strip right */
+.pa{background:linear-gradient(160deg,#022B3A 0%,#033D51 100%)}
 .pa .ph{left:870px;right:0;top:0;bottom:0}
-.pa .ph::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:rgba(255,255,255,.15)}
-.pa .hd{position:absolute;left:92px;width:720px;top:330px;height:400px}
-.pa h1{font-size:64px}
+.pa .ph::before{content:"";position:absolute;left:0;top:0;bottom:0;width:12px;background:var(--y)}
+.pa .hd{position:absolute;left:92px;width:730px;top:320px;height:410px}
+.pa h1{font-size:66px}
 .pa .vline{top:770px}
-/* B: black top, photo band bottom */
-.pb{background:#050606}
+/* B: deep navy top, photo band bottom with a yellow seam */
+.pb{background:var(--deep)}
 .pb .ph{left:0;right:0;top:700px;bottom:0}
-.pb .hd{position:absolute;left:92px;right:92px;top:260px;height:250px}
-.pb h1{font-size:82px;font-weight:700;line-height:1.16}
-.pb h1 em{font-weight:700}
+.pb .ph::before{content:"";position:absolute;left:0;right:0;top:0;height:12px;background:var(--y)}
+.pb .hd{position:absolute;left:92px;right:92px;top:250px;height:260px}
+.pb h1{font-size:84px;font-weight:500;line-height:1.1}
 .pb .vline{top:540px}
-.pb.pill .hd,.pb.wide .hd{top:250px;height:300px}
-.pb.pill h1,.pb.wide h1{font-weight:300;font-size:68px}
-.pb.pill .hd{height:260px}
-.btn{position:absolute;left:92px;border:3px solid #fff;border-radius:999px;display:flex;align-items:center;justify-content:center;font-weight:400;white-space:nowrap}
-.pb.pill .btn{top:560px;height:104px;padding:0 64px;font-size:40px}
-.pb.wide .btn{top:580px;right:92px;height:96px;font-size:34px}
-/* C: teal gradient, three pages */
-.pc{background:radial-gradient(120% 90% at 30% 10%,#134a5e 0%,#0a3241 45%,#06202b 100%)}
-.tx{position:absolute;left:92px;right:80px;top:236px;display:flex;flex-direction:column}
+.pb.pill .hd,.pb.wide .hd{top:240px;height:300px}
+.pb.pill h1,.pb.wide h1{font-weight:400;font-size:70px}
+.pb.pill .hd{height:270px}
+.btn{position:absolute;left:92px;background:#fff;color:var(--navy);border-radius:999px;display:flex;align-items:center;justify-content:center;font-weight:700;white-space:nowrap}
+.pb.pill .btn{top:560px;height:100px;padding:0 60px;font-size:36px}
+.pb.wide .btn{top:575px;right:92px;height:96px;font-size:32px}
+/* C: navy gradient, three pages */
+.pc{background:radial-gradient(120% 90% at 30% 10%,#0B5470 0%,#033D51 45%,#022B3A 100%)}
+.tx{position:absolute;left:92px;right:80px;top:226px;display:flex;flex-direction:column}
 .tx .hd{position:relative}
-.pc h1,.pd h1{font-size:84px;line-height:1.12}
-.tx .sub{position:static;font-size:46px;font-weight:300;line-height:1.22;margin-top:14px}
-.tx .dl{position:static;margin-top:34px;font-size:36px;font-weight:500;font-style:italic}
-.sub{position:absolute;left:92px;right:80px;font-size:50px;font-weight:300;line-height:1.2}
-.pages{position:absolute;left:92px;right:92px;top:660px;height:480px;display:grid;grid-template-columns:repeat(3,1fr);gap:46px}
+.pc h1,.pd h1{font-size:88px;line-height:1.06}
+.tx .sub{position:static;font-size:44px;font-weight:300;line-height:1.24;margin-top:16px}
+.tx .dl{position:static;margin-top:32px;font-size:34px;font-weight:700;display:flex;gap:16px;align-items:center}
+.tx .dl::before{content:"";width:56px;height:6px;background:var(--y)}
+.sub{position:absolute;left:92px;right:80px;font-size:48px;font-weight:300;line-height:1.22}
+.pages{position:absolute;left:92px;right:92px;top:670px;height:470px;display:grid;grid-template-columns:repeat(3,1fr);gap:46px}
 .pages>div{box-shadow:0 18px 40px rgba(0,0,0,.45)}
-/* D: magazine on light gray, or dark teal */
-.pd{background:linear-gradient(180deg,#f7f7f7 0%,#e6e6e6 45%,#c4c4c4 100%);color:#000}
-.pd.dark{background:radial-gradient(130% 100% at 30% 0%,#123f4f 0%,#0a2c39 55%,#06202b 100%);color:#fff}
-.mag{position:absolute;left:200px;top:660px;width:860px;height:500px}
+/* D: magazine on light gray (navy type), or on navy */
+.pd{background:linear-gradient(180deg,#F7F8F9 0%,#F2F4F5 45%,#DCDDE0 100%);color:var(--navy)}
+.pd em{color:var(--navy)}
+.pd.dark{background:radial-gradient(130% 100% at 30% 0%,#0B5470 0%,#033D51 55%,#022B3A 100%);color:#fff}
+.pd.dark em{color:var(--y)}
+.mag{position:absolute;left:200px;top:670px;width:860px;height:500px}
 .spread{position:absolute;left:0;top:60px;width:600px;height:400px;display:grid;grid-template-columns:1fr 1fr;transform:rotate(-17deg) skewX(8deg);transform-origin:50% 50%;box-shadow:0 26px 50px rgba(0,0,0,.35)}
 .mag .cv{position:absolute;left:500px;top:10px;width:310px;height:420px;transform:rotate(-6deg);box-shadow:0 26px 50px rgba(0,0,0,.4)}
-/* F: dark photo left, bright strip right, gold outline button */
+/* F: photo with a navy wash on the left, yellow button */
 .pf .ph{inset:0}
-.pf .shade{position:absolute;left:0;top:0;bottom:0;width:860px;background:linear-gradient(180deg,rgba(5,8,10,.78),rgba(5,8,10,.84))}
-.pf .shade::after{content:"";position:absolute;right:0;top:0;bottom:0;width:4px;background:rgba(255,255,255,.18)}
-.pf .hd{position:absolute;left:92px;width:700px;top:330px;height:190px}
-.pf h1{font-size:66px;line-height:1.16}
-.pf .sub{top:540px;width:660px;font-size:44px}
-.pf .btn{top:760px;width:560px;height:110px;border-radius:0;border-color:#D19000;color:#F4D9A0;font-size:38px;font-weight:600}
+.pf .shade{position:absolute;left:0;top:0;bottom:0;width:860px;background:linear-gradient(180deg,rgba(2,43,58,.88),rgba(2,43,58,.93))}
+.pf .shade::after{content:"";position:absolute;right:0;top:0;bottom:0;width:12px;background:var(--y)}
+.pf .hd{position:absolute;left:92px;width:700px;top:320px;height:200px}
+.pf h1{font-size:70px;line-height:1.1}
+.pf .sub{top:540px;width:660px;font-size:42px}
+.pf .btn{top:760px;width:520px;height:104px;border-radius:0;background:var(--y);color:var(--deep);font-size:36px;font-weight:700}
 /* mock pages (drawn from the outlook's content) */
-.cover{position:relative;overflow:hidden;background:linear-gradient(180deg,#123a4a 0%,#0c2b37 52%,#0a2530 100%);color:#fff}
+.cover{position:relative;overflow:hidden;background:linear-gradient(180deg,#033D51 0%,#022B3A 100%);color:#fff;border-top:6px solid #EBBC4E}
 .cover .cimg{position:absolute;left:0;right:0;bottom:0;height:52%;background-size:cover;background-position:center 60%}
 .cover .clg{position:absolute;top:7%;left:9%;width:30%}
-.cover .ct{position:absolute;top:17%;left:9%;right:6%;font-size:22px;line-height:1.12}
-.cover .ct b{font-weight:700}
+.cover .ct{position:absolute;top:17%;left:9%;right:6%;font-size:23px;line-height:1.1;font-family:'Archivo',sans-serif;font-weight:800;font-stretch:80%}
+.cover .ct b{font-weight:800}
 .cover .ci{position:absolute;top:36%;left:9%;font-size:12px;font-weight:600;opacity:.9}
 .pg{position:relative;background:#fff;color:#111;padding:9% 9%}
 .pg .plg{width:26%;display:block;margin-bottom:8%}
@@ -138,6 +142,7 @@ CSS_P = r""":host{all:initial;display:block;width:1200px;height:1200px;font-fami
 .pg .ln.s{width:70%}.pg .ln.m{width:88%}
 .pg .bars{display:flex;align-items:flex-end;gap:8px;height:22%;margin:8% 0}
 .pg .bars i{flex:1;background:#c3c7cc}.pg .bars i.on{background:#033D51}
+.pg .pt{font-family:'Archivo',sans-serif;font-stretch:85%;font-weight:800;color:#033D51}
 .pg .tb{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;margin:6% 0}
 .pg .tb i{height:5px;background:#c9ccd0}.pg .tb i.h{background:#033D51}
 """
@@ -172,11 +177,11 @@ def markup_p(a):
             body = f'{logo}<div class="hd"><h1 data-fit="82" data-min="56">{a["h1"]}</h1></div><div class="vline cta"><i></i><span>{E(a["cta"])}</span></div>{ph}'
     elif base == "pc":
         pages = f'<div class="pages mock">{cover("live/img/bamc_ext.jpg")}{page_a()}{page_b()}</div>'
-        body = f'{logo}<div class="tx"><div class="hd"><h1 data-fit="84" data-min="60" data-fit-h="0">{a["h1"]}</h1></div><p class="sub">{E(a["sub"])}</p><span class="dl cta">➔ {E(a["cta"])}</span></div>{pages}'
+        body = f'{logo}<div class="tx"><div class="hd"><h1 data-fit="84" data-min="60" data-fit-h="0">{a["h1"]}</h1></div><p class="sub">{E(a["sub"])}</p><span class="dl cta">{E(a["cta"])}</span></div>{pages}'
     elif base == "pd":
         lg = logo if "dark" in L else '<img class="lg" src="live/img/logo_black.png" alt="Boldt">'
         mag = f'<div class="mag mock"><div class="spread">{page_a()}{page_b()}</div>{cover("live/img/bamc_ext.jpg")}</div>'
-        body = f'{lg}<div class="tx"><div class="hd"><h1 data-fit="84" data-min="60" data-fit-h="0">{a["h1"]}</h1></div><p class="sub">{E(a["sub"])}</p><span class="dl cta">➔ {E(a["cta"])}</span></div>{mag}'
+        body = f'{lg}<div class="tx"><div class="hd"><h1 data-fit="84" data-min="60" data-fit-h="0">{a["h1"]}</h1></div><p class="sub">{E(a["sub"])}</p><span class="dl cta">{E(a["cta"])}</span></div>{mag}'
     elif base == "pf":
         body = f'{ph}<div class="shade"></div>{logo}<div class="hd"><h1 data-fit="66" data-min="48">{a["h1"]}</h1></div><p class="sub">{E(a["sub"])}</p><span class="btn cta">{E(a["cta"])}</span>'
     else:
