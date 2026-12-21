@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-14",
+ "generated": "2026-12-21",
  "reportMonth": "2026-11",
  "engagement": {
   "month": "2026-10",
@@ -29,9 +29,9 @@
   },
   "monthToDate": {
    "month": "2026-12",
-   "through": "2026-12-13",
-   "engaged": 83,
-   "new": 21
+   "through": "2026-12-20",
+   "engaged": 126,
+   "new": 34
   }
  },
  "topContent": [

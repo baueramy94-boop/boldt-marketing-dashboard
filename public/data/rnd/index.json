@@ -1,6 +1,11 @@
 {
  "weeks": [
   {
+   "weekOf": "2026-12-21",
+   "file": "2026-12-21.json",
+   "headline": "CentraCare plans $125M outpatient campus with surgery center"
+  },
+  {
    "weekOf": "2026-12-14",
    "file": "2026-12-14.json",
    "headline": "Health systems look to ambulatory care, AI to fuel growth"
